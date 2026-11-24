@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتشف الملفات المكررة</title>
+<style>
+:root{
+  --bg:#f3f5f9;--panel:#ffffff;--text:#1d2433;--muted:#6b7487;--line:#dfe3ea;
+  --accent:#2f5fd0;--accent-soft:#e6edfc;--danger:#c93838;--danger-soft:#fbe9e9;
+  --ok:#24894a;--row-alt:#f8f9fc;--head:#26324d;--head-text:#fff;--keep:#e8f5ec;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151c;--panel:#1b202b;--text:#e4e8f0;--muted:#97a0b3;--line:#2c3342;
+  --accent:#6f95ff;--accent-soft:#232f4d;--danger:#ff7171;--danger-soft:#3a2224;
+  --ok:#5fd08a;--row-alt:#1f2531;--head:#0d1017;--head-text:#e4e8f0;--keep:#1e3326;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151c;--panel:#1b202b;--text:#e4e8f0;--muted:#97a0b3;--line:#2c3342;
+  --accent:#6f95ff;--accent-soft:#232f4d;--danger:#ff7171;--danger-soft:#3a2224;
+  --ok:#5fd08a;--row-alt:#1f2531;--head:#0d1017;--head-text:#e4e8f0;--keep:#1e3326;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:var(--head);color:var(--head-text);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1}
+button,select,input[type=number],input[type=text]{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+header button{background:transparent;color:var(--head-text);border-color:rgba(255,255,255,.3)}
+main{max-width:1300px;margin:0 auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.opts label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:13px}
+.opts select,.opts input{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;background:var(--bg);font-size:13px}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat b{display:block;font-size:22px;direction:ltr;unicode-bidi:isolate;text-align:right}
+.num{direction:ltr;unicode-bidi:isolate}
+#keepRule{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.stat span{color:var(--muted);font-size:12px}
+.stat.red b{color:var(--danger)}.stat.green b{color:var(--ok)}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:var(--accent);transition:width .15s}
+#status{color:var(--muted);font-size:13px;margin-top:6px;word-break:break-all}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}#preview{position:static!important}}
+.tablewrap{overflow-x:auto;max-height:65vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);z-index:1;color:var(--muted);font-weight:600}
+td.path{white-space:normal;word-break:break-all;color:var(--muted);max-width:380px}
+tr.group td{background:var(--accent-soft);font-weight:600;color:var(--accent)}
+tr.file{cursor:pointer}
+tr.file:hover td{background:var(--row-alt)}
+tr.file.sel td{background:var(--danger-soft)}
+tr.file.keep td:first-child{box-shadow:inset -3px 0 var(--ok)}
+tr.file.active td{outline:1px solid var(--accent);outline-offset:-1px}
+.tag{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--keep);color:var(--ok)}
+#preview{position:sticky;top:14px}
+#previewBox{min-height:200px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:8px;overflow:hidden;color:var(--muted);text-align:center;padding:6px}
+#previewBox img,#previewBox video{max-width:100%;max-height:340px}
+#previewBox audio{width:100%}
+#previewInfo{font-size:12px;color:var(--muted);margin-top:8px;word-break:break-all}
+.note{font-size:12px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>🗂️ مكتشف الملفات المكررة</h1>
+  <button id="themeBtn" title="تبديل المظهر">🌓 المظهر</button>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="row">
+      <button class="primary" id="pickBtn">📁 اختيار مجلد للفحص</button>
+      <button id="addBtn">➕ إضافة مجلد آخر</button>
+      <input type="file" id="dirInput" webkitdirectory directory multiple class="hidden">
+      <button id="scanBtn" disabled>🔍 بدء الفحص</button>
+      <button id="stopBtn" disabled>⏹ إيقاف</button>
+      <button id="clearBtn">🧹 مسح</button>
+    </div>
+    <div id="folders" class="note" style="margin-top:8px">لم يتم اختيار أي مجلد بعد.</div>
+
+    <div class="opts">
+      <label>طريقة المقارنة
+        <select id="mode">
+          <option value="hash">المحتوى (بصمة SHA‑256) — الأدق</option>
+          <option value="namesize">الاسم + الحجم</option>
+          <option value="size">الحجم فقط</option>
+          <option value="name">الاسم فقط</option>
+        </select>
+      </label>
+      <label>الحد الأدنى للحجم (KB)
+        <input type="number" id="minSize" value="1" min="0">
+      </label>
+      <label>تجاهل المجلدات (مفصولة بفاصلة)
+        <input type="text" id="ignore" value="node_modules,.git">
+      </label>
+      <label>تجاهل حالة الأحرف في الأسماء
+        <select id="caseIns"><option value="1">نعم</option><option value="0">لا</option></select>
+      </label>
+    </div>
+    <div style="margin-top:12px">
+      <div class="note" style="margin-bottom:6px">أنواع الملفات:</div>
+      <div class="chips" id="types">
+        <span class="chip on" data-t="all">الكل</span>
+        <span class="chip" data-t="image">صور</span>
+        <span class="chip" data-t="audio">موسيقى</span>
+        <span class="chip" data-t="video">فيديو</span>
+        <span class="chip" data-t="doc">مستندات</span>
+        <span class="chip" data-t="archive">أرشيفات</span>
+      </div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="status">جاهز.</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b id="sFiles">0</b><span>ملفات مفحوصة</span></div>
+    <div class="stat"><b id="sGroups">0</b><span>مجموعات مكررة</span></div>
+    <div class="stat red"><b id="sDups">0</b><span>ملفات مكررة</span></div>
+    <div class="stat green"><b id="sWaste">0 B</b><span>مساحة يمكن توفيرها</span></div>
+    <div class="stat"><b id="sSel">0 B</b><span>المحدد للحذف</span></div>
+  </section>
+
+  <section class="panel" style="margin-top:14px">
+    <div class="row" style="margin-bottom:10px">
+      <span class="note">تحديد تلقائي — الاحتفاظ بـ:</span>
+      <select id="keepRule">
+        <option value="oldest">الأقدم</option>
+        <option value="newest">الأحدث</option>
+        <option value="shortpath">أقصر مسار</option>
+        <option value="longpath">أطول مسار</option>
+        <option value="first">أول ملف في المجموعة</option>
+      </select>
+      <button id="autoBtn" disabled>✔ تحديد التكرارات</button>
+      <button id="noneBtn" disabled>إلغاء التحديد</button>
+      <label class="note"><input type="checkbox" id="sortWaste" checked> ترتيب حسب المساحة المهدرة</label>
+      <span style="flex:1"></span>
+      <button id="csvBtn" disabled>⬇ تصدير CSV</button>
+      <button class="danger" id="delBtn" disabled>🗑 حذف المحدد</button>
+    </div>
+    <div class="layout">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th style="width:30px"></th><th>الاسم</th><th>الحجم</th><th>تاريخ التعديل</th><th>المجلد</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="5" class="empty">اختر مجلدًا ثم اضغط «بدء الفحص».</td></tr></tbody>
+        </table>
+      </div>
+      <aside id="preview" class="panel" style="margin:0">
+        <div class="note" style="margin-bottom:6px">معاينة</div>
+        <div id="previewBox">اضغط على ملف لمعاينته</div>
+        <div id="previewInfo"></div>
+      </aside>
+    </div>
+    <p class="note" id="modeNote" style="margin-top:10px"></p>
+  </section>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const hasFSA = 'showDirectoryPicker' in window;
+const EXT = {
+  image:'jpg jpeg png gif bmp webp heic heif tif tiff svg ico raw cr2 nef arw dng',
+  audio:'mp3 wav flac aac ogg m4a wma opus aiff amr',
+  video:'mp4 mkv avi mov wmv flv webm m4v 3gp mpg mpeg ts',
+  doc:'pdf doc docx xls xlsx ppt pptx txt rtf odt ods odp csv md epub',
+  archive:'zip rar 7z tar gz bz2 xz iso cab tgz'
+};
+for (const k in EXT) EXT[k] = new Set(EXT[k].split(' '));
+
+let roots = [];            // {name, handle} or {name, files}
+let entries = [];          // {name, path, size, mtime, file?, handle?, parent?}
+let groups = [];           // [{key, items:[entry], waste}]
+let selected = new Set();  // entries marked for deletion
+let stopFlag = false, scanning = false, previewURL = null, activeRow = null;
+
+// ---------- theme ----------
+try { const t = localStorage.getItem('dupTheme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+$('themeBtn').onclick = () => {
+  const cur = document.documentElement.dataset.theme ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('dupTheme', next); } catch {}
+};
+
+// ---------- helpers ----------
+const fmt = b => { const u=['B','KB','MB','GB','TB']; let i=0; while(b>=1024&&i<u.length-1){b/=1024;i++} return (i?b.toFixed(2):b)+' '+u[i]; };
+const fmtDate = t => t ? new Date(t).toLocaleString('ar', {dateStyle:'short', timeStyle:'short'}) : '';
+const ext = n => { const i=n.lastIndexOf('.'); return i<0?'':n.slice(i+1).toLowerCase(); };
+const dirOf = p => { const i=p.lastIndexOf('/'); return i<0?'':p.slice(0,i); };
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const setStatus = (t, pct) => { $('status').textContent = t; if (pct != null) $('bar').style.width = Math.min(100,pct)+'%'; };
+const tick = () => new Promise(r => setTimeout(r, 0));
+
+function activeTypes() {
+  const on = [...document.querySelectorAll('#types .chip.on')].map(c => c.dataset.t);
+  return on.includes('all') ? null : on;
+}
+document.querySelectorAll('#types .chip').forEach(ch => ch.onclick = () => {
+  if (ch.dataset.t === 'all') { document.querySelectorAll('#types .chip').forEach(c => c.classList.toggle('on', c === ch)); return; }
+  ch.classList.toggle('on');
+  const any = document.querySelectorAll('#types .chip.on:not([data-t=all])').length;
+  document.querySelector('#types .chip[data-t=all]').classList.toggle('on', !any);
+});
+
+function renderFolders() {
+  $('folders').textContent = roots.length ? 'المجلدات: ' + roots.map(r => r.name).join(' ، ') : 'لم يتم اختيار أي مجلد بعد.';
+  $('scanBtn').disabled = !roots.length || scanning;
+  $('modeNote').textContent = hasFSA
+    ? 'وضع كامل: يمكن حذف الملفات مباشرة من القرص (سيطلب المتصفح إذن الكتابة).'
+    : 'متصفحك لا يدعم الوصول المباشر للملفات، لذا الحذف غير متاح — يمكنك تصدير قائمة الملفات المحددة بصيغة CSV وحذفها يدويًا. (يُنصح باستخدام Chrome أو Edge على الحاسوب)';
+}
+
+// ---------- picking ----------
+async function pick(add) {
+  if (!add) roots = [];
+  if (hasFSA) {
+    try {
+      const h = await showDirectoryPicker({ mode: 'readwrite' });
+      roots.push({ name: h.name, handle: h });
+    } catch (e) { if (e.name !== 'AbortError') alert('تعذّر فتح المجلد: ' + e.message); }
+    renderFolders();
+  } else {
+    $('dirInput').dataset.add = add ? '1' : '';
+    $('dirInput').click();
+  }
+}
+$('pickBtn').onclick = () => pick(false);
+$('addBtn').onclick = () => pick(true);
+$('dirInput').onchange = e => {
+  const files = [...e.target.files];
+  if (!files.length) return;
+  const name = (files[0].webkitRelativePath || files[0].name).split('/')[0] || 'ملفات';
+  roots.push({ name, files });
+  e.target.value = '';
+  renderFolders();
+};
+
+// ---------- collect ----------
+async function collect() {
+  entries = [];
+  const minSize = (+$('minSize').value || 0) * 1024;
+  const ignore = new Set($('ignore').value.split(',').map(s => s.trim()).filter(Boolean));
+  const types = activeTypes();
+  const okType = n => !types || types.some(t => EXT[t].has(ext(n)));
+  let count = 0;
+
+  for (const r of roots) {
+    if (r.handle) {
+      const stack = [[r.handle, r.name]];
+      while (stack.length) {
+        if (stopFlag) return;
+        const [dir, path] = stack.pop();
+        try {
+          for await (const [name, h] of dir.entries()) {
+            if (h.kind === 'directory') { if (!ignore.has(name)) stack.push([h, path + '/' + name]); continue; }
+            if (!okType(name)) continue;
+            try {
+              const f = await h.getFile();
+              if (f.size < minSize) continue;
+              entries.push({ name, path: path + '/' + name, size: f.size, mtime: f.lastModified, handle: h, parent: dir });
+            } catch {}
+            if (++count % 200 === 0) { setStatus(`جارٍ قراءة المجلدات… ${count} ملف`); await tick(); }
+          }
+        } catch (e) { console.warn('skip', path, e); }
+      }
+    } else {
+      for (const f of r.files) {
+        const path = f.webkitRelativePath || (r.name + '/' + f.name);
+        if (path.split('/').slice(0, -1).some(p => ignore.has(p))) continue;
+        if (!okType(f.name) || f.size < minSize) continue;
+        entries.push({ name: f.name, path, size: f.size, mtime: f.lastModified, file: f });
+      }
+    }
+  }
+}
+
+const getFile = e => e.file ? Promise.resolve(e.file) : e.handle.getFile();
+
+// ---------- hashing (streamed, chunked SHA-256 tree hash) ----------
+const CHUNK = 4 * 1024 * 1024;
+const subtle = window.crypto && crypto.subtle;
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+function fnv(bytes, h1 = 0x811c9dc5, h2 = 0x01000193) { // fallback when crypto.subtle is unavailable
+  for (let i = 0; i < bytes.length; i++) { h1 = Math.imul(h1 ^ bytes[i], 16777619); h2 = Math.imul(h2 ^ bytes[i], 2246822519) + 0x9e3779b9 | 0; }
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+async function digest(u8) { return subtle ? hex(await subtle.digest('SHA-256', u8)) : fnv(u8); }
+
+async function hashFile(e, limit, onBytes) {
+  const f = await getFile(e);
+  const end = limit ? Math.min(limit, f.size) : f.size;
+  if (end <= CHUNK) { const b = new Uint8Array(await f.slice(0, end).arrayBuffer()); onBytes && onBytes(b.length); return digest(b); }
+  const parts = [];
+  for (let off = 0; off < end; off += CHUNK) {
+    if (stopFlag) throw new Error('stopped');
+    const b = new Uint8Array(await f.slice(off, Math.min(end, off + CHUNK)).arrayBuffer());
+    parts.push(await digest(b)); onBytes && onBytes(b.length);
+  }
+  return digest(new TextEncoder().encode(parts.join('')));
+}
+
+function bucket(list, keyFn) {
+  const m = new Map();
+  for (const e of list) { const k = keyFn(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); }
+  return [...m.values()].filter(g => g.length > 1);
+}
+
+// ---------- scan ----------
+async function scan() {
+  scanning = true; stopFlag = false;
+  $('scanBtn').disabled = true; $('stopBtn').disabled = false; $('pickBtn').disabled = $('addBtn').disabled = true;
+  selected.clear(); groups = []; render();
+  const t0 = performance.now();
+  try {
+    setStatus('جارٍ قراءة المجلدات…', 2);
+    await collect();
+    if (stopFlag) throw new Error('stopped');
+    $('sFiles').textContent = entries.length.toLocaleString('ar');
+    const mode = $('mode').value, ci = $('caseIns').value === '1';
+    const nm = e => ci ? e.name.toLowerCase() : e.name;
+    let result = [];
+
+    if (mode === 'name') result = bucket(entries, nm);
+    else if (mode === 'size') result = bucket(entries, e => e.size);
+    else if (mode === 'namesize') result = bucket(entries, e => nm(e) + '\u0000' + e.size);
+    else {
+      // 1) by size  2) quick hash of first 64KB  3) full content hash
+      const bySize = bucket(entries, e => e.size);
+      let cands = bySize.flat();
+      let done = 0;
+      const quick = [];
+      for (const g of bySize) {
+        for (const e of g) {
+          if (stopFlag) throw new Error('stopped');
+          try { e.qh = await hashFile(e, 65536); } catch (err) { if (stopFlag) throw err; e.qh = 'err:' + e.path; }
+          if (++done % 20 === 0) { setStatus(`فحص أولي ${done}/${cands.length}`, 5 + 25 * done / cands.length); await tick(); }
+        }
+        quick.push(...bucket(g, e => e.qh));
+      }
+      const full = quick.flat();
+      const totalBytes = full.reduce((s, e) => s + e.size, 0) || 1;
+      let bytes = 0, n = 0;
+      for (const g of quick) {
+        if (g[0].size <= 65536) { g.forEach(e => e.h = e.qh); }
+        else for (const e of g) {
+          if (stopFlag) throw new Error('stopped');
+          try {
+            e.h = await hashFile(e, 0, b => { bytes += b; setStatus(`حساب البصمات ${n}/${full.length} — ${fmt(bytes)} من ${fmt(totalBytes)} — ${e.name}`, 30 + 70 * bytes / totalBytes); });
+          } catch (err) { if (stopFlag) throw err; e.h = 'err:' + e.path; }
+          n++; await tick();
+        }
+        result.push(...bucket(g, e => e.size + ':' + e.h));
+      }
+    }
+
+    groups = result.map(items => ({ items, waste: items[0].size * (items.length - 1) }));
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    setStatus(`اكتمل الفحص خلال ${secs} ثانية — ${groups.length} مجموعة مكررة.`, 100);
+  } catch (err) {
+    if (err.message === 'stopped') setStatus('تم إيقاف الفحص.', 0);
+    else { console.error(err); setStatus('حدث خطأ: ' + err.message, 0); }
+  }
+  scanning = false;
+  $('stopBtn').disabled = true; $('pickBtn').disabled = $('addBtn').disabled = false;
+  renderFolders(); render();
+}
+$('scanBtn').onclick = scan;
+$('stopBtn').onclick = () => { stopFlag = true; };
+$('clearBtn').onclick = () => {
+  if (scanning) return;
+  roots = []; entries = []; groups = []; selected.clear();
+  $('sFiles').textContent = '0'; setStatus('جاهز.', 0); renderFolders(); render(); clearPreview();
+};
+
+// ---------- render ----------
+function updateStats() {
+  const dups = groups.reduce((s, g) => s + g.items.length - 1, 0);
+  $('sGroups').textContent = groups.length.toLocaleString('ar');
+  $('sDups').textContent = dups.toLocaleString('ar');
+  $('sWaste').textContent = fmt(groups.reduce((s, g) => s + g.waste, 0));
+  $('sSel').textContent = fmt([...selected].reduce((s, e) => s + e.size, 0)) + ` (${selected.size})`;
+  const has = groups.length > 0;
+  $('autoBtn').disabled = $('noneBtn').disabled = $('csvBtn').disabled = !has;
+  $('delBtn').disabled = !selected.size || !hasFSA;
+}
+
+function render() {
+  const tb = $('tbody');
+  if (!groups.length) {
+    tb.innerHTML = `<tr><td colspan="5" class="empty">${entries.length && !scanning ? 'لا توجد ملفات مكررة 🎉' : 'اختر مجلدًا ثم اضغط «بدء الفحص».'}</td></tr>`;
+    updateStats(); return;
+  }
+  const list = $('sortWaste').checked ? [...groups].sort((a, b) => b.waste - a.waste) : groups;
+  const frag = document.createDocumentFragment();
+  const MAX = 3000; let rows = 0;
+  list.forEach((g, gi) => {
+    if (rows > MAX) return;
+    const tr = document.createElement('tr'); tr.className = 'group';
+    tr.innerHTML = `<td colspan="5">المجموعة ${gi + 1} — ${g.items.length} ملفات × ${fmt(g.items[0].size)} — مهدر: ${fmt(g.waste)}</td>`;
+    frag.appendChild(tr);
+    const allSel = g.items.every(e => selected.has(e));
+    for (const e of g.items) {
+      const r = document.createElement('tr'); rows++;
+      r.className = 'file' + (selected.has(e) ? ' sel' : ' keep');
+      r.innerHTML = `<td><input type="checkbox" ${selected.has(e) ? 'checked' : ''} title="تحديد للحذف"></td>
+        <td>${esc(e.name)} ${!selected.has(e) ? '<span class="tag">محتفظ به</span>' : ''}</td>
+        <td><span class="num">${fmt(e.size)}</span></td><td>${fmtDate(e.mtime)}</td><td class="path">${esc(dirOf(e.path))}</td>`;
+      const cb = r.querySelector('input');
+      cb.onclick = ev => { ev.stopPropagation(); toggle(e, g, cb.checked); };
+      r.onclick = () => { showPreview(e, r); };
+      frag.appendChild(r);
+    }
+    if (allSel) { const w = document.createElement('tr'); w.innerHTML = `<td colspan="5" style="color:var(--danger);font-size:12px">⚠ تم تحديد جميع نسخ هذه المجموعة — لن تبقى أي نسخة!</td>`; frag.appendChild(w); }
+  });
+  if (rows > MAX) { const w = document.createElement('tr'); w.innerHTML = `<td colspan="5" class="note">تم عرض أول ${MAX} ملف فقط. صدّر CSV لرؤية الكل.</td>`; frag.appendChild(w); }
+  tb.replaceChildren(frag);
+  updateStats();
+}
+$('sortWaste').onchange = render;
+
+function toggle(e, g, on) {
+  on ? selected.add(e) : selected.delete(e);
+  render();
+}
+
+function autoSelect() {
+  const rule = $('keepRule').value;
+  const pickKeep = items => {
+    const a = [...items];
+    switch (rule) {
+      case 'oldest': return a.sort((x, y) => x.mtime - y.mtime)[0];
+      case 'newest': return a.sort((x, y) => y.mtime - x.mtime)[0];
+      case 'shortpath': return a.sort((x, y) => x.path.length - y.path.length)[0];
+      case 'longpath': return a.sort((x, y) => y.path.length - x.path.length)[0];
+      default: return a[0];
+    }
+  };
+  selected.clear();
+  for (const g of groups) { const k = pickKeep(g.items); g.items.forEach(e => e !== k && selected.add(e)); }
+  render();
+}
+$('autoBtn').onclick = autoSelect;
+$('noneBtn').onclick = () => { selected.clear(); render(); };
+
+// ---------- preview ----------
+function clearPreview() {
+  if (previewURL) URL.revokeObjectURL(previewURL); previewURL = null;
+  $('previewBox').textContent = 'اضغط على ملف لمعاينته'; $('previewInfo').textContent = '';
+}
+async function showPreview(e, row) {
+  if (activeRow) activeRow.classList.remove('active');
+  activeRow = row; row.classList.add('active');
+  clearPreview();
+  const box = $('previewBox');
+  $('previewInfo').innerHTML = `<b>${esc(e.name)}</b><br>${fmt(e.size)} — ${fmtDate(e.mtime)}<br>${esc(e.path)}${e.h ? '<br>SHA: ' + e.h.slice(0, 20) + '…' : ''}`;
+  try {
+    const f = await getFile(e); const x = ext(e.name);
+    if (EXT.image.has(x) && x !== 'raw' && x !== 'cr2' && x !== 'nef' && x !== 'arw' && x !== 'dng') {
+      previewURL = URL.createObjectURL(f); box.innerHTML = ''; const img = new Image(); img.src = previewURL; img.alt = e.name;
+      img.onerror = () => box.textContent = 'لا يمكن معاينة هذه الصورة'; box.appendChild(img);
+    } else if (EXT.video.has(x)) {
+      previewURL = URL.createObjectURL(f); box.innerHTML = `<video controls src="${previewURL}"></video>`;
+    } else if (EXT.audio.has(x)) {
+      previewURL = URL.createObjectURL(f); box.innerHTML = `<audio controls src="${previewURL}"></audio>`;
+    } else if (/^(txt|md|csv|json|js|css|html|xml|log|ini|py)$/.test(x)) {
+      const t = await f.slice(0, 4000).text();
+      box.innerHTML = `<pre style="text-align:left;direction:ltr;white-space:pre-wrap;font-size:11px;margin:0;max-height:340px;overflow:auto;width:100%">${esc(t)}</pre>`;
+    } else box.textContent = 'لا تتوفر معاينة لهذا النوع (.' + (x || '؟') + ')';
+  } catch (err) { box.textContent = 'تعذّرت قراءة الملف'; }
+}
+
+// ---------- export ----------
+$('csvBtn').onclick = () => {
+  const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+  const lines = [['group', 'action', 'name', 'size_bytes', 'modified', 'path', 'hash'].join(',')];
+  groups.forEach((g, i) => g.items.forEach(e => lines.push([i + 1, selected.has(e) ? 'delete' : 'keep', q(e.name), e.size, q(new Date(e.mtime).toISOString()), q(e.path), e.h || ''].join(','))));
+  const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'duplicates.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+// ---------- delete ----------
+$('delBtn').onclick = async () => {
+  const list = [...selected];
+  if (!list.length) return;
+  const fullGroups = groups.filter(g => g.items.every(e => selected.has(e))).length;
+  let msg = `سيتم حذف ${list.length} ملف نهائيًا (${fmt(list.reduce((s, e) => s + e.size, 0))}).\nلا يمكن التراجع عن هذه العملية.`;
+  if (fullGroups) msg += `\n\n⚠ تحذير: ${fullGroups} مجموعة سيتم حذف جميع نسخها!`;
+  if (!confirm(msg)) return;
+  let ok = 0, fail = 0;
+  for (const e of list) {
+    try {
+      if ((await e.parent.queryPermission({ mode: 'readwrite' })) !== 'granted' &&
+          (await e.parent.requestPermission({ mode: 'readwrite' })) !== 'granted') throw new Error('denied');
+      await e.parent.removeEntry(e.name);
+      ok++; selected.delete(e);
+      for (const g of groups) { const i = g.items.indexOf(e); if (i >= 0) g.items.splice(i, 1); }
+      entries.splice(entries.indexOf(e), 1);
+    } catch (err) { console.warn('delete failed', e.path, err); fail++; }
+    setStatus(`جارٍ الحذف… ${ok + fail}/${list.length}`, 100 * (ok + fail) / list.length);
+  }
+  groups = groups.filter(g => g.items.length > 1);
+  groups.forEach(g => g.waste = g.items[0].size * (g.items.length - 1));
+  $('sFiles').textContent = entries.length.toLocaleString('ar');
+  setStatus(`تم حذف ${ok} ملف${fail ? ` — فشل حذف ${fail}` : ''}.`, 100);
+  clearPreview(); render();
+};
+
+renderFolders();
+})();
+</script>
+</body>
+</html>
