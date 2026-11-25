@@ -8,63 +8,76 @@
 :root{
   --bg:#f3f5f9;--panel:#ffffff;--text:#1d2433;--muted:#6b7487;--line:#dfe3ea;
   --accent:#2f5fd0;--accent-soft:#e6edfc;--danger:#c93838;--danger-soft:#fbe9e9;
-  --ok:#24894a;--row-alt:#f8f9fc;--head:#26324d;--head-text:#fff;--keep:#e8f5ec;
+  --ok:#24894a;--ok-soft:#e8f5ec;--row-alt:#f8f9fc;--head:#26324d;--head-text:#fff;--warn:#b26b00;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#12151c;--panel:#1b202b;--text:#e4e8f0;--muted:#97a0b3;--line:#2c3342;
   --accent:#6f95ff;--accent-soft:#232f4d;--danger:#ff7171;--danger-soft:#3a2224;
-  --ok:#5fd08a;--row-alt:#1f2531;--head:#0d1017;--head-text:#e4e8f0;--keep:#1e3326;
+  --ok:#5fd08a;--ok-soft:#1e3326;--row-alt:#1f2531;--head:#0d1017;--head-text:#e4e8f0;--warn:#f0b04a;
 }}
 :root[data-theme="dark"]{
   --bg:#12151c;--panel:#1b202b;--text:#e4e8f0;--muted:#97a0b3;--line:#2c3342;
   --accent:#6f95ff;--accent-soft:#232f4d;--danger:#ff7171;--danger-soft:#3a2224;
-  --ok:#5fd08a;--row-alt:#1f2531;--head:#0d1017;--head-text:#e4e8f0;--keep:#1e3326;
+  --ok:#5fd08a;--ok-soft:#1e3326;--row-alt:#1f2531;--head:#0d1017;--head-text:#e4e8f0;--warn:#f0b04a;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
-header{background:var(--head);color:var(--head-text);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:var(--head);color:var(--head-text);padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 header h1{font-size:17px;margin:0;flex:1}
-button,select,input[type=number],input[type=text]{font:inherit;color:inherit}
+button,select,input{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
 button:hover:not(:disabled){border-color:var(--accent)}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 button.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+button.sm{padding:3px 8px;font-size:12px}
 header button{background:transparent;color:var(--head-text);border-color:rgba(255,255,255,.3)}
-main{max-width:1300px;margin:0 auto;padding:16px}
+select,input[type=number],input[type=text],input[type=search]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+main{max-width:1320px;margin:0 auto;padding:16px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
 .opts label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:13px}
-.opts select,.opts input{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;background:var(--bg);font-size:13px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;background:var(--bg);font-size:13px;user-select:none}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.root-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;background:var(--bg);font-size:13px}
+[dir=ltr] .root-chip{padding:2px 10px 2px 4px}
+.root-chip button{border:0;background:transparent;padding:2px 6px}
+.root-chip.prot{border-color:var(--ok);background:var(--ok-soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.stat b{display:block;font-size:22px;direction:ltr;unicode-bidi:isolate;text-align:right}
-.num{direction:ltr;unicode-bidi:isolate}
-#keepRule{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.stat b{display:block;font-size:22px;direction:ltr;unicode-bidi:isolate;text-align:start}
 .stat span{color:var(--muted);font-size:12px}
 .stat.red b{color:var(--danger)}.stat.green b{color:var(--ok)}
-.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:12px}
 .progress div{height:100%;width:0;background:var(--accent);transition:width .15s}
 #status{color:var(--muted);font-size:13px;margin-top:6px;word-break:break-all}
-.layout{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:-1px;position:relative}
+.tabs button{border-radius:8px 8px 0 0;border-bottom-color:transparent;background:var(--bg)}
+.tabs button.on{background:var(--panel);border-color:var(--line);border-bottom-color:var(--panel);color:var(--accent);font-weight:600}
+.tab{border-top-left-radius:0;border-top-right-radius:0}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start;margin-top:10px}
 @media (max-width:900px){.layout{grid-template-columns:1fr}#preview{position:static!important}}
-.tablewrap{overflow-x:auto;max-height:65vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
-th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th{position:sticky;top:0;background:var(--panel);z-index:1;color:var(--muted);font-weight:600}
-td.path{white-space:normal;word-break:break-all;color:var(--muted);max-width:380px}
-tr.group td{background:var(--accent-soft);font-weight:600;color:var(--accent)}
-tr.file{cursor:pointer}
-tr.file:hover td{background:var(--row-alt)}
-tr.file.sel td{background:var(--danger-soft)}
-tr.file.keep td:first-child{box-shadow:inset -3px 0 var(--ok)}
-tr.file.active td{outline:1px solid var(--accent);outline-offset:-1px}
-.tag{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--keep);color:var(--ok)}
-#preview{position:sticky;top:14px}
+.vwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.vinner{min-width:780px}
+.vrow{display:grid;grid-template-columns:34px minmax(150px,2fr) 92px 140px 92px minmax(160px,3fr);align-items:center;height:34px;padding:0 6px;border-bottom:1px solid var(--line);font-size:13px;gap:6px}
+.vrow>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vhead{background:var(--panel);color:var(--muted);font-weight:600}
+.vscroll{height:62vh;overflow-y:auto;position:relative}
+.vsizer{position:relative}
+.vscroll .vrow{position:absolute;left:0;right:0}
+.vrow.grp{background:var(--accent-soft);color:var(--accent);font-weight:600;grid-template-columns:1fr auto}
+.vrow.grp.warn{background:var(--danger-soft);color:var(--danger)}
+.vrow.file{cursor:pointer}
+.vrow.file:hover{background:var(--row-alt)}
+.vrow.file.sel{background:var(--danger-soft)}
+.vrow.file.active{outline:2px solid var(--accent);outline-offset:-2px}
+.vrow .path{color:var(--muted)}
+.num{direction:ltr;unicode-bidi:isolate}
+.tag{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);margin-inline-start:4px}
+.tag.prot{background:var(--ok);color:#fff}
+#preview{position:sticky;top:14px;margin:0}
 #previewBox{min-height:200px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:8px;overflow:hidden;color:var(--muted);text-align:center;padding:6px}
 #previewBox img,#previewBox video{max-width:100%;max-height:340px}
 #previewBox audio{width:100%}
@@ -72,140 +85,557 @@ tr.file.active td{outline:1px solid var(--accent);outline-offset:-1px}
 .note{font-size:12px;color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
 .hidden{display:none!important}
+table.simple{border-collapse:collapse;width:100%;font-size:13px}
+table.simple th,table.simple td{padding:6px 8px;text-align:start;border-bottom:1px solid var(--line)}
+table.simple th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
+table.simple td.p{word-break:break-all}
+.scrollbox{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.chart h3{font-size:14px;margin:0 0 10px}
+.bar{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:8px;align-items:center;margin-bottom:6px;font-size:12px}
+.bar .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.bar .track{background:var(--bg);border-radius:4px;height:22px;position:relative}
+.bar .fill{background:var(--accent);height:100%;border-radius:4px;min-width:2px}
+.bar .val{font-size:11px;color:var(--text);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-box{background:var(--panel);border-radius:12px;max-width:1200px;width:100%;max-height:92vh;overflow:auto;padding:16px;position:relative}
+.modal-close{position:absolute;top:10px;inset-inline-end:10px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.card{border:2px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.card.sel{border-color:var(--danger);background:var(--danger-soft)}
+.card.keep{border-color:var(--ok)}
+.card .media{height:200px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:6px;overflow:hidden;color:var(--muted);font-size:12px;text-align:center}
+.card .media img,.card .media video{max-width:100%;max-height:100%}
+.card .meta{font-size:12px;color:var(--muted);word-break:break-all}
+.card .meta b{color:var(--text)}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;font-family:inherit;background:var(--bg)}
+input[type=range]{width:100%}
 </style>
 </head>
 <body>
 <header>
-  <h1>🗂️ مكتشف الملفات المكررة</h1>
-  <button id="themeBtn" title="تبديل المظهر">🌓 المظهر</button>
+  <h1 data-i18n="title"></h1>
+  <button id="helpBtn" title="?">⌨️</button>
+  <button id="langBtn"></button>
+  <button id="themeBtn">🌓</button>
 </header>
 
 <main>
   <section class="panel">
     <div class="row">
-      <button class="primary" id="pickBtn">📁 اختيار مجلد للفحص</button>
-      <button id="addBtn">➕ إضافة مجلد آخر</button>
+      <button class="primary" id="pickBtn" data-i18n="pick"></button>
+      <button id="addBtn" data-i18n="add"></button>
       <input type="file" id="dirInput" webkitdirectory directory multiple class="hidden">
-      <button id="scanBtn" disabled>🔍 بدء الفحص</button>
-      <button id="stopBtn" disabled>⏹ إيقاف</button>
-      <button id="clearBtn">🧹 مسح</button>
+      <button id="scanBtn" data-i18n="scan" disabled></button>
+      <button id="stopBtn" data-i18n="stop" disabled></button>
+      <button id="clearBtn" data-i18n="clear"></button>
     </div>
-    <div id="folders" class="note" style="margin-top:8px">لم يتم اختيار أي مجلد بعد.</div>
+    <div id="roots" class="row" style="margin-top:10px"></div>
 
     <div class="opts">
-      <label>طريقة المقارنة
+      <label><span data-i18n="mode"></span>
         <select id="mode">
-          <option value="hash">المحتوى (بصمة SHA‑256) — الأدق</option>
-          <option value="namesize">الاسم + الحجم</option>
-          <option value="size">الحجم فقط</option>
-          <option value="name">الاسم فقط</option>
+          <option value="hash" data-i18n="m_hash"></option>
+          <option value="phash" data-i18n="m_phash"></option>
+          <option value="namesize" data-i18n="m_namesize"></option>
+          <option value="simname" data-i18n="m_simname"></option>
+          <option value="size" data-i18n="m_size"></option>
+          <option value="name" data-i18n="m_name"></option>
         </select>
       </label>
-      <label>الحد الأدنى للحجم (KB)
-        <input type="number" id="minSize" value="1" min="0">
+      <label id="thrWrap" class="hidden"><span><span data-i18n="thr"></span>: <b id="thrVal">6</b></span>
+        <input type="range" id="thr" min="0" max="16" value="6">
+        <span class="row" style="justify-content:space-between"><span data-i18n="thrStrict"></span><span data-i18n="thrLoose"></span></span>
       </label>
-      <label>تجاهل المجلدات (مفصولة بفاصلة)
-        <input type="text" id="ignore" value="node_modules,.git">
+      <label><span data-i18n="minSize"></span><input type="number" id="minSize" value="1" min="0"></label>
+      <label><span data-i18n="ignore"></span><input type="text" id="ignore" value="node_modules,.git,_duplicates"></label>
+      <label><span data-i18n="caseIns"></span>
+        <select id="caseIns"><option value="1" data-i18n="yes"></option><option value="0" data-i18n="no"></option></select>
       </label>
-      <label>تجاهل حالة الأحرف في الأسماء
-        <select id="caseIns"><option value="1">نعم</option><option value="0">لا</option></select>
+      <label><span data-i18n="cache"></span>
+        <span class="row"><select id="useCache" style="flex:1"><option value="1" data-i18n="yes"></option><option value="0" data-i18n="no"></option></select>
+        <button class="sm" id="clearCacheBtn" data-i18n="clearCache"></button></span>
+        <span class="note" id="cacheInfo"></span>
       </label>
     </div>
     <div style="margin-top:12px">
-      <div class="note" style="margin-bottom:6px">أنواع الملفات:</div>
+      <div class="note" style="margin-bottom:6px" data-i18n="types"></div>
       <div class="chips" id="types">
-        <span class="chip on" data-t="all">الكل</span>
-        <span class="chip" data-t="image">صور</span>
-        <span class="chip" data-t="audio">موسيقى</span>
-        <span class="chip" data-t="video">فيديو</span>
-        <span class="chip" data-t="doc">مستندات</span>
-        <span class="chip" data-t="archive">أرشيفات</span>
+        <span class="chip on" data-t="all" data-i18n="t_all"></span>
+        <span class="chip" data-t="image" data-i18n="t_image"></span>
+        <span class="chip" data-t="audio" data-i18n="t_audio"></span>
+        <span class="chip" data-t="video" data-i18n="t_video"></span>
+        <span class="chip" data-t="doc" data-i18n="t_doc"></span>
+        <span class="chip" data-t="archive" data-i18n="t_archive"></span>
       </div>
     </div>
     <div class="progress"><div id="bar"></div></div>
-    <div id="status">جاهز.</div>
+    <div id="status"></div>
   </section>
 
   <section class="stats">
-    <div class="stat"><b id="sFiles">0</b><span>ملفات مفحوصة</span></div>
-    <div class="stat"><b id="sGroups">0</b><span>مجموعات مكررة</span></div>
-    <div class="stat red"><b id="sDups">0</b><span>ملفات مكررة</span></div>
-    <div class="stat green"><b id="sWaste">0 B</b><span>مساحة يمكن توفيرها</span></div>
-    <div class="stat"><b id="sSel">0 B</b><span>المحدد للحذف</span></div>
+    <div class="stat"><b id="sFiles">0</b><span data-i18n="s_files"></span></div>
+    <div class="stat"><b id="sGroups">0</b><span data-i18n="s_groups"></span></div>
+    <div class="stat red"><b id="sDups">0</b><span data-i18n="s_dups"></span></div>
+    <div class="stat green"><b id="sWaste">0 B</b><span data-i18n="s_waste"></span></div>
+    <div class="stat"><b id="sSel">0 B</b><span data-i18n="s_sel"></span></div>
   </section>
 
-  <section class="panel" style="margin-top:14px">
-    <div class="row" style="margin-bottom:10px">
-      <span class="note">تحديد تلقائي — الاحتفاظ بـ:</span>
+  <nav class="tabs" id="tabs">
+    <button data-tab="dups" class="on" data-i18n="tab_dups"></button>
+    <button data-tab="folders" data-i18n="tab_folders"></button>
+    <button data-tab="charts" data-i18n="tab_charts"></button>
+    <button data-tab="cleanup" data-i18n="tab_cleanup"></button>
+    <button data-tab="log" data-i18n="tab_log"></button>
+  </nav>
+
+  <!-- duplicates -->
+  <section class="panel tab" id="tab-dups">
+    <div class="row">
+      <input type="search" id="search" data-i18n-ph="search" style="flex:1;min-width:180px">
+      <span class="note" data-i18n="keepBy"></span>
       <select id="keepRule">
-        <option value="oldest">الأقدم</option>
-        <option value="newest">الأحدث</option>
-        <option value="shortpath">أقصر مسار</option>
-        <option value="longpath">أطول مسار</option>
-        <option value="first">أول ملف في المجموعة</option>
+        <option value="oldest" data-i18n="k_oldest"></option>
+        <option value="newest" data-i18n="k_newest"></option>
+        <option value="resolution" data-i18n="k_resolution"></option>
+        <option value="largest" data-i18n="k_largest"></option>
+        <option value="shortpath" data-i18n="k_shortpath"></option>
+        <option value="longpath" data-i18n="k_longpath"></option>
+        <option value="first" data-i18n="k_first"></option>
       </select>
-      <button id="autoBtn" disabled>✔ تحديد التكرارات</button>
-      <button id="noneBtn" disabled>إلغاء التحديد</button>
-      <label class="note"><input type="checkbox" id="sortWaste" checked> ترتيب حسب المساحة المهدرة</label>
+      <button id="autoBtn" data-i18n="auto" disabled></button>
+      <button id="noneBtn" data-i18n="none" disabled></button>
+      <label class="note"><input type="checkbox" id="sortWaste" checked> <span data-i18n="sortWaste"></span></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="actionSel">
+        <option value="move" data-i18n="a_move"></option>
+        <option value="delete" data-i18n="a_delete"></option>
+      </select>
+      <button class="danger" id="runBtn" data-i18n="run" disabled></button>
+      <button id="undoBtn" data-i18n="undo" disabled></button>
       <span style="flex:1"></span>
-      <button id="csvBtn" disabled>⬇ تصدير CSV</button>
-      <button class="danger" id="delBtn" disabled>🗑 حذف المحدد</button>
+      <button id="csvBtn" data-i18n="csv" disabled></button>
     </div>
     <div class="layout">
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th style="width:30px"></th><th>الاسم</th><th>الحجم</th><th>تاريخ التعديل</th><th>المجلد</th></tr></thead>
-          <tbody id="tbody"><tr><td colspan="5" class="empty">اختر مجلدًا ثم اضغط «بدء الفحص».</td></tr></tbody>
-        </table>
-      </div>
-      <aside id="preview" class="panel" style="margin:0">
-        <div class="note" style="margin-bottom:6px">معاينة</div>
-        <div id="previewBox">اضغط على ملف لمعاينته</div>
+      <div class="vwrap"><div class="vinner">
+        <div class="vrow vhead"><div></div><div data-i18n="col_name"></div><div data-i18n="col_size"></div><div data-i18n="col_date"></div><div data-i18n="col_res"></div><div data-i18n="col_folder"></div></div>
+        <div class="vscroll" id="vscroll" tabindex="0"><div class="vsizer" id="vsizer"></div></div>
+      </div></div>
+      <aside id="preview" class="panel">
+        <div class="note" style="margin-bottom:6px" data-i18n="preview"></div>
+        <div id="previewBox"></div>
         <div id="previewInfo"></div>
       </aside>
     </div>
     <p class="note" id="modeNote" style="margin-top:10px"></p>
   </section>
+
+  <!-- folders -->
+  <section class="panel tab hidden" id="tab-folders">
+    <div class="note" data-i18n="f_protectedList"></div>
+    <div id="protList" class="row" style="margin:6px 0 12px"></div>
+    <div class="note" id="folderMsg" style="margin-bottom:8px"></div>
+    <div class="scrollbox"><table class="simple"><thead><tr>
+      <th data-i18n="f_folder"></th><th data-i18n="f_files"></th><th data-i18n="f_size"></th><th data-i18n="f_actions"></th>
+    </tr></thead><tbody id="folderBody"></tbody></table></div>
+  </section>
+
+  <!-- charts -->
+  <section class="panel tab hidden" id="tab-charts">
+    <div class="charts">
+      <div class="chart"><h3 data-i18n="c_type"></h3><div id="chartType"></div></div>
+      <div class="chart"><h3 data-i18n="c_folders"></h3><div id="chartFolders"></div></div>
+    </div>
+  </section>
+
+  <!-- cleanup -->
+  <section class="panel tab hidden" id="tab-cleanup">
+    <div class="row" style="margin-bottom:10px">
+      <button class="danger" id="cleanBtn" data-i18n="cl_delete" disabled></button>
+      <span class="note" id="cleanNote"></span>
+    </div>
+    <div class="charts">
+      <div><h3 style="font-size:14px" data-i18n="cl_zero"></h3><div class="scrollbox" id="zeroList"></div></div>
+      <div><h3 style="font-size:14px" data-i18n="cl_empty"></h3><div class="scrollbox" id="emptyList"></div></div>
+    </div>
+  </section>
+
+  <!-- log -->
+  <section class="panel tab hidden" id="tab-log">
+    <div class="row" style="margin-bottom:10px">
+      <button id="logCsvBtn" data-i18n="log_export"></button>
+      <button id="logClearBtn" data-i18n="log_clear"></button>
+      <span class="note" id="logCount"></span>
+    </div>
+    <div class="scrollbox"><table class="simple"><thead><tr>
+      <th data-i18n="log_time"></th><th data-i18n="log_action"></th><th data-i18n="log_path"></th><th data-i18n="log_size"></th><th data-i18n="log_dest"></th>
+    </tr></thead><tbody id="logBody"></tbody></table></div>
+  </section>
 </main>
+
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="modal-close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+
+<!-- Worker source: also evaluated on the main thread as a fallback when Workers are unavailable -->
+<script type="text/plain" id="wsrc">
+const CHUNK = 4 * 1024 * 1024;
+const subtle = self.crypto && self.crypto.subtle;
+function hex(buf){ const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i++) s += a[i].toString(16).padStart(2, '0'); return s; }
+function fnv(bytes){ let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < bytes.length; i++) { h1 = Math.imul(h1 ^ bytes[i], 16777619); h2 = Math.imul(h2 ^ bytes[i], 2246822519) + 0x9e3779b9 | 0; }
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'); }
+async function digest(u8){ return subtle ? hex(await subtle.digest('SHA-256', u8)) : fnv(u8); }
+async function hashFile(file, limit, onBytes){
+  const end = limit ? Math.min(limit, file.size) : file.size;
+  if (end <= CHUNK) { const b = new Uint8Array(await file.slice(0, end).arrayBuffer()); onBytes && onBytes(b.length); return digest(b); }
+  const parts = [];
+  for (let off = 0; off < end; off += CHUNK) {
+    const b = new Uint8Array(await file.slice(off, Math.min(end, off + CHUNK)).arrayBuffer());
+    parts.push(await digest(b)); onBytes && onBytes(b.length);
+  }
+  return digest(new TextEncoder().encode(parts.join('')));
+}
+// Perceptual difference hash (dHash, 64 bit) + image dimensions
+async function phash(file){
+  const bmp = await createImageBitmap(file);
+  const w = bmp.width, h = bmp.height, S = 32;
+  let ctx;
+  if (typeof OffscreenCanvas !== 'undefined') ctx = new OffscreenCanvas(S, S).getContext('2d');
+  else { const c = document.createElement('canvas'); c.width = c.height = S; ctx = c.getContext('2d'); }
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bmp, 0, 0, S, S); if (bmp.close) bmp.close();
+  const d = ctx.getImageData(0, 0, S, S).data;
+  const g = new Float32Array(S * S);
+  for (let i = 0; i < S * S; i++) g[i] = d[i*4] * 0.299 + d[i*4+1] * 0.587 + d[i*4+2] * 0.114;
+  const sm = new Float32Array(72);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 9; x++) {
+    const x0 = Math.floor(x * S / 9), x1 = Math.floor((x + 1) * S / 9), y0 = y * 4, y1 = y0 + 4; let s = 0, n = 0;
+    for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { s += g[yy * S + xx]; n++; }
+    sm[y * 9 + x] = s / n;
+  }
+  let a = 0, b = 0;
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const bit = sm[y*9+x] > sm[y*9+x+1] ? 1 : 0, i = y * 8 + x;
+    if (i < 32) a = (a | (bit << i)) >>> 0; else b = (b | (bit << (i - 32))) >>> 0;
+  }
+  return { ph: a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0'), w, h };
+}
+if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
+  self.onmessage = async ({ data }) => {
+    const { id, task, file, limit } = data;
+    try {
+      if (task === 'hash') postMessage({ id, result: await hashFile(file, limit, n => postMessage({ id, bytes: n })) });
+      else postMessage({ id, result: await phash(file) });
+    } catch (e) { postMessage({ id, error: String((e && e.message) || e) }); }
+  };
+}
+</script>
 
 <script>
 (() => {
+'use strict';
 const $ = id => document.getElementById(id);
 const hasFSA = 'showDirectoryPicker' in window;
+const HOLD = '_duplicates';
+const RH = 34; // virtual row height
+
+// ======================= i18n =======================
+const I18N = {
+ar: {
+  title:'🗂️ مكتشف الملفات المكررة', pick:'📁 اختيار مجلد', add:'➕ إضافة مجلد', scan:'🔍 بدء الفحص', stop:'⏹ إيقاف', clear:'🧹 مسح',
+  noRoots:'لم يتم اختيار أي مجلد بعد.', protectRoot:'حماية هذا المجلد', removeRoot:'إزالة',
+  mode:'طريقة المقارنة', m_hash:'المحتوى (بصمة SHA‑256) — الأدق', m_phash:'صور متشابهة بصريًا', m_namesize:'الاسم + الحجم',
+  m_simname:'أسماء متشابهة (نسخة، (1)، Copy)', m_size:'الحجم فقط', m_name:'الاسم فقط',
+  thr:'درجة التسامح في تشابه الصور', thrStrict:'صارم', thrLoose:'مرن',
+  minSize:'الحد الأدنى للحجم (KB)', ignore:'تجاهل المجلدات (مفصولة بفاصلة)', caseIns:'تجاهل حالة الأحرف في الأسماء', yes:'نعم', no:'لا',
+  cache:'تذكّر البصمات بين الفحوصات', clearCache:'مسح الذاكرة', cacheCount:'{n} بصمة محفوظة', cacheOff:'الذاكرة غير متاحة في هذا المتصفح',
+  types:'أنواع الملفات:', t_all:'الكل', t_image:'صور', t_audio:'موسيقى', t_video:'فيديو', t_doc:'مستندات', t_archive:'أرشيفات', t_other:'أخرى',
+  ready:'جاهز.', s_files:'ملفات مفحوصة', s_groups:'مجموعات مكررة', s_dups:'ملفات مكررة', s_waste:'مساحة يمكن توفيرها', s_sel:'المحدد',
+  tab_dups:'المكررات', tab_folders:'المجلدات', tab_charts:'إحصائيات', tab_cleanup:'تنظيف', tab_log:'السجل',
+  search:'بحث بالاسم أو المجلد… ( / )', keepBy:'الاحتفاظ بـ:',
+  k_oldest:'الأقدم', k_newest:'الأحدث', k_resolution:'أعلى دقة (للصور)', k_largest:'الأكبر حجمًا', k_shortpath:'أقصر مسار', k_longpath:'أطول مسار', k_first:'أول ملف',
+  auto:'✔ تحديد التكرارات', none:'إلغاء التحديد', sortWaste:'ترتيب حسب المساحة المهدرة',
+  a_move:'📦 نقل إلى مجلد _duplicates (آمن، يمكن التراجع)', a_delete:'🗑 حذف نهائي', run:'تنفيذ على المحدد', undo:'↩ تراجع عن آخر نقل', csv:'⬇ تصدير CSV',
+  col_name:'الاسم', col_size:'الحجم', col_date:'تاريخ التعديل', col_res:'الأبعاد', col_folder:'المجلد',
+  preview:'معاينة', previewHint:'اضغط على ملف لمعاينته', noPreview:'لا تتوفر معاينة لهذا النوع', cantRead:'تعذّرت قراءة الملف',
+  emptyStart:'اختر مجلدًا ثم اضغط «بدء الفحص».', noDups:'لا توجد ملفات مكررة 🎉', noMatch:'لا توجد نتائج للبحث.',
+  groupHdr:'المجموعة {i} — {n} ملفات — مهدر: {w}', allSelWarn:'⚠ كل النسخ محددة!', compare:'مقارنة',
+  kept:'محتفظ به', protectedTag:'🔒 محمي', isProtected:'هذا الملف داخل مجلد محمي ولا يمكن تحديده.',
+  fsaOk:'وضع كامل: يمكن نقل الملفات أو حذفها مباشرة من القرص.', fsaNo:'متصفحك لا يدعم الوصول المباشر للملفات: الفحص والتصدير متاحان، أما النقل والحذف فيتطلبان Chrome أو Edge على الحاسوب.',
+  st_reading:'جارٍ قراءة المجلدات… {n} ملف', st_quick:'فحص أولي {i}/{n}', st_full:'حساب البصمات {i}/{n} — {b} من {t}',
+  st_phash:'تحليل الصور {i}/{n}', st_cluster:'مقارنة الصور {p}%', st_done:'اكتمل الفحص خلال {s} ثانية — {g} مجموعة. من الذاكرة: {c} — عمليات متوازية: {w}',
+  st_stopped:'تم إيقاف الفحص.', st_error:'حدث خطأ: {m}',
+  confirmMove:'سيتم نقل {n} ملف ({s}) إلى مجلد «_duplicates» داخل كل مجلد رئيسي.\nيمكنك التراجع لاحقًا.',
+  confirmDelete:'سيتم حذف {n} ملف نهائيًا ({s}).\nلا يمكن التراجع عن هذه العملية!', warnFull:'\n\n⚠ تحذير: {n} مجموعة سيتم إزالة جميع نسخها!',
+  st_working:'جارٍ التنفيذ… {i}/{n}', st_actDone:'تم: {ok} ملف.', failPart:' فشل: {n}.', noFsaAct:'النقل والحذف يتطلبان Chrome أو Edge على الحاسوب واختيار المجلد بزر «اختيار مجلد».',
+  undoDone:'تمت استعادة {ok} ملف.', confirmUndo:'استعادة {n} ملف إلى أماكنها الأصلية؟',
+  f_folder:'المجلد', f_files:'ملفات مكررة', f_size:'الحجم', f_actions:'إجراءات', f_selHere:'حدد الكل هنا', f_keepHere:'احتفظ هنا',
+  f_protect:'🔒 حماية', f_unprotect:'🔓 إلغاء الحماية', f_protectedList:'المجلدات المحمية (لا يُحدد منها أي ملف أبدًا، وتُفضَّل نسخها عند الاحتفاظ):', f_none:'لا يوجد',
+  f_skipped:'تُركت {n} نسخة دون تحديد حتى لا تُحذف جميع نسخ مجموعة.', f_root:'(المجلد الرئيسي)',
+  c_type:'المساحة المهدرة حسب نوع الملف', c_folders:'أكثر 10 مجلدات تحتوي على ملفات مكررة (حسب الحجم)', c_empty:'لا توجد بيانات بعد — قم بالفحص أولًا.',
+  cl_zero:'ملفات فارغة (0 بايت)', cl_empty:'مجلدات فارغة', cl_delete:'🗑 حذف العناصر المحددة', cl_none:'لا شيء', cl_noFsa:'اكتشاف المجلدات الفارغة والحذف يتطلبان Chrome أو Edge.',
+  cl_confirm:'حذف {n} عنصر فارغ؟', cl_note:'العناصر الفارغة لا تحتوي على بيانات، لذا تُحذف مباشرة.',
+  log_export:'⬇ تصدير السجل', log_clear:'مسح السجل', log_time:'الوقت', log_action:'العملية', log_path:'المسار', log_size:'الحجم', log_dest:'الوجهة',
+  log_empty:'السجل فارغ.', log_count:'{n} عملية مسجلة', log_confirmClear:'مسح السجل بالكامل؟',
+  act_move:'نقل', act_delete:'حذف', act_restore:'استعادة', act_clean:'تنظيف',
+  help:'اختصارات لوحة المفاتيح', h_nav:'التنقل بين الملفات', h_toggle:'تحديد / إلغاء تحديد الملف', h_cmp:'مقارنة مجموعة الملف', h_run:'تنفيذ الإجراء على المحدد',
+  h_search:'البحث', h_auto:'تحديد التكرارات تلقائيًا', h_help:'هذه النافذة', h_esc:'إغلاق النافذة',
+  keepOnly:'✔ احتفظ بهذا فقط', markDel:'تحديد', cmpTitle:'مقارنة المجموعة {i}', langBtn:'English', themeTitle:'المظهر'
+},
+en: {
+  title:'🗂️ Duplicate File Finder', pick:'📁 Choose folder', add:'➕ Add folder', scan:'🔍 Start scan', stop:'⏹ Stop', clear:'🧹 Clear',
+  noRoots:'No folder selected yet.', protectRoot:'Protect this folder', removeRoot:'Remove',
+  mode:'Compare by', m_hash:'Content (SHA‑256) — exact', m_phash:'Visually similar images', m_namesize:'Name + size',
+  m_simname:'Similar names (copy, (1)…)', m_size:'Size only', m_name:'Name only',
+  thr:'Image similarity tolerance', thrStrict:'Strict', thrLoose:'Loose',
+  minSize:'Minimum size (KB)', ignore:'Ignore folders (comma separated)', caseIns:'Ignore letter case in names', yes:'Yes', no:'No',
+  cache:'Remember fingerprints between scans', clearCache:'Clear cache', cacheCount:'{n} fingerprints cached', cacheOff:'Cache unavailable in this browser',
+  types:'File types:', t_all:'All', t_image:'Images', t_audio:'Music', t_video:'Video', t_doc:'Documents', t_archive:'Archives', t_other:'Other',
+  ready:'Ready.', s_files:'Files scanned', s_groups:'Duplicate groups', s_dups:'Duplicate files', s_waste:'Space you can free', s_sel:'Selected',
+  tab_dups:'Duplicates', tab_folders:'Folders', tab_charts:'Statistics', tab_cleanup:'Cleanup', tab_log:'Log',
+  search:'Search name or folder… ( / )', keepBy:'Keep the:',
+  k_oldest:'Oldest', k_newest:'Newest', k_resolution:'Highest resolution (images)', k_largest:'Largest', k_shortpath:'Shortest path', k_longpath:'Longest path', k_first:'First file',
+  auto:'✔ Select duplicates', none:'Clear selection', sortWaste:'Sort by wasted space',
+  a_move:'📦 Move to _duplicates folder (safe, undoable)', a_delete:'🗑 Delete permanently', run:'Apply to selected', undo:'↩ Undo last move', csv:'⬇ Export CSV',
+  col_name:'Name', col_size:'Size', col_date:'Modified', col_res:'Dimensions', col_folder:'Folder',
+  preview:'Preview', previewHint:'Click a file to preview it', noPreview:'No preview for this type', cantRead:'Could not read the file',
+  emptyStart:'Choose a folder, then press “Start scan”.', noDups:'No duplicates found 🎉', noMatch:'No search results.',
+  groupHdr:'Group {i} — {n} files — wasted: {w}', allSelWarn:'⚠ Every copy is selected!', compare:'Compare',
+  kept:'kept', protectedTag:'🔒 protected', isProtected:'This file is in a protected folder and cannot be selected.',
+  fsaOk:'Full mode: files can be moved or deleted directly on disk.', fsaNo:'Your browser has no direct file access: scanning and export work, but moving/deleting needs Chrome or Edge on a computer.',
+  st_reading:'Reading folders… {n} files', st_quick:'Quick check {i}/{n}', st_full:'Hashing {i}/{n} — {b} of {t}',
+  st_phash:'Analysing images {i}/{n}', st_cluster:'Comparing images {p}%', st_done:'Scan finished in {s}s — {g} groups. From cache: {c} — parallel workers: {w}',
+  st_stopped:'Scan stopped.', st_error:'Error: {m}',
+  confirmMove:'{n} files ({s}) will be moved to a “_duplicates” folder inside each root folder.\nYou can undo this later.',
+  confirmDelete:'{n} files ({s}) will be permanently deleted.\nThis cannot be undone!', warnFull:'\n\n⚠ Warning: {n} groups will lose every copy!',
+  st_working:'Working… {i}/{n}', st_actDone:'Done: {ok} files.', failPart:' Failed: {n}.', noFsaAct:'Moving/deleting needs Chrome or Edge on a computer, with the folder chosen via “Choose folder”.',
+  undoDone:'Restored {ok} files.', confirmUndo:'Restore {n} files to their original locations?',
+  f_folder:'Folder', f_files:'Duplicate files', f_size:'Size', f_actions:'Actions', f_selHere:'Select all here', f_keepHere:'Keep here',
+  f_protect:'🔒 Protect', f_unprotect:'🔓 Unprotect', f_protectedList:'Protected folders (never selected; their copies are preferred when keeping):', f_none:'None',
+  f_skipped:'{n} copies were left unselected so no group loses every copy.', f_root:'(root folder)',
+  c_type:'Wasted space by file type', c_folders:'Top 10 folders containing duplicates (by size)', c_empty:'No data yet — run a scan first.',
+  cl_zero:'Empty files (0 bytes)', cl_empty:'Empty folders', cl_delete:'🗑 Delete checked items', cl_none:'Nothing', cl_noFsa:'Finding empty folders and deleting needs Chrome or Edge.',
+  cl_confirm:'Delete {n} empty items?', cl_note:'Empty items hold no data, so they are deleted directly.',
+  log_export:'⬇ Export log', log_clear:'Clear log', log_time:'Time', log_action:'Action', log_path:'Path', log_size:'Size', log_dest:'Destination',
+  log_empty:'The log is empty.', log_count:'{n} operations logged', log_confirmClear:'Clear the whole log?',
+  act_move:'move', act_delete:'delete', act_restore:'restore', act_clean:'cleanup',
+  help:'Keyboard shortcuts', h_nav:'Move between files', h_toggle:'Select / unselect file', h_cmp:'Compare the file’s group', h_run:'Apply action to selected',
+  h_search:'Search', h_auto:'Auto-select duplicates', h_help:'This window', h_esc:'Close window',
+  keepOnly:'✔ Keep only this', markDel:'Select', cmpTitle:'Compare group {i}', langBtn:'العربية', themeTitle:'Theme'
+}};
+let lang = 'ar';
+try { lang = localStorage.getItem('dupLang') || 'ar'; } catch {}
+const t = (k, v) => { let s = (I18N[lang][k] ?? I18N.ar[k] ?? k); if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
+function applyLang() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('title').replace(/^\S+\s/, '');
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  $('langBtn').textContent = t('langBtn'); $('themeBtn').title = t('themeTitle');
+  renderRoots(); refreshCacheInfo(); refresh(); renderActiveTab();
+  if (!$('status').dataset.k) setStatus(t('ready'));
+}
+$('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('dupLang', lang); } catch {} applyLang(); };
+
+// ======================= theme =======================
+try { const th = localStorage.getItem('dupTheme'); if (th) document.documentElement.dataset.theme = th; } catch {}
+$('themeBtn').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('dupTheme', next); } catch {}
+};
+
+// ======================= helpers =======================
 const EXT = {
-  image:'jpg jpeg png gif bmp webp heic heif tif tiff svg ico raw cr2 nef arw dng',
+  image:'jpg jpeg png gif bmp webp heic heif tif tiff svg ico avif raw cr2 nef arw dng',
   audio:'mp3 wav flac aac ogg m4a wma opus aiff amr',
   video:'mp4 mkv avi mov wmv flv webm m4v 3gp mpg mpeg ts',
   doc:'pdf doc docx xls xlsx ppt pptx txt rtf odt ods odp csv md epub',
   archive:'zip rar 7z tar gz bz2 xz iso cab tgz'
 };
 for (const k in EXT) EXT[k] = new Set(EXT[k].split(' '));
+const DECODABLE = new Set('jpg jpeg png gif bmp webp avif ico'.split(' '));
+const fmt = b => { const u = ['B','KB','MB','GB','TB']; let i = 0; while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; } return (i ? b.toFixed(2) : b) + ' ' + u[i]; };
+const fmtDate = ms => ms ? new Date(ms).toLocaleString(lang === 'ar' ? 'ar' : 'en', { dateStyle:'short', timeStyle:'short' }) : '';
+const ext = n => { const i = n.lastIndexOf('.'); return i < 0 ? '' : n.slice(i + 1).toLowerCase(); };
+const dirOf = p => { const i = p.lastIndexOf('/'); return i < 0 ? '' : p.slice(0, i); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => n.toLocaleString(lang === 'ar' ? 'ar' : 'en');
+const tick = () => new Promise(r => setTimeout(r, 0));
+const catOf = n => { const x = ext(n); for (const k in EXT) if (EXT[k].has(x)) return k; return 'other'; };
+function setStatus(txt, pct) { $('status').textContent = txt; $('status').dataset.k = txt === t('ready') ? '' : '1'; if (pct != null) $('bar').style.width = Math.min(100, pct) + '%'; }
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+const csvQ = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+const stamp = () => new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
 
-let roots = [];            // {name, handle} or {name, files}
-let entries = [];          // {name, path, size, mtime, file?, handle?, parent?}
-let groups = [];           // [{key, items:[entry], waste}]
-let selected = new Set();  // entries marked for deletion
-let stopFlag = false, scanning = false, previewURL = null, activeRow = null;
+// ======================= state =======================
+let roots = [];                 // {name, handle} | {name, files}
+let entries = [], zeroFiles = [], emptyDirs = [];
+let groups = [], rows = [];
+let selected = new Set();
+let protectedDirs = new Set(lsGet('dupProtected', []));
+let undoStack = [];
+let logRows = lsGet('dupLog', []);
+let activeE = null, previewURL = null;
+let stopFlag = false, scanning = false, activeTab = 'dups', cleanSel = new Set();
 
-// ---------- theme ----------
-try { const t = localStorage.getItem('dupTheme'); if (t) document.documentElement.dataset.theme = t; } catch {}
-$('themeBtn').onclick = () => {
-  const cur = document.documentElement.dataset.theme ||
-    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('dupTheme', next); } catch {}
+const isProtected = e => { for (const p of protectedDirs) if (e.dir === p || e.dir.startsWith(p + '/')) return true; return false; };
+const saveProtected = () => lsSet('dupProtected', [...protectedDirs]);
+function toggleProtect(dir) {
+  if (protectedDirs.has(dir)) protectedDirs.delete(dir);
+  else { protectedDirs.add(dir); for (const e of [...selected]) if (isProtected(e)) selected.delete(e); }
+  saveProtected(); renderRoots(); redraw();
+}
+
+// ======================= worker pool =======================
+const WSRC = $('wsrc').textContent;
+const local = new Function(WSRC + '\n;return { hashFile, phash };')();
+const pool = {
+  workers: [], queue: [], jobs: new Map(), seq: 0, n: 1,
+  init() {
+    this.terminate();
+    this.n = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1));
+    try {
+      const url = URL.createObjectURL(new Blob([WSRC], { type: 'text/javascript' }));
+      for (let i = 0; i < this.n; i++) {
+        const w = new Worker(url); w.job = null;
+        w.onmessage = ev => this.onMsg(w, ev.data);
+        w.onerror = ev => { ev.preventDefault(); this.finish(w, null, 'worker error'); };
+        this.workers.push(w);
+      }
+    } catch { this.workers = []; this.n = 1; }
+  },
+  terminate() {
+    for (const w of this.workers) w.terminate();
+    for (const j of this.jobs.values()) j.rej(new Error('stopped'));
+    for (const j of this.queue) j.rej(new Error('stopped'));
+    this.workers = []; this.queue = []; this.jobs.clear();
+  },
+  run(task, file, limit, onBytes) {
+    if (!this.workers.length) return task === 'hash' ? local.hashFile(file, limit, onBytes) : local.phash(file);
+    return new Promise((res, rej) => { this.queue.push({ id: ++this.seq, task, file, limit, onBytes, res, rej }); this.pump(); });
+  },
+  pump() {
+    for (const w of this.workers) {
+      if (w.job || !this.queue.length) continue;
+      const j = this.queue.shift(); w.job = j; this.jobs.set(j.id, j);
+      w.postMessage({ id: j.id, task: j.task, file: j.file, limit: j.limit });
+    }
+  },
+  onMsg(w, d) {
+    const j = this.jobs.get(d.id); if (!j) return;
+    if (d.bytes) { j.onBytes && j.onBytes(d.bytes); return; }
+    this.finish(w, d.result, d.error);
+  },
+  finish(w, result, error) {
+    const j = w.job; w.job = null; if (!j) return;
+    this.jobs.delete(j.id);
+    error ? j.rej(new Error(error)) : j.res(result);
+    this.pump();
+  }
+};
+pool.init();
+async function parallel(items, limit, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.max(1, limit) }, async () => {
+    while (i < items.length) { if (stopFlag) throw new Error('stopped'); const k = i++; await fn(items[k], k); }
+  }));
+}
+
+// ======================= fingerprint cache (IndexedDB) =======================
+const ckey = e => e.path + '|' + e.size + '|' + e.mtime;
+const cache = {
+  db: null, map: new Map(), dirty: new Map(),
+  async open() {
+    if (this.db !== null) return;
+    try {
+      this.db = await new Promise((res, rej) => {
+        const r = indexedDB.open('dupfinder', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('h');
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+    } catch { this.db = false; }
+  },
+  async load() {
+    await this.open(); if (!this.db) return;
+    this.map = await new Promise(res => {
+      const m = new Map();
+      try {
+        const rq = this.db.transaction('h').objectStore('h').openCursor();
+        rq.onsuccess = () => { const c = rq.result; if (c) { m.set(c.key, c.value); c.continue(); } else res(m); };
+        rq.onerror = () => res(m);
+      } catch { res(m); }
+    });
+  },
+  get(e) { return $('useCache').value === '1' ? this.map.get(ckey(e)) : undefined; },
+  set(e, patch) { const k = ckey(e); const v = { ...(this.map.get(k) || {}), ...patch }; this.map.set(k, v); this.dirty.set(k, v); },
+  async flush() {
+    if (!this.db || !this.dirty.size || $('useCache').value !== '1') { this.dirty.clear(); return; }
+    try {
+      const tx = this.db.transaction('h', 'readwrite'), st = tx.objectStore('h');
+      for (const [k, v] of this.dirty) st.put(v, k);
+      this.dirty.clear();
+      await new Promise(r => { tx.oncomplete = tx.onerror = r; });
+    } catch {}
+  },
+  async clear() {
+    await this.open(); this.map.clear(); this.dirty.clear();
+    if (this.db) try { const tx = this.db.transaction('h', 'readwrite'); tx.objectStore('h').clear(); await new Promise(r => { tx.oncomplete = tx.onerror = r; }); } catch {}
+  }
+};
+async function refreshCacheInfo() {
+  await cache.open();
+  if (!cache.db) { $('cacheInfo').textContent = t('cacheOff'); return; }
+  if (!cache.map.size) await cache.load();
+  $('cacheInfo').textContent = t('cacheCount', { n: num(cache.map.size) });
+}
+$('clearCacheBtn').onclick = async () => { await cache.clear(); refreshCacheInfo(); };
+
+// ======================= roots =======================
+function renderRoots() {
+  const box = $('roots');
+  if (!roots.length) { box.innerHTML = `<span class="note">${esc(t('noRoots'))}</span>`; }
+  else box.innerHTML = roots.map((r, i) => {
+    const prot = protectedDirs.has(r.name);
+    return `<span class="root-chip ${prot ? 'prot' : ''}">📁 ${esc(r.name)}
+      <button data-prot="${i}" title="${esc(t('protectRoot'))}">${prot ? '🔒' : '🔓'}</button>
+      <button data-rm="${i}" title="${esc(t('removeRoot'))}" ${scanning ? 'disabled' : ''}>✕</button></span>`;
+  }).join('');
+  $('scanBtn').disabled = !roots.length || scanning;
+  $('modeNote').textContent = hasFSA ? t('fsaOk') : t('fsaNo');
+}
+$('roots').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.prot != null) toggleProtect(roots[+b.dataset.prot].name);
+  if (b.dataset.rm != null) { roots.splice(+b.dataset.rm, 1); renderRoots(); }
+};
+function addRootHandle(h) {
+  let name = h.name || 'folder', n = 2;
+  while (roots.some(r => r.name === name)) name = `${h.name} (${n++})`;
+  roots.push({ name, handle: h }); renderRoots();
+}
+async function pick(add) {
+  if (!add) roots = [];
+  if (hasFSA) {
+    try { addRootHandle(await showDirectoryPicker({ mode: 'readwrite' })); }
+    catch (e) { if (e.name !== 'AbortError') alert(e.message); renderRoots(); }
+  } else $('dirInput').click();
+}
+$('pickBtn').onclick = () => pick(false);
+$('addBtn').onclick = () => pick(true);
+$('dirInput').onchange = e => {
+  const files = [...e.target.files]; if (!files.length) return;
+  let name = (files[0].webkitRelativePath || files[0].name).split('/')[0] || 'files';
+  roots.push({ name, files }); e.target.value = ''; renderRoots();
 };
 
-// ---------- helpers ----------
-const fmt = b => { const u=['B','KB','MB','GB','TB']; let i=0; while(b>=1024&&i<u.length-1){b/=1024;i++} return (i?b.toFixed(2):b)+' '+u[i]; };
-const fmtDate = t => t ? new Date(t).toLocaleString('ar', {dateStyle:'short', timeStyle:'short'}) : '';
-const ext = n => { const i=n.lastIndexOf('.'); return i<0?'':n.slice(i+1).toLowerCase(); };
-const dirOf = p => { const i=p.lastIndexOf('/'); return i<0?'':p.slice(0,i); };
-const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const setStatus = (t, pct) => { $('status').textContent = t; if (pct != null) $('bar').style.width = Math.min(100,pct)+'%'; };
-const tick = () => new Promise(r => setTimeout(r, 0));
-
+// ======================= options =======================
 function activeTypes() {
   const on = [...document.querySelectorAll('#types .chip.on')].map(c => c.dataset.t);
   return on.includes('all') ? null : on;
@@ -216,312 +646,593 @@ document.querySelectorAll('#types .chip').forEach(ch => ch.onclick = () => {
   const any = document.querySelectorAll('#types .chip.on:not([data-t=all])').length;
   document.querySelector('#types .chip[data-t=all]').classList.toggle('on', !any);
 });
-
-function renderFolders() {
-  $('folders').textContent = roots.length ? 'المجلدات: ' + roots.map(r => r.name).join(' ، ') : 'لم يتم اختيار أي مجلد بعد.';
-  $('scanBtn').disabled = !roots.length || scanning;
-  $('modeNote').textContent = hasFSA
-    ? 'وضع كامل: يمكن حذف الملفات مباشرة من القرص (سيطلب المتصفح إذن الكتابة).'
-    : 'متصفحك لا يدعم الوصول المباشر للملفات، لذا الحذف غير متاح — يمكنك تصدير قائمة الملفات المحددة بصيغة CSV وحذفها يدويًا. (يُنصح باستخدام Chrome أو Edge على الحاسوب)';
-}
-
-// ---------- picking ----------
-async function pick(add) {
-  if (!add) roots = [];
-  if (hasFSA) {
-    try {
-      const h = await showDirectoryPicker({ mode: 'readwrite' });
-      roots.push({ name: h.name, handle: h });
-    } catch (e) { if (e.name !== 'AbortError') alert('تعذّر فتح المجلد: ' + e.message); }
-    renderFolders();
-  } else {
-    $('dirInput').dataset.add = add ? '1' : '';
-    $('dirInput').click();
-  }
-}
-$('pickBtn').onclick = () => pick(false);
-$('addBtn').onclick = () => pick(true);
-$('dirInput').onchange = e => {
-  const files = [...e.target.files];
-  if (!files.length) return;
-  const name = (files[0].webkitRelativePath || files[0].name).split('/')[0] || 'ملفات';
-  roots.push({ name, files });
-  e.target.value = '';
-  renderFolders();
+$('mode').onchange = () => {
+  const ph = $('mode').value === 'phash';
+  $('thrWrap').classList.toggle('hidden', !ph);
+  if (ph) $('keepRule').value = 'resolution';
 };
+$('thr').oninput = () => $('thrVal').textContent = $('thr').value;
 
-// ---------- collect ----------
+// ======================= collect =======================
 async function collect() {
-  entries = [];
+  entries = []; zeroFiles = []; emptyDirs = [];
   const minSize = (+$('minSize').value || 0) * 1024;
-  const ignore = new Set($('ignore').value.split(',').map(s => s.trim()).filter(Boolean));
+  const ignore = new Set($('ignore').value.split(',').map(s => s.trim()).filter(Boolean)); ignore.add(HOLD);
   const types = activeTypes();
-  const okType = n => !types || types.some(t => EXT[t].has(ext(n)));
-  let count = 0;
-
-  for (const r of roots) {
-    if (r.handle) {
-      const stack = [[r.handle, r.name]];
-      while (stack.length) {
-        if (stopFlag) return;
-        const [dir, path] = stack.pop();
-        try {
-          for await (const [name, h] of dir.entries()) {
-            if (h.kind === 'directory') { if (!ignore.has(name)) stack.push([h, path + '/' + name]); continue; }
-            if (!okType(name)) continue;
-            try {
-              const f = await h.getFile();
-              if (f.size < minSize) continue;
-              entries.push({ name, path: path + '/' + name, size: f.size, mtime: f.lastModified, handle: h, parent: dir });
-            } catch {}
-            if (++count % 200 === 0) { setStatus(`جارٍ قراءة المجلدات… ${count} ملف`); await tick(); }
-          }
-        } catch (e) { console.warn('skip', path, e); }
+  const okType = n => !types || types.some(k => EXT[k].has(ext(n)));
+  let count = 0, id = 0;
+  const addFile = async (name, path, f, extra) => {
+    const e = { id: id++, name, path, dir: dirOf(path), size: f.size, mtime: f.lastModified, ...extra };
+    if (f.size === 0) zeroFiles.push(e);
+    else if (okType(name) && f.size >= minSize) entries.push(e);
+    if (++count % 250 === 0) { setStatus(t('st_reading', { n: num(count) })); await tick(); }
+  };
+  async function walk(dir, path, parent, rootIdx) {
+    let hasContent = false;
+    for await (const [name, h] of dir.entries()) {
+      if (stopFlag) throw new Error('stopped');
+      if (h.kind === 'directory') {
+        if (ignore.has(name)) { hasContent = true; continue; }
+        if (await walk(h, path + '/' + name, dir, rootIdx)) hasContent = true;
+        continue;
       }
-    } else {
-      for (const f of r.files) {
-        const path = f.webkitRelativePath || (r.name + '/' + f.name);
-        if (path.split('/').slice(0, -1).some(p => ignore.has(p))) continue;
-        if (!okType(f.name) || f.size < minSize) continue;
-        entries.push({ name: f.name, path, size: f.size, mtime: f.lastModified, file: f });
-      }
+      hasContent = true;
+      try { await addFile(name, path + '/' + name, await h.getFile(), { handle: h, parent: dir, rootIdx }); } catch {}
+    }
+    if (!hasContent && parent) emptyDirs.push({ id: 'd' + id++, name: dir.name, path, handle: dir, parent, rootIdx });
+    return hasContent;
+  }
+  for (let ri = 0; ri < roots.length; ri++) {
+    const r = roots[ri];
+    if (r.handle) { try { await walk(r.handle, r.name, null, ri); } catch (e) { if (stopFlag) throw e; console.warn(e); } }
+    else for (const f of r.files) {
+      if (stopFlag) throw new Error('stopped');
+      const rel = f.webkitRelativePath ? f.webkitRelativePath.split('/').slice(1).join('/') : f.name;
+      const path = r.name + '/' + rel;
+      if (path.split('/').slice(1, -1).some(p => ignore.has(p))) continue;
+      await addFile(f.name, path, f, { file: f, rootIdx: ri });
     }
   }
 }
-
 const getFile = e => e.file ? Promise.resolve(e.file) : e.handle.getFile();
-
-// ---------- hashing (streamed, chunked SHA-256 tree hash) ----------
-const CHUNK = 4 * 1024 * 1024;
-const subtle = window.crypto && crypto.subtle;
-const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-function fnv(bytes, h1 = 0x811c9dc5, h2 = 0x01000193) { // fallback when crypto.subtle is unavailable
-  for (let i = 0; i < bytes.length; i++) { h1 = Math.imul(h1 ^ bytes[i], 16777619); h2 = Math.imul(h2 ^ bytes[i], 2246822519) + 0x9e3779b9 | 0; }
-  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
-}
-async function digest(u8) { return subtle ? hex(await subtle.digest('SHA-256', u8)) : fnv(u8); }
-
-async function hashFile(e, limit, onBytes) {
-  const f = await getFile(e);
-  const end = limit ? Math.min(limit, f.size) : f.size;
-  if (end <= CHUNK) { const b = new Uint8Array(await f.slice(0, end).arrayBuffer()); onBytes && onBytes(b.length); return digest(b); }
-  const parts = [];
-  for (let off = 0; off < end; off += CHUNK) {
-    if (stopFlag) throw new Error('stopped');
-    const b = new Uint8Array(await f.slice(off, Math.min(end, off + CHUNK)).arrayBuffer());
-    parts.push(await digest(b)); onBytes && onBytes(b.length);
-  }
-  return digest(new TextEncoder().encode(parts.join('')));
-}
 
 function bucket(list, keyFn) {
   const m = new Map();
-  for (const e of list) { const k = keyFn(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); }
+  for (const e of list) { const k = keyFn(e); if (k == null) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(e); }
   return [...m.values()].filter(g => g.length > 1);
 }
+// "photo (1).jpg", "photo - Copy.jpg", "photo_copy2.jpg", "photo نسخة.jpg" → "photo.jpg"
+function normName(n, ci) {
+  const x = ext(n); let b = x ? n.slice(0, -(x.length + 1)) : n;
+  const re = /(\s*[\(\[]\d+[\)\]]|[\s_\-~]*(?:copy|copie|copia|kopie|kopia|نسخة|نسخه)(?:\s*(?:of\s*)?[\(\[]?\d*[\)\]]?)?|[\s_]*-\s*\d{1,2}|~\d+)$/i;
+  let prev; do { prev = b; b = b.replace(re, '').trim(); } while (b !== prev && b);
+  if (!b) b = prev;
+  const key = b + (x ? '.' + x : '');
+  return ci ? key.toLowerCase() : key;
+}
+const popcnt = x => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return Math.imul((x + (x >>> 4)) & 0x0F0F0F0F, 0x01010101) >>> 24; };
 
-// ---------- scan ----------
+// ======================= scan =======================
 async function scan() {
   scanning = true; stopFlag = false;
   $('scanBtn').disabled = true; $('stopBtn').disabled = false; $('pickBtn').disabled = $('addBtn').disabled = true;
-  selected.clear(); groups = []; render();
-  const t0 = performance.now();
+  selected.clear(); groups = []; activeE = null; undoStack = []; clearPreview(); refresh(); renderRoots();
+  const t0 = performance.now(); let fromCache = 0;
   try {
-    setStatus('جارٍ قراءة المجلدات…', 2);
+    if ($('useCache').value === '1') await cache.load();
+    setStatus(t('st_reading', { n: 0 }), 2);
     await collect();
-    if (stopFlag) throw new Error('stopped');
-    $('sFiles').textContent = entries.length.toLocaleString('ar');
+    $('sFiles').textContent = num(entries.length);
     const mode = $('mode').value, ci = $('caseIns').value === '1';
     const nm = e => ci ? e.name.toLowerCase() : e.name;
+    const conc = pool.workers.length ? pool.n * 2 : 2;
     let result = [];
 
     if (mode === 'name') result = bucket(entries, nm);
     else if (mode === 'size') result = bucket(entries, e => e.size);
     else if (mode === 'namesize') result = bucket(entries, e => nm(e) + '\u0000' + e.size);
-    else {
-      // 1) by size  2) quick hash of first 64KB  3) full content hash
+    else if (mode === 'simname') result = bucket(entries, e => normName(e.name, ci));
+    else if (mode === 'hash') {
+      // 1) same size  →  2) same first 64KB  →  3) same full content
       const bySize = bucket(entries, e => e.size);
-      let cands = bySize.flat();
+      const cands = bySize.flat(); let done = 0;
+      await parallel(cands, conc, async e => {
+        const c = cache.get(e);
+        if (c && c.qh) { e.qh = c.qh; fromCache++; }
+        else { try { e.qh = await pool.run('hash', await getFile(e), 65536); cache.set(e, { qh: e.qh }); } catch (err) { if (stopFlag) throw err; e.qh = null; } }
+        if (++done % 25 === 0) setStatus(t('st_quick', { i: num(done), n: num(cands.length) }), 5 + 25 * done / cands.length);
+      });
+      const quick = []; for (const g of bySize) quick.push(...bucket(g, e => e.qh));
+      const need = quick.flat().filter(e => e.size > 65536);
+      quick.flat().forEach(e => { if (e.size <= 65536) e.h = e.qh; });
+      const totalBytes = need.reduce((s, e) => s + e.size, 0) || 1; let bytes = 0, n = 0;
+      await parallel(need, conc, async e => {
+        const c = cache.get(e);
+        if (c && c.h) { e.h = c.h; fromCache++; bytes += e.size; }
+        else {
+          try { e.h = await pool.run('hash', await getFile(e), 0, b => { bytes += b; }); cache.set(e, { h: e.h }); }
+          catch (err) { if (stopFlag) throw err; e.h = null; }
+        }
+        n++;
+        setStatus(t('st_full', { i: num(n), n: num(need.length), b: fmt(bytes), t: fmt(totalBytes) }), 30 + 70 * bytes / totalBytes);
+      });
+      for (const g of quick) result.push(...bucket(g, e => e.h && e.size + ':' + e.h));
+      await cache.flush();
+    } else if (mode === 'phash') {
+      const imgs = entries.filter(e => DECODABLE.has(ext(e.name)));
       let done = 0;
-      const quick = [];
-      for (const g of bySize) {
-        for (const e of g) {
-          if (stopFlag) throw new Error('stopped');
-          try { e.qh = await hashFile(e, 65536); } catch (err) { if (stopFlag) throw err; e.qh = 'err:' + e.path; }
-          if (++done % 20 === 0) { setStatus(`فحص أولي ${done}/${cands.length}`, 5 + 25 * done / cands.length); await tick(); }
+      await parallel(imgs, conc, async e => {
+        const c = cache.get(e);
+        if (c && c.ph) { Object.assign(e, { ph: c.ph, w: c.w, hgt: c.hgt }); fromCache++; }
+        else {
+          try { const r = await pool.run('phash', await getFile(e)); e.ph = r.ph; e.w = r.w; e.hgt = r.h; cache.set(e, { ph: r.ph, w: r.w, hgt: r.h }); }
+          catch (err) { if (stopFlag) throw err; e.ph = null; }
         }
-        quick.push(...bucket(g, e => e.qh));
+        if (++done % 10 === 0) setStatus(t('st_phash', { i: num(done), n: num(imgs.length) }), 70 * done / imgs.length);
+      });
+      await cache.flush();
+      const ok = imgs.filter(e => e.ph), n = ok.length, thr = +$('thr').value;
+      const A = new Uint32Array(n), B = new Uint32Array(n), par = new Int32Array(n);
+      ok.forEach((e, i) => { A[i] = parseInt(e.ph.slice(0, 8), 16); B[i] = parseInt(e.ph.slice(8), 16); par[i] = i; });
+      const find = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+      for (let i = 0; i < n; i++) {
+        if (stopFlag) throw new Error('stopped');
+        const a = A[i], b = B[i];
+        for (let j = i + 1; j < n; j++) if (popcnt(a ^ A[j]) + popcnt(b ^ B[j]) <= thr) { const x = find(i), y = find(j); if (x !== y) par[x] = y; }
+        if (i % 300 === 0) { setStatus(t('st_cluster', { p: Math.round(100 * i / n) }), 70 + 30 * i / n); await tick(); }
       }
-      const full = quick.flat();
-      const totalBytes = full.reduce((s, e) => s + e.size, 0) || 1;
-      let bytes = 0, n = 0;
-      for (const g of quick) {
-        if (g[0].size <= 65536) { g.forEach(e => e.h = e.qh); }
-        else for (const e of g) {
-          if (stopFlag) throw new Error('stopped');
-          try {
-            e.h = await hashFile(e, 0, b => { bytes += b; setStatus(`حساب البصمات ${n}/${full.length} — ${fmt(bytes)} من ${fmt(totalBytes)} — ${e.name}`, 30 + 70 * bytes / totalBytes); });
-          } catch (err) { if (stopFlag) throw err; e.h = 'err:' + e.path; }
-          n++; await tick();
-        }
-        result.push(...bucket(g, e => e.size + ':' + e.h));
-      }
+      result = bucket(ok.map((e, i) => (e._c = find(i), e)), e => e._c);
     }
 
-    groups = result.map(items => ({ items, waste: items[0].size * (items.length - 1) }));
+    groups = result.map(items => ({ items }));
+    groups.forEach(g => { g.items.forEach(e => e.g = g); calcWaste(g); g.exact = mode === 'hash'; });
+    groups.sort((a, b) => b.waste - a.waste).forEach((g, i) => g.no = i + 1);
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
-    setStatus(`اكتمل الفحص خلال ${secs} ثانية — ${groups.length} مجموعة مكررة.`, 100);
+    setStatus(t('st_done', { s: secs, g: num(groups.length), c: num(fromCache), w: pool.workers.length ? pool.n : 1 }), 100);
   } catch (err) {
-    if (err.message === 'stopped') setStatus('تم إيقاف الفحص.', 0);
-    else { console.error(err); setStatus('حدث خطأ: ' + err.message, 0); }
+    if (err.message === 'stopped') { setStatus(t('st_stopped'), 0); pool.init(); }
+    else { console.error(err); setStatus(t('st_error', { m: err.message }), 0); }
   }
   scanning = false;
   $('stopBtn').disabled = true; $('pickBtn').disabled = $('addBtn').disabled = false;
-  renderFolders(); render();
+  cleanSel = new Set([...zeroFiles, ...emptyDirs]);
+  renderRoots(); refreshCacheInfo(); refresh(); renderActiveTab();
 }
+function calcWaste(g) { let s = 0, m = 0; for (const e of g.items) { s += e.size; if (e.size > m) m = e.size; } g.waste = s - m; }
 $('scanBtn').onclick = scan;
-$('stopBtn').onclick = () => { stopFlag = true; };
+$('stopBtn').onclick = () => { stopFlag = true; pool.terminate(); };
 $('clearBtn').onclick = () => {
   if (scanning) return;
-  roots = []; entries = []; groups = []; selected.clear();
-  $('sFiles').textContent = '0'; setStatus('جاهز.', 0); renderFolders(); render(); clearPreview();
+  roots = []; entries = []; zeroFiles = []; emptyDirs = []; groups = []; selected.clear(); undoStack = []; activeE = null;
+  $('sFiles').textContent = '0'; setStatus(t('ready'), 0); clearPreview(); renderRoots(); refresh(); renderActiveTab();
 };
 
-// ---------- render ----------
+// ======================= duplicates list (virtual) =======================
+function buildRows() {
+  const q = $('search').value.trim().toLowerCase();
+  let list = q ? groups.filter(g => g.items.some(e => e.path.toLowerCase().includes(q))) : groups;
+  if ($('sortWaste').checked) list = [...list].sort((a, b) => b.waste - a.waste);
+  else list = [...list].sort((a, b) => a.no - b.no);
+  rows = [];
+  for (const g of list) { rows.push({ g }); for (const e of g.items) rows.push({ g, e }); }
+  $('vsizer').style.height = Math.max(rows.length * RH, 1) + 'px';
+}
+function renderList() {
+  const sc = $('vscroll'), box = $('vsizer');
+  if (!rows.length) {
+    const msg = groups.length ? t('noMatch') : (entries.length && !scanning ? t('noDups') : t('emptyStart'));
+    box.style.height = 'auto'; box.innerHTML = `<div class="empty">${esc(msg)}</div>`; return;
+  }
+  box.style.height = rows.length * RH + 'px';
+  const first = Math.max(0, Math.floor(sc.scrollTop / RH) - 8);
+  const last = Math.min(rows.length, Math.ceil((sc.scrollTop + sc.clientHeight) / RH) + 8);
+  let html = '';
+  for (let i = first; i < last; i++) {
+    const r = rows[i], top = i * RH;
+    if (!r.e) {
+      const all = r.g.items.every(e => selected.has(e));
+      html += `<div class="vrow grp ${all ? 'warn' : ''}" style="top:${top}px" data-i="${i}">
+        <div>${esc(t('groupHdr', { i: r.g.no, n: r.g.items.length, w: fmt(r.g.waste) }))} ${all ? esc(t('allSelWarn')) : ''}</div>
+        <div><button class="sm" data-cmp="${i}">${esc(t('compare'))}</button></div></div>`;
+    } else {
+      const e = r.e, sel = selected.has(e), prot = isProtected(e);
+      html += `<div class="vrow file ${sel ? 'sel' : ''} ${e === activeE ? 'active' : ''}" style="top:${top}px" data-i="${i}" title="${esc(e.path)}">
+        <div><input type="checkbox" ${sel ? 'checked' : ''} ${prot ? 'disabled' : ''}></div>
+        <div>${esc(e.name)}${prot ? `<span class="tag prot">${esc(t('protectedTag'))}</span>` : (!sel ? `<span class="tag">${esc(t('kept'))}</span>` : '')}</div>
+        <div class="num">${fmt(e.size)}</div><div>${fmtDate(e.mtime)}</div>
+        <div class="num">${e.w ? e.w + '×' + e.hgt : ''}</div><div class="path">${esc(e.dir)}</div></div>`;
+    }
+  }
+  box.innerHTML = html;
+}
+$('vscroll').addEventListener('scroll', () => requestAnimationFrame(renderList), { passive: true });
+$('vscroll').addEventListener('click', ev => {
+  const cmp = ev.target.closest('[data-cmp]');
+  if (cmp) { openCompare(rows[+cmp.dataset.cmp].g); return; }
+  const rowEl = ev.target.closest('.vrow.file'); if (!rowEl) return;
+  const r = rows[+rowEl.dataset.i];
+  if (ev.target.matches('input[type=checkbox]')) { setSel(r.e, ev.target.checked); return; }
+  setActive(r.e);
+});
+$('search').oninput = () => { buildRows(); $('vscroll').scrollTop = 0; renderList(); };
+$('sortWaste').onchange = () => { buildRows(); renderList(); };
+
+function setSel(e, on) {
+  if (on && isProtected(e)) { alert(t('isProtected')); redraw(); return; }
+  on ? selected.add(e) : selected.delete(e);
+  redraw();
+}
+function refresh() { buildRows(); renderList(); updateStats(); }
+function redraw() { renderList(); updateStats(); if (activeTab === 'folders') renderFolders(); if (activeTab === 'charts') renderCharts(); }
 function updateStats() {
-  const dups = groups.reduce((s, g) => s + g.items.length - 1, 0);
-  $('sGroups').textContent = groups.length.toLocaleString('ar');
-  $('sDups').textContent = dups.toLocaleString('ar');
+  $('sGroups').textContent = num(groups.length);
+  $('sDups').textContent = num(groups.reduce((s, g) => s + g.items.length - 1, 0));
   $('sWaste').textContent = fmt(groups.reduce((s, g) => s + g.waste, 0));
-  $('sSel').textContent = fmt([...selected].reduce((s, e) => s + e.size, 0)) + ` (${selected.size})`;
+  $('sSel').textContent = `${fmt([...selected].reduce((s, e) => s + e.size, 0))} (${num(selected.size)})`;
   const has = groups.length > 0;
   $('autoBtn').disabled = $('noneBtn').disabled = $('csvBtn').disabled = !has;
-  $('delBtn').disabled = !selected.size || !hasFSA;
+  $('runBtn').disabled = !selected.size || scanning || !hasFSA || [...selected].some(e => !e.handle);
+  $('undoBtn').disabled = !undoStack.length;
 }
 
-function render() {
-  const tb = $('tbody');
-  if (!groups.length) {
-    tb.innerHTML = `<tr><td colspan="5" class="empty">${entries.length && !scanning ? 'لا توجد ملفات مكررة 🎉' : 'اختر مجلدًا ثم اضغط «بدء الفحص».'}</td></tr>`;
-    updateStats(); return;
-  }
-  const list = $('sortWaste').checked ? [...groups].sort((a, b) => b.waste - a.waste) : groups;
-  const frag = document.createDocumentFragment();
-  const MAX = 3000; let rows = 0;
-  list.forEach((g, gi) => {
-    if (rows > MAX) return;
-    const tr = document.createElement('tr'); tr.className = 'group';
-    tr.innerHTML = `<td colspan="5">المجموعة ${gi + 1} — ${g.items.length} ملفات × ${fmt(g.items[0].size)} — مهدر: ${fmt(g.waste)}</td>`;
-    frag.appendChild(tr);
-    const allSel = g.items.every(e => selected.has(e));
-    for (const e of g.items) {
-      const r = document.createElement('tr'); rows++;
-      r.className = 'file' + (selected.has(e) ? ' sel' : ' keep');
-      r.innerHTML = `<td><input type="checkbox" ${selected.has(e) ? 'checked' : ''} title="تحديد للحذف"></td>
-        <td>${esc(e.name)} ${!selected.has(e) ? '<span class="tag">محتفظ به</span>' : ''}</td>
-        <td><span class="num">${fmt(e.size)}</span></td><td>${fmtDate(e.mtime)}</td><td class="path">${esc(dirOf(e.path))}</td>`;
-      const cb = r.querySelector('input');
-      cb.onclick = ev => { ev.stopPropagation(); toggle(e, g, cb.checked); };
-      r.onclick = () => { showPreview(e, r); };
-      frag.appendChild(r);
-    }
-    if (allSel) { const w = document.createElement('tr'); w.innerHTML = `<td colspan="5" style="color:var(--danger);font-size:12px">⚠ تم تحديد جميع نسخ هذه المجموعة — لن تبقى أي نسخة!</td>`; frag.appendChild(w); }
-  });
-  if (rows > MAX) { const w = document.createElement('tr'); w.innerHTML = `<td colspan="5" class="note">تم عرض أول ${MAX} ملف فقط. صدّر CSV لرؤية الكل.</td>`; frag.appendChild(w); }
-  tb.replaceChildren(frag);
-  updateStats();
+// ======================= selection rules =======================
+function pickKeep(items) {
+  const a = [...items], rule = $('keepRule').value;
+  const by = {
+    oldest: (x, y) => x.mtime - y.mtime, newest: (x, y) => y.mtime - x.mtime,
+    resolution: (x, y) => ((y.w || 0) * (y.hgt || 0) - (x.w || 0) * (x.hgt || 0)) || (y.size - x.size),
+    largest: (x, y) => y.size - x.size,
+    shortpath: (x, y) => x.path.length - y.path.length, longpath: (x, y) => y.path.length - x.path.length, first: () => 0
+  }[rule];
+  return a.sort(by)[0];
 }
-$('sortWaste').onchange = render;
-
-function toggle(e, g, on) {
-  on ? selected.add(e) : selected.delete(e);
-  render();
-}
-
 function autoSelect() {
-  const rule = $('keepRule').value;
-  const pickKeep = items => {
-    const a = [...items];
-    switch (rule) {
-      case 'oldest': return a.sort((x, y) => x.mtime - y.mtime)[0];
-      case 'newest': return a.sort((x, y) => y.mtime - x.mtime)[0];
-      case 'shortpath': return a.sort((x, y) => x.path.length - y.path.length)[0];
-      case 'longpath': return a.sort((x, y) => y.path.length - x.path.length)[0];
-      default: return a[0];
-    }
-  };
   selected.clear();
-  for (const g of groups) { const k = pickKeep(g.items); g.items.forEach(e => e !== k && selected.add(e)); }
-  render();
+  for (const g of groups) {
+    const prot = g.items.filter(isProtected);
+    const keep = prot.length ? new Set(prot) : new Set([pickKeep(g.items)]);
+    for (const e of g.items) if (!keep.has(e) && !isProtected(e)) selected.add(e);
+  }
+  redraw();
 }
 $('autoBtn').onclick = autoSelect;
-$('noneBtn').onclick = () => { selected.clear(); render(); };
+$('noneBtn').onclick = () => { selected.clear(); redraw(); };
 
-// ---------- preview ----------
+// ======================= preview =======================
 function clearPreview() {
   if (previewURL) URL.revokeObjectURL(previewURL); previewURL = null;
-  $('previewBox').textContent = 'اضغط على ملف لمعاينته'; $('previewInfo').textContent = '';
+  $('previewBox').textContent = t('previewHint'); $('previewInfo').textContent = '';
 }
-async function showPreview(e, row) {
-  if (activeRow) activeRow.classList.remove('active');
-  activeRow = row; row.classList.add('active');
+async function mediaHTML(e, f) {
+  const x = ext(e.name), url = URL.createObjectURL(f);
+  if (EXT.image.has(x) && (DECODABLE.has(x) || x === 'svg')) return { url, html: `<img src="${url}" alt="">` };
+  if (EXT.video.has(x)) return { url, html: `<video controls muted src="${url}"></video>` };
+  if (EXT.audio.has(x)) return { url, html: `<audio controls src="${url}"></audio>` };
+  URL.revokeObjectURL(url);
+  if (/^(txt|md|csv|json|js|css|html|xml|log|ini|py)$/.test(x))
+    return { html: `<pre style="text-align:left;direction:ltr;white-space:pre-wrap;font-size:11px;margin:0;max-height:100%;overflow:auto;width:100%">${esc(await f.slice(0, 3000).text())}</pre>` };
+  return { html: esc(t('noPreview')) + ' (.' + esc(x || '?') + ')' };
+}
+let previewTimer = 0;
+function setActive(e, scroll) {
+  activeE = e; renderList();
+  if (scroll) {
+    const i = rows.findIndex(r => r.e === e), sc = $('vscroll');
+    if (i >= 0) { const top = i * RH; if (top < sc.scrollTop + RH) sc.scrollTop = top - RH; else if (top > sc.scrollTop + sc.clientHeight - 2 * RH) sc.scrollTop = top - sc.clientHeight + 2 * RH; renderList(); }
+  }
+  clearTimeout(previewTimer); previewTimer = setTimeout(() => showPreview(e), 120);
+}
+async function showPreview(e) {
   clearPreview();
-  const box = $('previewBox');
-  $('previewInfo').innerHTML = `<b>${esc(e.name)}</b><br>${fmt(e.size)} — ${fmtDate(e.mtime)}<br>${esc(e.path)}${e.h ? '<br>SHA: ' + e.h.slice(0, 20) + '…' : ''}`;
+  $('previewInfo').innerHTML = `<b>${esc(e.name)}</b><br><span class="num">${fmt(e.size)}</span> — ${fmtDate(e.mtime)}${e.w ? ` — <span class="num">${e.w}×${e.hgt}</span>` : ''}<br>${esc(e.path)}${e.h ? '<br>SHA-256: ' + e.h.slice(0, 16) + '…' : ''}`;
   try {
-    const f = await getFile(e); const x = ext(e.name);
-    if (EXT.image.has(x) && x !== 'raw' && x !== 'cr2' && x !== 'nef' && x !== 'arw' && x !== 'dng') {
-      previewURL = URL.createObjectURL(f); box.innerHTML = ''; const img = new Image(); img.src = previewURL; img.alt = e.name;
-      img.onerror = () => box.textContent = 'لا يمكن معاينة هذه الصورة'; box.appendChild(img);
-    } else if (EXT.video.has(x)) {
-      previewURL = URL.createObjectURL(f); box.innerHTML = `<video controls src="${previewURL}"></video>`;
-    } else if (EXT.audio.has(x)) {
-      previewURL = URL.createObjectURL(f); box.innerHTML = `<audio controls src="${previewURL}"></audio>`;
-    } else if (/^(txt|md|csv|json|js|css|html|xml|log|ini|py)$/.test(x)) {
-      const t = await f.slice(0, 4000).text();
-      box.innerHTML = `<pre style="text-align:left;direction:ltr;white-space:pre-wrap;font-size:11px;margin:0;max-height:340px;overflow:auto;width:100%">${esc(t)}</pre>`;
-    } else box.textContent = 'لا تتوفر معاينة لهذا النوع (.' + (x || '؟') + ')';
-  } catch (err) { box.textContent = 'تعذّرت قراءة الملف'; }
+    const m = await mediaHTML(e, await getFile(e));
+    if (activeE !== e) { if (m.url) URL.revokeObjectURL(m.url); return; }
+    previewURL = m.url || null; $('previewBox').innerHTML = m.html;
+  } catch { $('previewBox').textContent = t('cantRead'); }
 }
 
-// ---------- export ----------
-$('csvBtn').onclick = () => {
-  const q = s => '"' + String(s).replace(/"/g, '""') + '"';
-  const lines = [['group', 'action', 'name', 'size_bytes', 'modified', 'path', 'hash'].join(',')];
-  groups.forEach((g, i) => g.items.forEach(e => lines.push([i + 1, selected.has(e) ? 'delete' : 'keep', q(e.name), e.size, q(new Date(e.mtime).toISOString()), q(e.path), e.h || ''].join(','))));
-  const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'duplicates.csv'; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-};
+// ======================= compare modal =======================
+let modalURLs = [];
+function openModal(html) { $('modalBody').innerHTML = html; $('modal').classList.remove('hidden'); }
+function closeModal() { $('modal').classList.add('hidden'); modalURLs.forEach(u => URL.revokeObjectURL(u)); modalURLs = []; $('modalBody').innerHTML = ''; cmpGroup = null; }
+$('modalClose').onclick = closeModal;
+$('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
+let cmpGroup = null;
+async function openCompare(g) {
+  if (!g) return;
+  closeModal(); cmpGroup = g;
+  const items = g.items.slice(0, 8);
+  openModal(`<h3 style="margin:0 30px 0 0">${esc(t('cmpTitle', { i: g.no }))}</h3><div class="cmp">${items.map((e, k) => `
+    <div class="card" data-k="${k}"><div class="media" id="cm${k}">…</div><div class="meta"></div>
+    <div class="row"><button class="sm" data-keep="${k}">${esc(t('keepOnly'))}</button>
+    <label class="note"><input type="checkbox" data-tg="${k}"> ${esc(t('markDel'))}</label></div></div>`).join('')}</div>`);
+  paintCompare();
+  for (let k = 0; k < items.length; k++) {
+    try { const m = await mediaHTML(items[k], await getFile(items[k])); if (cmpGroup !== g) { if (m.url) URL.revokeObjectURL(m.url); return; } if (m.url) modalURLs.push(m.url); $('cm' + k).innerHTML = m.html; }
+    catch { const el = $('cm' + k); if (el) el.textContent = t('cantRead'); }
+  }
+}
+function paintCompare() {
+  if (!cmpGroup) return;
+  cmpGroup.items.slice(0, 8).forEach((e, k) => {
+    const card = $('modalBody').querySelector(`.card[data-k="${k}"]`); if (!card) return;
+    const sel = selected.has(e), prot = isProtected(e);
+    card.className = 'card ' + (sel ? 'sel' : 'keep');
+    card.querySelector('.meta').innerHTML = `<b>${esc(e.name)}</b>${prot ? ` <span class="tag prot">${esc(t('protectedTag'))}</span>` : ''}<br>
+      <span class="num">${fmt(e.size)}</span>${e.w ? ` — <span class="num">${e.w}×${e.hgt}</span>` : ''}<br>${fmtDate(e.mtime)}<br>${esc(e.dir)}`;
+    const cb = card.querySelector('[data-tg]'); cb.checked = sel; cb.disabled = prot;
+  });
+}
+$('modalBody').addEventListener('click', ev => {
+  if (!cmpGroup) return;
+  const items = cmpGroup.items.slice(0, 8);
+  const keep = ev.target.closest('[data-keep]');
+  if (keep) {
+    const k = items[+keep.dataset.keep];
+    for (const e of cmpGroup.items) { if (e === k) selected.delete(e); else if (!isProtected(e)) selected.add(e); }
+    redraw(); paintCompare();
+  }
+  const tg = ev.target.closest('[data-tg]');
+  if (tg) { const e = items[+tg.dataset.tg]; tg.checked ? selected.add(e) : selected.delete(e); redraw(); paintCompare(); }
+});
 
-// ---------- delete ----------
-$('delBtn').onclick = async () => {
-  const list = [...selected];
-  if (!list.length) return;
-  const fullGroups = groups.filter(g => g.items.every(e => selected.has(e))).length;
-  let msg = `سيتم حذف ${list.length} ملف نهائيًا (${fmt(list.reduce((s, e) => s + e.size, 0))}).\nلا يمكن التراجع عن هذه العملية.`;
-  if (fullGroups) msg += `\n\n⚠ تحذير: ${fullGroups} مجموعة سيتم حذف جميع نسخها!`;
+// ======================= file operations =======================
+async function ensurePerm(h) {
+  if (!h.queryPermission) return true;
+  if ((await h.queryPermission({ mode: 'readwrite' })) === 'granted') return true;
+  return (await h.requestPermission({ mode: 'readwrite' })) === 'granted';
+}
+async function freeName(dir, name) {
+  const dot = name.lastIndexOf('.'), b = dot > 0 ? name.slice(0, dot) : name, x = dot > 0 ? name.slice(dot) : '';
+  let n = name, i = 1;
+  for (;;) { try { await dir.getFileHandle(n); n = `${b} (${i++})${x}`; } catch { return n; } }
+}
+// Move a file handle; uses native move() when available, otherwise copy + verify + delete.
+async function transfer(handle, fromDir, fromName, toDir, toName) {
+  if (typeof handle.move === 'function') { try { await handle.move(toDir, toName); return handle; } catch {} }
+  const f = await handle.getFile();
+  const nh = await toDir.getFileHandle(toName, { create: true });
+  const w = await nh.createWritable(); await f.stream().pipeTo(w);
+  if ((await nh.getFile()).size !== f.size) { await toDir.removeEntry(toName); throw new Error('copy verification failed'); }
+  await fromDir.removeEntry(fromName);
+  return nh;
+}
+async function moveToHold(e) {
+  const root = roots[e.rootIdx], parts = e.path.split('/').slice(1, -1);
+  let dest = await root.handle.getDirectoryHandle(HOLD, { create: true });
+  const chain = [];
+  for (const p of parts) { const d = await dest.getDirectoryHandle(p, { create: true }); chain.push([dest, p]); dest = d; }
+  const name = await freeName(dest, e.name);
+  e.handle = await transfer(e.handle, e.parent, e.name, dest, name);
+  return { destDir: dest, destName: name, chain, destPath: [root.name, HOLD, ...parts, name].join('/') };
+}
+function removeFromGroup(e) {
+  const g = e.g; if (g) { const i = g.items.indexOf(e); if (i >= 0) g.items.splice(i, 1); calcWaste(g); }
+  const k = entries.indexOf(e); if (k >= 0) entries.splice(k, 1);
+  selected.delete(e); if (activeE === e) { activeE = null; clearPreview(); }
+}
+function restoreToGroup(e) {
+  entries.push(e); const g = e.g;
+  if (g) { if (!g.items.includes(e)) g.items.push(e); calcWaste(g); if (g.items.length > 1 && !groups.includes(g)) groups.push(g); }
+}
+function addLog(action, e, dest) {
+  logRows.push({ time: new Date().toISOString(), action, path: e.path, size: e.size || 0, hash: e.h || '', dest: dest || '' });
+  if (logRows.length > 5000) logRows = logRows.slice(-5000);
+  lsSet('dupLog', logRows);
+}
+const logCSV = list => '﻿' + ['time,action,path,size_bytes,sha256,destination', ...list.map(r => [r.time, r.action, csvQ(r.path), r.size, r.hash, csvQ(r.dest)].join(','))].join('\n');
+
+async function runAction() {
+  const list = [...selected]; if (!list.length || scanning) return;
+  if (!hasFSA || list.some(e => !e.handle)) { alert(t('noFsaAct')); return; }
+  const mode = $('actionSel').value, size = fmt(list.reduce((s, e) => s + e.size, 0));
+  const full = groups.filter(g => g.items.length && g.items.every(e => selected.has(e))).length;
+  let msg = t(mode === 'move' ? 'confirmMove' : 'confirmDelete', { n: num(list.length), s: size });
+  if (full) msg += t('warnFull', { n: num(full) });
   if (!confirm(msg)) return;
-  let ok = 0, fail = 0;
+  for (const ri of new Set(list.map(e => e.rootIdx))) { try { await ensurePerm(roots[ri].handle); } catch {} }
+  const op = { items: [] }, opLog = []; let ok = 0, fail = 0;
   for (const e of list) {
     try {
-      if ((await e.parent.queryPermission({ mode: 'readwrite' })) !== 'granted' &&
-          (await e.parent.requestPermission({ mode: 'readwrite' })) !== 'granted') throw new Error('denied');
-      await e.parent.removeEntry(e.name);
-      ok++; selected.delete(e);
-      for (const g of groups) { const i = g.items.indexOf(e); if (i >= 0) g.items.splice(i, 1); }
-      entries.splice(entries.indexOf(e), 1);
-    } catch (err) { console.warn('delete failed', e.path, err); fail++; }
-    setStatus(`جارٍ الحذف… ${ok + fail}/${list.length}`, 100 * (ok + fail) / list.length);
+      if (mode === 'move') { const r = await moveToHold(e); op.items.push({ e, ...r }); addLog('move', e, r.destPath); opLog.push(logRows[logRows.length - 1]); }
+      else { await e.parent.removeEntry(e.name); addLog('delete', e); opLog.push(logRows[logRows.length - 1]); }
+      removeFromGroup(e); ok++;
+    } catch (err) { console.warn('failed', e.path, err); fail++; }
+    setStatus(t('st_working', { i: num(ok + fail), n: num(list.length) }), 100 * (ok + fail) / list.length);
+  }
+  if (op.items.length) {
+    undoStack.push(op);
+    // write a log file into each _duplicates folder that received files
+    for (const ri of new Set(op.items.map(x => x.e.rootIdx))) {
+      try {
+        const hold = await roots[ri].handle.getDirectoryHandle(HOLD, { create: true });
+        const fh = await hold.getFileHandle(`log-${stamp()}.csv`, { create: true });
+        const w = await fh.createWritable(); await w.write(logCSV(opLog.filter(r => r.path.startsWith(roots[ri].name + '/')))); await w.close();
+      } catch {}
+    }
   }
   groups = groups.filter(g => g.items.length > 1);
-  groups.forEach(g => g.waste = g.items[0].size * (g.items.length - 1));
-  $('sFiles').textContent = entries.length.toLocaleString('ar');
-  setStatus(`تم حذف ${ok} ملف${fail ? ` — فشل حذف ${fail}` : ''}.`, 100);
-  clearPreview(); render();
+  $('sFiles').textContent = num(entries.length);
+  setStatus(t('st_actDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : ''), 100);
+  refresh(); renderActiveTab();
+}
+async function undo() {
+  const op = undoStack[undoStack.length - 1]; if (!op) return;
+  if (!confirm(t('confirmUndo', { n: num(op.items.length) }))) return;
+  undoStack.pop(); let ok = 0, fail = 0;
+  for (const it of op.items) {
+    try {
+      const h = await it.destDir.getFileHandle(it.destName);
+      const target = await freeName(it.e.parent, it.e.name);
+      it.e.handle = await transfer(h, it.destDir, it.destName, it.e.parent, target);
+      if (target !== it.e.name) { it.e.name = target; it.e.path = it.e.dir + '/' + target; }
+      restoreToGroup(it.e); addLog('restore', it.e, it.destPath); ok++;
+    } catch (err) { console.warn(err); fail++; }
+  }
+  // tidy up folders left empty inside _duplicates (non-recursive remove fails harmlessly if not empty)
+  for (const it of op.items) for (const [parent, name] of [...(it.chain || [])].reverse()) { try { await parent.removeEntry(name); } catch { break; } }
+  $('sFiles').textContent = num(entries.length);
+  setStatus(t('undoDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : ''), 100);
+  refresh(); renderActiveTab();
+}
+$('runBtn').onclick = runAction;
+$('undoBtn').onclick = undo;
+
+$('csvBtn').onclick = () => {
+  const lines = ['group,action,protected,name,size_bytes,modified,width,height,path,sha256'];
+  [...groups].sort((a, b) => a.no - b.no).forEach(g => g.items.forEach(e => lines.push([g.no, selected.has(e) ? 'remove' : 'keep', isProtected(e) ? 1 : 0, csvQ(e.name), e.size,
+    csvQ(new Date(e.mtime).toISOString()), e.w || '', e.hgt || '', csvQ(e.path), e.h || ''].join(','))));
+  download(`duplicates-${stamp()}.csv`, '﻿' + lines.join('\n'), 'text/csv;charset=utf-8');
 };
 
-renderFolders();
+// ======================= tabs =======================
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function showTab(name) {
+  activeTab = name;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  document.querySelectorAll('.tab').forEach(s => s.classList.toggle('hidden', s.id !== 'tab-' + name));
+  renderActiveTab();
+  if (name === 'dups') renderList();
+}
+function renderActiveTab() {
+  ({ folders: renderFolders, charts: renderCharts, cleanup: renderCleanup, log: renderLog }[activeTab] || (() => {}))();
+}
+
+// ---------- folders ----------
+function folderStats() {
+  const m = new Map();
+  for (const g of groups) for (const e of g.items) { const s = m.get(e.dir) || { dir: e.dir, n: 0, size: 0 }; s.n++; s.size += e.size; m.set(e.dir, s); }
+  return [...m.values()].sort((a, b) => b.size - a.size);
+}
+function renderFolders() {
+  $('protList').innerHTML = protectedDirs.size
+    ? [...protectedDirs].map(p => `<span class="root-chip prot">🔒 ${esc(p)} <button data-unprot="${esc(p)}">✕</button></span>`).join('')
+    : `<span class="note">${esc(t('f_none'))}</span>`;
+  const st = folderStats().slice(0, 500);
+  $('folderBody').innerHTML = st.length ? st.map(s => {
+    const prot = protectedDirs.has(s.dir);
+    return `<tr><td class="p">${esc(s.dir)}</td><td class="num">${num(s.n)}</td><td class="num">${fmt(s.size)}</td><td><span class="row">
+      <button class="sm" data-selhere="${esc(s.dir)}" ${prot ? 'disabled' : ''}>${esc(t('f_selHere'))}</button>
+      <button class="sm" data-keephere="${esc(s.dir)}">${esc(t('f_keepHere'))}</button>
+      <button class="sm" data-prot="${esc(s.dir)}">${esc(t(prot ? 'f_unprotect' : 'f_protect'))}</button></span></td></tr>`;
+  }).join('') : `<tr><td colspan="4" class="empty">${esc(t('c_empty'))}</td></tr>`;
+}
+$('tab-folders').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  $('folderMsg').textContent = '';
+  if (b.dataset.unprot != null) toggleProtect(b.dataset.unprot);
+  else if (b.dataset.prot != null) toggleProtect(b.dataset.prot);
+  else if (b.dataset.selhere != null) {
+    const dir = b.dataset.selhere; let skipped = 0;
+    for (const g of groups) {
+      const here = g.items.filter(e => e.dir === dir && !isProtected(e)); if (!here.length) continue;
+      here.forEach(e => selected.add(e));
+      if (g.items.every(e => selected.has(e))) { selected.delete(here[here.length - 1]); skipped++; }
+    }
+    if (skipped) $('folderMsg').textContent = t('f_skipped', { n: num(skipped) });
+    redraw();
+  } else if (b.dataset.keephere != null) {
+    const dir = b.dataset.keephere;
+    for (const g of groups) {
+      if (!g.items.some(e => e.dir === dir)) continue;
+      for (const e of g.items) { if (e.dir === dir) selected.delete(e); else if (!isProtected(e)) selected.add(e); }
+    }
+    redraw();
+  }
+});
+
+// ---------- charts ----------
+function bars(data, fmtV) {
+  if (!data.length) return `<p class="note">${esc(t('c_empty'))}</p>`;
+  const max = Math.max(...data.map(d => d.v)) || 1;
+  return data.map(d => `<div class="bar" title="${esc(d.l)}"><div class="lbl">${esc(d.l)}</div>
+    <div class="track"><div class="fill" style="width:${(100 * d.v / max).toFixed(1)}%"></div></div><span class="val">${fmtV(d)}</span></div>`).join('');
+}
+function renderCharts() {
+  const byType = {};
+  for (const g of groups) { const c = catOf(g.items[0].name); const o = byType[c] || (byType[c] = { v: 0, n: 0 }); o.v += g.waste; o.n += g.items.length - 1; }
+  const tdata = Object.entries(byType).map(([k, o]) => ({ l: t('t_' + k), v: o.v, n: o.n })).filter(d => d.v > 0).sort((a, b) => b.v - a.v);
+  $('chartType').innerHTML = bars(tdata, d => `${fmt(d.v)} · ${num(d.n)}`);
+  $('chartFolders').innerHTML = bars(folderStats().slice(0, 10).map(s => ({ l: s.dir, v: s.size, n: s.n })), d => `${fmt(d.v)} · ${num(d.n)}`);
+}
+
+// ---------- cleanup ----------
+function renderCleanup() {
+  const item = it => `<tr><td style="width:30px"><input type="checkbox" data-cl="${it.id}" ${cleanSel.has(it) ? 'checked' : ''}></td><td class="p">${esc(it.path)}</td></tr>`;
+  $('zeroList').innerHTML = `<table class="simple"><tbody>${zeroFiles.length ? zeroFiles.map(item).join('') : `<tr><td class="note">${esc(t('cl_none'))}</td></tr>`}</tbody></table>`;
+  $('emptyList').innerHTML = `<table class="simple"><tbody>${emptyDirs.length ? emptyDirs.map(item).join('') : `<tr><td class="note">${esc(roots.some(r => r.files) && !hasFSA ? t('cl_noFsa') : t('cl_none'))}</td></tr>`}</tbody></table>`;
+  $('cleanNote').textContent = hasFSA ? t('cl_note') : t('cl_noFsa');
+  $('cleanBtn').disabled = !hasFSA || ![...cleanSel].some(it => it.handle);
+}
+$('tab-cleanup').addEventListener('change', ev => {
+  const id = ev.target.dataset && ev.target.dataset.cl; if (id == null) return;
+  const it = [...zeroFiles, ...emptyDirs].find(x => String(x.id) === id);
+  if (it) ev.target.checked ? cleanSel.add(it) : cleanSel.delete(it);
+  $('cleanBtn').disabled = !hasFSA || ![...cleanSel].some(x => x.handle);
+});
+$('cleanBtn').onclick = async () => {
+  const files = zeroFiles.filter(x => cleanSel.has(x) && x.handle), dirs = emptyDirs.filter(x => cleanSel.has(x));
+  if (!files.length && !dirs.length) return;
+  if (!confirm(t('cl_confirm', { n: num(files.length + dirs.length) }))) return;
+  let ok = 0, fail = 0;
+  for (const f of files) {
+    try { if ((await f.handle.getFile()).size !== 0) throw new Error('not empty'); await f.parent.removeEntry(f.name); addLog('cleanup', f); zeroFiles.splice(zeroFiles.indexOf(f), 1); ok++; }
+    catch { fail++; }
+  }
+  for (const d of dirs) { // emptyDirs is in post-order: children come before parents
+    try { await d.parent.removeEntry(d.name); addLog('cleanup', { path: d.path + '/', size: 0 }); emptyDirs.splice(emptyDirs.indexOf(d), 1); ok++; }
+    catch { fail++; }
+  }
+  cleanSel = new Set([...zeroFiles, ...emptyDirs]);
+  setStatus(t('st_actDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : ''), 100);
+  renderCleanup();
+};
+
+// ---------- log ----------
+function renderLog() {
+  $('logCount').textContent = t('log_count', { n: num(logRows.length) });
+  const last = logRows.slice(-500).reverse();
+  $('logBody').innerHTML = last.length ? last.map(r => `<tr><td>${fmtDate(Date.parse(r.time))}</td><td>${esc(t('act_' + r.action))}</td>
+    <td class="p">${esc(r.path)}</td><td class="num">${fmt(r.size)}</td><td class="p">${esc(r.dest)}</td></tr>`).join('')
+    : `<tr><td colspan="5" class="empty">${esc(t('log_empty'))}</td></tr>`;
+}
+$('logCsvBtn').onclick = () => download(`duplicate-finder-log-${stamp()}.csv`, logCSV(logRows), 'text/csv;charset=utf-8');
+$('logClearBtn').onclick = () => { if (confirm(t('log_confirmClear'))) { logRows = []; lsSet('dupLog', logRows); renderLog(); } };
+
+// ======================= keyboard =======================
+function showHelp() {
+  const k = (keys, d) => `<tr><td>${keys.map(x => `<kbd>${x}</kbd>`).join(' ')}</td><td>${esc(t(d))}</td></tr>`;
+  openModal(`<h3 style="margin-top:0">${esc(t('help'))}</h3><table class="simple">
+    ${k(['↑', '↓'], 'h_nav')}${k(['Space'], 'h_toggle')}${k(['Enter'], 'h_cmp')}${k(['A'], 'h_auto')}
+    ${k(['Delete'], 'h_run')}${k(['/'], 'h_search')}${k(['?'], 'h_help')}${k(['Esc'], 'h_esc')}</table>`);
+}
+$('helpBtn').onclick = showHelp;
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape') { if (!$('modal').classList.contains('hidden')) closeModal(); else if (document.activeElement === $('search')) $('search').blur(); return; }
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (/INPUT|SELECT|TEXTAREA/.test(tag) || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (!$('modal').classList.contains('hidden')) return;
+  if (ev.key === '?') { ev.preventDefault(); showHelp(); return; }
+  if (activeTab !== 'dups') return;
+  const fileIdx = rows.reduce((a, r, i) => (r.e && a.push(i), a), []);
+  const cur = rows.findIndex(r => r.e && r.e === activeE);
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    if (!fileIdx.length) return; ev.preventDefault();
+    let p = fileIdx.indexOf(cur);
+    p = p < 0 ? 0 : Math.max(0, Math.min(fileIdx.length - 1, p + (ev.key === 'ArrowDown' ? 1 : -1)));
+    setActive(rows[fileIdx[p]].e, true);
+  } else if (ev.key === ' ' && activeE) { ev.preventDefault(); setSel(activeE, !selected.has(activeE)); }
+  else if (ev.key === 'Enter' && activeE) { ev.preventDefault(); openCompare(activeE.g); }
+  else if (ev.key === 'Delete' && selected.size) { ev.preventDefault(); runAction(); }
+  else if (ev.key === '/') { ev.preventDefault(); $('search').focus(); }
+  else if ((ev.key === 'a' || ev.key === 'A') && groups.length) { ev.preventDefault(); autoSelect(); }
+});
+
+// test / automation hook
+window.DupFinder = { addRootHandle, scan, get groups() { return groups; }, get selected() { return selected; }, get emptyDirs() { return emptyDirs; }, get zeroFiles() { return zeroFiles; } };
+
+applyLang();
 })();
 </script>
 </body>
