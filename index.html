@@ -1,289 +1,1298 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتشف الملفات المكررة</title>
-<meta name="theme-color" content="#26324d">
+<meta name="theme-color" content="#090c12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-:root{
-  --bg:#f3f5f9;--panel:#ffffff;--text:#1d2433;--muted:#6b7487;--line:#dfe3ea;
-  --accent:#2f5fd0;--accent-soft:#e6edfc;--danger:#c93838;--danger-soft:#fbe9e9;
-  --ok:#24894a;--ok-soft:#e8f5ec;--row-alt:#f8f9fc;--head:#26324d;--head-text:#fff;--warn:#b26b00;
+:root, :root[data-theme="dark"] {
+  --bg: #080b11;
+  --bg-2: #0d121b;
+  --sidebar: #0b0f17;
+  --panel: #111723;
+  --panel-2: #161e2e;
+  --panel-hover: #1b2538;
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --muted: #8492a6;
+  --line: rgba(148, 163, 184, 0.12);
+  --line-strong: rgba(148, 163, 184, 0.24);
+  --accent: #10b981;
+  --accent-2: #06b6d4;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-ring: rgba(16, 185, 129, 0.28);
+  --cyan-soft: rgba(6, 182, 212, 0.14);
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.15);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.15);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.72);
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --font: "Cairo", "Tajawal", "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#12151c;--panel:#1b202b;--text:#e4e8f0;--muted:#97a0b3;--line:#2c3342;
-  --accent:#6f95ff;--accent-soft:#232f4d;--danger:#ff7171;--danger-soft:#3a2224;
-  --ok:#5fd08a;--ok-soft:#1e3326;--row-alt:#1f2531;--head:#0d1017;--head-text:#e4e8f0;--warn:#f0b04a;
-}}
-:root[data-theme="dark"]{
-  --bg:#12151c;--panel:#1b202b;--text:#e4e8f0;--muted:#97a0b3;--line:#2c3342;
-  --accent:#6f95ff;--accent-soft:#232f4d;--danger:#ff7171;--danger-soft:#3a2224;
-  --ok:#5fd08a;--ok-soft:#1e3326;--row-alt:#1f2531;--head:#0d1017;--head-text:#e4e8f0;--warn:#f0b04a;
+
+:root[data-theme="light"] {
+  --bg: #f5f5f2;
+  --bg-2: #ecece7;
+  --sidebar: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f8f8f5;
+  --panel-hover: #f1f2ee;
+  --text: #111827;
+  --text-2: #374151;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --accent: #059669;
+  --accent-2: #0891b2;
+  --accent-soft: rgba(5, 150, 105, 0.10);
+  --accent-ring: rgba(5, 150, 105, 0.24);
+  --cyan-soft: rgba(8, 145, 178, 0.10);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.10);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.10);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --violet: #7c3aed;
+  --violet-soft: rgba(124, 58, 237, 0.10);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 26px -8px rgba(15, 23, 42, 0.10);
+  --shadow-lg: 0 22px 48px -12px rgba(15, 23, 42, 0.22);
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
-header{background:var(--head);color:var(--head-text);padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-header h1{font-size:17px;margin:0;flex:1}
-button,select,input{font:inherit;color:inherit}
-button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
-button:hover:not(:disabled){border-color:var(--accent)}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-button.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
-button.sm{padding:3px 8px;font-size:12px}
-header button{background:transparent;color:var(--head-text);border-color:rgba(255,255,255,.3)}
-select,input[type=number],input[type=text],input[type=search]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
-main{max-width:1320px;margin:0 auto;padding:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
-.opts label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:13px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;background:var(--bg);font-size:13px;user-select:none}
-.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.root-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;background:var(--bg);font-size:13px}
-[dir=ltr] .root-chip{padding:2px 10px 2px 4px}
-.root-chip button{border:0;background:transparent;padding:2px 6px}
-.root-chip.prot{border-color:var(--ok);background:var(--ok-soft)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.stat b{display:block;font-size:22px;direction:ltr;unicode-bidi:isolate;text-align:start}
-.stat span{color:var(--muted);font-size:12px}
-.stat.red b{color:var(--danger)}.stat.green b{color:var(--ok)}
-.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:12px}
-.progress div{height:100%;width:0;background:var(--accent);transition:width .15s}
-#status{color:var(--muted);font-size:13px;margin-top:6px;word-break:break-all}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:-1px;position:relative}
-.tabs button{border-radius:8px 8px 0 0;border-bottom-color:transparent;background:var(--bg)}
-.tabs button.on{background:var(--panel);border-color:var(--line);border-bottom-color:var(--panel);color:var(--accent);font-weight:600}
-.tab{border-top-left-radius:0;border-top-right-radius:0}
-.layout{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start;margin-top:10px}
-@media (max-width:900px){.layout{grid-template-columns:1fr}#preview{position:static!important}}
-.vwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
-.vinner{min-width:780px}
-.vrow{display:grid;grid-template-columns:34px minmax(150px,2fr) 92px 140px 92px minmax(160px,3fr);align-items:center;height:34px;padding:0 6px;border-bottom:1px solid var(--line);font-size:13px;gap:6px}
-.vrow>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vhead{background:var(--panel);color:var(--muted);font-weight:600}
-.vscroll{height:62vh;overflow-y:auto;position:relative}
-.vsizer{position:relative}
-.vscroll .vrow{position:absolute;left:0;right:0}
-.vrow.grp{background:var(--accent-soft);color:var(--accent);font-weight:600;grid-template-columns:1fr auto}
-.vrow.grp.warn{background:var(--danger-soft);color:var(--danger)}
-.vrow.file{cursor:pointer}
-.vrow.file:hover{background:var(--row-alt)}
-.vrow.file.sel{background:var(--danger-soft)}
-.vrow.file.active{outline:2px solid var(--accent);outline-offset:-2px}
-.vrow .path{color:var(--muted)}
-.num{direction:ltr;unicode-bidi:isolate}
-.tag{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);margin-inline-start:4px}
-.tag.prot{background:var(--ok);color:#fff}
-#preview{position:sticky;top:14px;margin:0}
-#previewBox{min-height:200px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:8px;overflow:hidden;color:var(--muted);text-align:center;padding:6px}
-#previewBox img,#previewBox video{max-width:100%;max-height:340px}
-#previewBox audio{width:100%}
-#previewInfo{font-size:12px;color:var(--muted);margin-top:8px;word-break:break-all}
-.note{font-size:12px;color:var(--muted)}
-.empty{text-align:center;color:var(--muted);padding:40px 10px}
-.hidden{display:none!important}
-table.simple{border-collapse:collapse;width:100%;font-size:13px}
-table.simple th,table.simple td{padding:6px 8px;text-align:start;border-bottom:1px solid var(--line)}
-table.simple th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
-table.simple td.p{word-break:break-all}
-.scrollbox{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
-.chart h3{font-size:14px;margin:0 0 10px}
-.bar{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:8px;align-items:center;margin-bottom:6px;font-size:12px}
-.bar .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
-.bar .track{background:var(--bg);border-radius:4px;height:22px;position:relative}
-.bar .fill{background:var(--accent);height:100%;border-radius:4px;min-width:2px}
-.bar .val{font-size:11px;color:var(--text);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
-.modal-box{background:var(--panel);border-radius:12px;max-width:1200px;width:100%;max-height:92vh;overflow:auto;padding:16px;position:relative}
-.modal-close{position:absolute;top:10px;inset-inline-end:10px}
-.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
-.card{border:2px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
-.card.sel{border-color:var(--danger);background:var(--danger-soft)}
-.card.keep{border-color:var(--ok)}
-.card .media{height:200px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:6px;overflow:hidden;color:var(--muted);font-size:12px;text-align:center}
-.card .media img,.card .media video{max-width:100%;max-height:100%}
-.card .meta{font-size:12px;color:var(--muted);word-break:break-all}
-.card .meta b{color:var(--text)}
-kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;font-family:inherit;background:var(--bg)}
-input[type=range]{width:100%}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+svg.ico {
+  width: 16px; height: 16px; flex-shrink: 0;
+  stroke: currentColor; fill: none;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+svg.ico-sm { width: 14px; height: 14px; }
+svg.ico-lg { width: 20px; height: 20px; }
+
+/* ==================== App Shell ==================== */
+.shell {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--sidebar);
+  border-inline-end: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 40;
+  transition: transform .22s ease;
+}
+.sidebar-head {
+  padding: 16px 16px 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+  flex-shrink: 0;
+}
+.brand-text { min-width: 0; flex: 1; }
+.brand-text h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.mode-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+  flex-shrink: 0;
+}
+.mode-dot.readonly { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+
+.side-section {
+  padding: 12px 12px 6px;
+}
+.side-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 0 8px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Vertical Nav */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+  transition: all .15s;
+}
+.nav-item:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+.nav-item.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+.nav-item .nav-lbl { flex: 1; }
+.nav-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--panel-2);
+  color: var(--muted);
+  direction: ltr;
+}
+.nav-item.on .nav-badge {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Sidebar Sources */
+.sources-box {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sources-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.sources-btns button { padding: 6px 6px; font-size: 11.5px; }
+.roots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 170px;
+  overflow-y: auto;
+}
+.root-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+.root-row.prot { border-color: var(--ok); background: var(--ok-soft); }
+.root-row.demo { border-color: var(--violet); background: var(--violet-soft); }
+.root-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.root-row button {
+  padding: 2px 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 6px;
+}
+.root-row button:hover:not(:disabled) { background: var(--panel-hover); color: var(--text); }
+
+.sidebar-foot {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.foot-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.foot-row button { flex: 1; }
+
+/* Mobile Backdrop */
+.scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 35;
+}
+.mobile-menu-btn { display: none; }
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 280px;
+    transform: translateX(100%);
+    box-shadow: var(--shadow-lg);
+  }
+  [dir=ltr] .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .scrim.open { display: block; }
+  .mobile-menu-btn { display: inline-flex; }
+}
+
+/* ==================== Buttons & Inputs ==================== */
+button, select, input { font: inherit; color: inherit; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) {
+  background: var(--panel-hover);
+  border-color: var(--line-strong);
+}
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+button:disabled { opacity: 0.42; cursor: not-allowed; }
+button.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+}
+button.primary:hover:not(:disabled) { filter: brightness(1.07); }
+button.danger {
+  background: linear-gradient(135deg, var(--danger), #be123c);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.26);
+}
+button.danger:hover:not(:disabled) { filter: brightness(1.07); }
+button.soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+button.soft:hover:not(:disabled) { border-color: var(--accent); }
+button.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+}
+button.ghost:hover:not(:disabled) { background: var(--panel-2); color: var(--text); }
+button.sm { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+button.xs { padding: 3px 7px; font-size: 11.5px; border-radius: 6px; }
+button.icon-btn { padding: 7px 9px; }
+
+select, input[type=number], input[type=text], input[type=search] {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: 13px;
+  transition: border-color .15s, box-shadow .15s;
+}
+select:focus, input[type=number]:focus, input[type=text]:focus, input[type=search]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: none;
+}
+input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+/* ==================== Workspace ==================== */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Sticky Command Header */
+.cmd-bar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(11, 15, 23, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+:root[data-theme="light"] .cmd-bar {
+  background: rgba(255, 255, 255, 0.88);
+}
+.cmd-inner {
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.view-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 420px;
+}
+#status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pctBadge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  direction: ltr;
+}
+.progress {
+  height: 3px;
+  background: transparent;
+  overflow: hidden;
+}
+.progress div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width .2s ease;
+}
+.progress.active div {
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+/* Content Body */
+.content {
+  padding: 16px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (max-width: 640px) {
+  .cmd-inner { padding: 10px 12px; }
+  .content { padding: 12px 12px 28px; }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  box-shadow: var(--shadow-sm);
+}
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+
+/* Settings Drawer */
+.opts-drawer {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-md);
+}
+.opts-drawer.collapsed { display: none; }
+.opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.opts label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.opts label > span:first-child { color: var(--text-2); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  user-select: none;
+  transition: all .15s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+/* Bento KPI Strip */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 1120px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stat::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  opacity: 0.7;
+}
+.stat.cyan::after { background: var(--accent-2); }
+.stat.violet::after { background: var(--violet); }
+.stat.red::after { background: var(--danger); }
+.stat.amber::after { background: var(--warn); }
+
+.stat-ico {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+  flex-shrink: 0;
+}
+.stat.cyan .stat-ico { background: var(--cyan-soft); color: var(--accent-2); }
+.stat.violet .stat-ico { background: var(--violet-soft); color: var(--violet); }
+.stat.red .stat-ico { background: var(--danger-soft); color: var(--danger); }
+.stat.amber .stat-ico { background: var(--warn-soft); color: var(--warn); }
+
+.stat-body { min-width: 0; flex: 1; text-align: start; }
+.stat b {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stat span { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.stat.red b { color: var(--danger); }
+.stat.green b { color: var(--ok); }
+
+/* Search Box */
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+}
+.search-box .search-ico {
+  position: absolute;
+  inset-inline-start: 10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-box input {
+  width: 100%;
+  padding-inline-start: 32px;
+  padding-inline-end: 34px;
+}
+.search-box .kbd-hint {
+  position: absolute;
+  inset-inline-end: 8px;
+  pointer-events: none;
+}
+
+/* Master-Detail Split */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 14px;
+  align-items: start;
+  margin-top: 12px;
+}
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 1fr; }
+  #preview { position: static !important; }
+}
+
+.vwrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+.vinner { min-width: 760px; }
+.vrow {
+  display: grid;
+  grid-template-columns: 38px minmax(170px, 2.2fr) 92px 134px 86px minmax(150px, 2.5fr);
+  align-items: center;
+  height: 40px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  gap: 8px;
+}
+.vrow > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vhead {
+  background: var(--panel-2);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 11.5px;
+  height: 36px;
+}
+.vscroll { height: 58vh; min-height: 340px; overflow-y: auto; position: relative; }
+.vsizer { position: relative; }
+.vscroll .vrow { position: absolute; left: 0; right: 0; }
+.vrow.grp {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  grid-template-columns: 1fr auto;
+}
+.vrow.grp.warn { background: var(--danger-soft); color: var(--danger); }
+.grp-meta { display: flex; align-items: center; gap: 8px; overflow: hidden; }
+.grp-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  direction: ltr;
+}
+.vrow.grp.warn .grp-pill { color: var(--danger); }
+.vrow.file { cursor: pointer; background: var(--panel); transition: background .1s; }
+.vrow.file:hover { background: var(--panel-hover); }
+.vrow.file.sel { background: var(--danger-soft); }
+.vrow.file.active {
+  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--panel-2);
+}
+[dir=rtl] .vrow.file.active { box-shadow: inset -3px 0 0 var(--accent); }
+.vrow .path { color: var(--muted); font-size: 12px; }
+.file-cell { display: flex; align-items: center; gap: 7px; }
+.file-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot-image { background: #10b981; }
+.dot-video { background: #06b6d4; }
+.dot-audio { background: #ec4899; }
+.dot-doc { background: #f59e0b; }
+.dot-archive { background: #a78bfa; }
+.dot-other { background: #64748b; }
+
+.num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+.tag {
+  font-size: 10.5px; font-weight: 700;
+  padding: 1px 7px; border-radius: 99px;
+  background: var(--ok-soft); color: var(--ok);
+  flex-shrink: 0;
+}
+.tag.prot { background: var(--ok); color: #fff; }
+.tag.rm { background: var(--danger-soft); color: var(--danger); }
+
+/* Inspector Sidebar */
+#preview {
+  position: sticky;
+  top: 76px;
+  padding: 14px;
+}
+.preview-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.preview-head h3 {
+  margin: 0; font-size: 13.5px; font-weight: 700;
+  display: flex; align-items: center; gap: 6px;
+}
+#previewBox {
+  min-height: 200px; max-height: 290px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--muted);
+  text-align: center;
+  padding: 10px;
+}
+#previewBox.has-img {
+  background-image: linear-gradient(45deg, var(--panel-2) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--panel-2) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--panel-2) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--panel-2) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+#previewBox img, #previewBox video { max-width: 100%; max-height: 268px; border-radius: 6px; object-fit: contain; }
+#previewBox audio { width: 100%; }
+.preview-meta { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; }
+.meta-row {
+  display: flex; justify-content: space-between; gap: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+.meta-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.meta-k { color: var(--muted); flex-shrink: 0; }
+.meta-v { color: var(--text); font-weight: 500; text-align: end; word-break: break-all; }
+.preview-actions { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.preview-actions button { flex: 1; }
+
+.note { font-size: 12px; color: var(--muted); }
+.empty {
+  text-align: center; color: var(--muted);
+  padding: 48px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.empty-ico {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--panel-2); color: var(--accent);
+  display: grid; place-items: center;
+}
+.hidden { display: none !important; }
+
+/* Tables */
+table.simple { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.simple th, table.simple td { padding: 9px 12px; text-align: start; border-bottom: 1px solid var(--line); }
+table.simple th {
+  color: var(--muted); font-weight: 700; font-size: 11.5px;
+  position: sticky; top: 0; background: var(--panel-2); z-index: 2;
+}
+table.simple tbody tr:hover { background: var(--panel-hover); }
+table.simple td.p { word-break: break-all; font-size: 12.5px; }
+.scrollbox { max-height: 60vh; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+
+/* Charts */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.chart-card {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px;
+}
+.chart-card h3 { font-size: 14px; font-weight: 700; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+.donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+.donut-svg { width: 136px; height: 136px; flex-shrink: 0; }
+.donut-legend { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 150px; }
+.leg-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.leg-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.bar { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 12.5px; }
+.bar .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font-weight: 500; }
+.bar .track { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; height: 22px; overflow: hidden; }
+.bar .fill { background: linear-gradient(90deg, var(--accent), var(--accent-2)); height: 100%; border-radius: 5px; min-width: 4px; transition: width .35s ease; }
+.bar .val { font-size: 11.5px; color: var(--muted); direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.act-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+.act-move { background: var(--cyan-soft); color: var(--accent-2); }
+.act-delete { background: var(--danger-soft); color: var(--danger); }
+.act-restore { background: var(--ok-soft); color: var(--ok); }
+.act-clean { background: var(--warn-soft); color: var(--warn); }
+
+.clean-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.clean-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+
+/* Modals */
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(5, 8, 14, 0.70);
+  backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 70; padding: 16px;
+}
+.modal-box {
+  background: var(--panel); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  max-width: 1180px; width: 100%; max-height: 90vh;
+  overflow: auto; padding: 20px; position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.modal-box.narrow { max-width: 450px; }
+.modal-close { position: absolute; top: 14px; inset-inline-end: 14px; padding: 5px 9px; }
+.cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+.card {
+  border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  background: var(--bg-2);
+}
+.card.sel { border-color: var(--danger); background: var(--danger-soft); }
+.card.keep { border-color: var(--ok); }
+.card .media {
+  height: 195px; display: flex; align-items: center; justify-content: center;
+  background: var(--panel); border-radius: 8px; overflow: hidden;
+  color: var(--muted); font-size: 12px; text-align: center;
+}
+.card .media img, .card .media video { max-width: 100%; max-height: 100%; object-fit: contain; }
+.card .meta { font-size: 12px; color: var(--muted); word-break: break-all; line-height: 1.5; }
+.card .meta b { color: var(--text); font-size: 13px; }
+.confirm-msg { white-space: pre-line; color: var(--text-2); font-size: 14px; line-height: 1.65; margin: 10px 0 18px; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Toasts */
+.toasts {
+  position: fixed; bottom: 18px; inset-inline-end: 18px;
+  z-index: 90; display: flex; flex-direction: column; gap: 8px;
+  max-width: 360px; pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow-md);
+}
+.toast.ok { border-inline-start-color: var(--ok); }
+.toast.warn { border-inline-start-color: var(--warn); }
+.toast.err { border-inline-start-color: var(--danger); }
+
+kbd {
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--panel);
+  color: var(--text-2);
+}
 </style>
 </head>
 <body>
-<header>
-  <h1 data-i18n="title"></h1>
-  <span id="offlineBadge" class="note hidden" style="color:var(--head-text)" data-i18n="offline"></span>
-  <button id="installBtn" class="hidden" data-i18n="install"></button>
-  <button id="helpBtn" title="?">⌨️</button>
-  <button id="langBtn"></button>
-  <button id="themeBtn">🌓</button>
-</header>
 
-<main>
-  <section class="panel">
-    <div class="row">
-      <button class="primary" id="pickBtn" data-i18n="pick"></button>
-      <button id="addBtn" data-i18n="add"></button>
-      <input type="file" id="dirInput" webkitdirectory directory multiple class="hidden">
-      <button id="scanBtn" data-i18n="scan" disabled></button>
-      <button id="stopBtn" data-i18n="stop" disabled></button>
-      <button id="clearBtn" data-i18n="clear"></button>
-    </div>
-    <div id="roots" class="row" style="margin-top:10px"></div>
-    <div id="restoreRow" class="row hidden" style="margin-top:8px"><button id="restoreBtn"></button></div>
+<div class="scrim" id="scrim"></div>
 
-    <div class="opts">
-      <label><span data-i18n="mode"></span>
-        <select id="mode">
-          <option value="hash" data-i18n="m_hash"></option>
-          <option value="phash" data-i18n="m_phash"></option>
-          <option value="namesize" data-i18n="m_namesize"></option>
-          <option value="simname" data-i18n="m_simname"></option>
-          <option value="size" data-i18n="m_size"></option>
-          <option value="name" data-i18n="m_name"></option>
-        </select>
-      </label>
-      <label id="thrWrap" class="hidden"><span><span data-i18n="thr"></span>: <b id="thrVal">6</b></span>
-        <input type="range" id="thr" min="0" max="16" value="6">
-        <span class="row" style="justify-content:space-between"><span data-i18n="thrStrict"></span><span data-i18n="thrLoose"></span></span>
-      </label>
-      <label><span data-i18n="minSize"></span><input type="number" id="minSize" value="1" min="0"></label>
-      <label><span data-i18n="ignore"></span><input type="text" id="ignore" value="node_modules,.git,_duplicates"></label>
-      <label><span data-i18n="caseIns"></span>
-        <select id="caseIns"><option value="1" data-i18n="yes"></option><option value="0" data-i18n="no"></option></select>
-      </label>
-      <label><span data-i18n="cache"></span>
-        <span class="row"><select id="useCache" style="flex:1"><option value="1" data-i18n="yes"></option><option value="0" data-i18n="no"></option></select>
-        <button class="sm" id="clearCacheBtn" data-i18n="clearCache"></button></span>
-        <span class="note" id="cacheInfo"></span>
-      </label>
-    </div>
-    <div style="margin-top:12px">
-      <div class="note" style="margin-bottom:6px" data-i18n="types"></div>
-      <div class="chips" id="types">
-        <span class="chip on" data-t="all" data-i18n="t_all"></span>
-        <span class="chip" data-t="image" data-i18n="t_image"></span>
-        <span class="chip" data-t="audio" data-i18n="t_audio"></span>
-        <span class="chip" data-t="video" data-i18n="t_video"></span>
-        <span class="chip" data-t="doc" data-i18n="t_doc"></span>
-        <span class="chip" data-t="archive" data-i18n="t_archive"></span>
+<div class="shell">
+  <!-- ==================== Sidebar ==================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="ico ico-lg" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="13" rx="2.5"></rect>
+          <path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8"></path>
+          <path d="M11.5 14.5l1.8 1.8 3.2-3.6"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 data-i18n="title">مكتشف الملفات المكررة</h1>
+        <div class="mode-pill">
+          <span id="modeDot" class="mode-dot"></span>
+          <span id="modeShort">وضع كامل</span>
+        </div>
       </div>
     </div>
-    <div class="progress"><div id="bar"></div></div>
-    <div id="status"></div>
-  </section>
 
-  <section class="stats">
-    <div class="stat"><b id="sFiles">0</b><span data-i18n="s_files"></span></div>
-    <div class="stat"><b id="sGroups">0</b><span data-i18n="s_groups"></span></div>
-    <div class="stat red"><b id="sDups">0</b><span data-i18n="s_dups"></span></div>
-    <div class="stat green"><b id="sWaste">0 B</b><span data-i18n="s_waste"></span></div>
-    <div class="stat"><b id="sSel">0 B</b><span data-i18n="s_sel"></span></div>
-  </section>
-
-  <nav class="tabs" id="tabs">
-    <button data-tab="dups" class="on" data-i18n="tab_dups"></button>
-    <button data-tab="folders" data-i18n="tab_folders"></button>
-    <button data-tab="charts" data-i18n="tab_charts"></button>
-    <button data-tab="cleanup" data-i18n="tab_cleanup"></button>
-    <button data-tab="log" data-i18n="tab_log"></button>
-  </nav>
-
-  <!-- duplicates -->
-  <section class="panel tab" id="tab-dups">
-    <div class="row">
-      <input type="search" id="search" data-i18n-ph="search" style="flex:1;min-width:180px">
-      <span class="note" data-i18n="keepBy"></span>
-      <select id="keepRule">
-        <option value="oldest" data-i18n="k_oldest"></option>
-        <option value="newest" data-i18n="k_newest"></option>
-        <option value="resolution" data-i18n="k_resolution"></option>
-        <option value="largest" data-i18n="k_largest"></option>
-        <option value="shortpath" data-i18n="k_shortpath"></option>
-        <option value="longpath" data-i18n="k_longpath"></option>
-        <option value="first" data-i18n="k_first"></option>
-      </select>
-      <button id="autoBtn" data-i18n="auto" disabled></button>
-      <button id="noneBtn" data-i18n="none" disabled></button>
-      <label class="note"><input type="checkbox" id="sortWaste" checked> <span data-i18n="sortWaste"></span></label>
+    <div class="side-section">
+      <div class="side-label" data-i18n="navTitle">التنقل</div>
+      <nav class="nav-list" id="tabs">
+        <button class="nav-item on" data-tab="dups">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="nav-lbl" data-i18n="tab_dups">المكررات</span>
+          <span class="nav-badge" id="bDups">0</span>
+        </button>
+        <button class="nav-item" data-tab="folders">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          <span class="nav-lbl" data-i18n="tab_folders">المجلدات</span>
+          <span class="nav-badge" id="bFolders">0</span>
+        </button>
+        <button class="nav-item" data-tab="charts">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+          <span class="nav-lbl" data-i18n="tab_charts">إحصائيات</span>
+        </button>
+        <button class="nav-item" data-tab="cleanup">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          <span class="nav-lbl" data-i18n="tab_cleanup">تنظيف</span>
+          <span class="nav-badge" id="bClean">0</span>
+        </button>
+        <button class="nav-item" data-tab="log">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span class="nav-lbl" data-i18n="tab_log">السجل</span>
+          <span class="nav-badge" id="bLog">0</span>
+        </button>
+      </nav>
     </div>
-    <div class="row" style="margin-top:8px">
-      <select id="actionSel">
-        <option value="move" data-i18n="a_move"></option>
-        <option value="delete" data-i18n="a_delete"></option>
-      </select>
-      <button class="danger" id="runBtn" data-i18n="run" disabled></button>
-      <button id="undoBtn" data-i18n="undo" disabled></button>
-      <span style="flex:1"></span>
-      <button id="csvBtn" data-i18n="csv" disabled></button>
-    </div>
-    <div class="layout">
-      <div class="vwrap"><div class="vinner">
-        <div class="vrow vhead"><div></div><div data-i18n="col_name"></div><div data-i18n="col_size"></div><div data-i18n="col_date"></div><div data-i18n="col_res"></div><div data-i18n="col_folder"></div></div>
-        <div class="vscroll" id="vscroll" tabindex="0"><div class="vsizer" id="vsizer"></div></div>
-      </div></div>
-      <aside id="preview" class="panel">
-        <div class="note" style="margin-bottom:6px" data-i18n="preview"></div>
-        <div id="previewBox"></div>
-        <div id="previewInfo"></div>
-      </aside>
-    </div>
-    <p class="note" id="modeNote" style="margin-top:10px"></p>
-  </section>
 
-  <!-- folders -->
-  <section class="panel tab hidden" id="tab-folders">
-    <div class="note" data-i18n="f_protectedList"></div>
-    <div id="protList" class="row" style="margin:6px 0 12px"></div>
-    <div class="note" id="folderMsg" style="margin-bottom:8px"></div>
-    <div class="scrollbox"><table class="simple"><thead><tr>
-      <th data-i18n="f_folder"></th><th data-i18n="f_files"></th><th data-i18n="f_size"></th><th data-i18n="f_actions"></th>
-    </tr></thead><tbody id="folderBody"></tbody></table></div>
-  </section>
-
-  <!-- charts -->
-  <section class="panel tab hidden" id="tab-charts">
-    <div class="charts">
-      <div class="chart"><h3 data-i18n="c_type"></h3><div id="chartType"></div></div>
-      <div class="chart"><h3 data-i18n="c_folders"></h3><div id="chartFolders"></div></div>
+    <div class="side-section">
+      <div class="side-label">
+        <span data-i18n="sourcesTitle">المجلدات المختارة</span>
+      </div>
+      <div class="sources-box">
+        <div class="sources-btns">
+          <button class="primary sm" id="pickBtn">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span data-i18n="pick">اختيار مجلد</span>
+          </button>
+          <button class="sm" id="addBtn">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+            <span data-i18n="add">إضافة مجلد</span>
+          </button>
+        </div>
+        <input type="file" id="dirInput" webkitdirectory directory multiple class="hidden">
+        <div id="roots" class="roots-list">
+          <span class="note" data-i18n="noRoots">لم يتم اختيار أي مجلد بعد.</span>
+        </div>
+        <div id="restoreRow" class="hidden">
+          <button id="restoreBtn" class="soft xs" style="width:100%">↻ فتح المجلدات السابقة</button>
+        </div>
+        <button id="demoBtn" class="soft sm" style="width:100%">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <span data-i18n="demo">تجربة ببيانات تجريبية</span>
+        </button>
+      </div>
     </div>
-  </section>
 
-  <!-- cleanup -->
-  <section class="panel tab hidden" id="tab-cleanup">
-    <div class="row" style="margin-bottom:10px">
-      <button class="danger" id="cleanBtn" data-i18n="cl_delete" disabled></button>
-      <span class="note" id="cleanNote"></span>
+    <div class="sidebar-foot">
+      <span id="offlineBadge" class="tag hidden" style="text-align:center" data-i18n="offline">بدون اتصال — التطبيق يعمل</span>
+      <button id="installBtn" class="soft sm hidden" style="width:100%" data-i18n="install">تثبيت التطبيق</button>
+      <div class="foot-row">
+        <button id="langBtn" class="sm">English</button>
+        <button id="themeBtn" class="sm icon-btn" title="المظهر">
+          <svg id="themeIco" class="ico ico-sm" viewBox="0 0 24 24"></svg>
+        </button>
+        <button id="helpBtn" class="sm icon-btn" title="اختصارات لوحة المفاتيح (?)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"></path></svg>
+        </button>
+      </div>
+      <div class="note" id="modeNote" style="font-size:11px;line-height:1.4"></div>
     </div>
-    <div class="charts">
-      <div><h3 style="font-size:14px" data-i18n="cl_zero"></h3><div class="scrollbox" id="zeroList"></div></div>
-      <div><h3 style="font-size:14px" data-i18n="cl_empty"></h3><div class="scrollbox" id="emptyList"></div></div>
+  </aside>
+
+  <!-- ==================== Main Workspace ==================== -->
+  <div class="workspace">
+    <header class="cmd-bar">
+      <div class="cmd-inner">
+        <button class="icon-btn mobile-menu-btn" id="menuBtn" aria-label="Menu">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <h2 class="view-title" id="viewTitle" data-i18n="tab_dups">المكررات</h2>
+        <div class="status-pill">
+          <span id="status" data-k="">جاهز.</span>
+          <span id="pctBadge">0%</span>
+        </div>
+        <span class="spacer"></span>
+        <button class="primary" id="scanBtn" disabled>
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          <span data-i18n="scan">بدء الفحص</span>
+        </button>
+        <button id="stopBtn" disabled>
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+          <span data-i18n="stop">إيقاف</span>
+        </button>
+        <button id="clearBtn" class="ghost sm">
+          <span data-i18n="clear">مسح</span>
+        </button>
+        <button id="optsToggleBtn" class="sm">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span data-i18n="scanOpts">إعدادات الفحص</span>
+        </button>
+      </div>
+      <div class="progress" id="progressTrack"><div id="bar"></div></div>
+    </header>
+
+    <div class="content">
+      <!-- Collapsible Scan Options Drawer -->
+      <section id="optsDrawer" class="opts-drawer collapsed">
+        <div class="opts">
+          <label>
+            <span data-i18n="mode">طريقة المقارنة</span>
+            <select id="mode">
+              <option value="hash" data-i18n="m_hash">المحتوى (بصمة SHA‑256) — الأدق</option>
+              <option value="phash" data-i18n="m_phash">صور متشابهة بصريًا</option>
+              <option value="namesize" data-i18n="m_namesize">الاسم + الحجم</option>
+              <option value="simname" data-i18n="m_simname">أسماء متشابهة (نسخة، (1)، Copy)</option>
+              <option value="size" data-i18n="m_size">الحجم فقط</option>
+              <option value="name" data-i18n="m_name">الاسم فقط</option>
+            </select>
+          </label>
+          <label id="thrWrap" class="hidden">
+            <span><span data-i18n="thr">درجة التسامح في تشابه الصور</span>: <b id="thrVal" class="num">6</b></span>
+            <input type="range" id="thr" min="0" max="16" value="6">
+            <span class="row" style="justify-content:space-between;font-size:11px"><span data-i18n="thrStrict">صارم</span><span data-i18n="thrLoose">مرن</span></span>
+          </label>
+          <label>
+            <span data-i18n="minSize">الحد الأدنى للحجم (KB)</span>
+            <input type="number" id="minSize" value="1" min="0">
+          </label>
+          <label>
+            <span data-i18n="ignore">تجاهل المجلدات (مفصولة بفاصلة)</span>
+            <input type="text" id="ignore" value="node_modules,.git,_duplicates">
+          </label>
+          <label>
+            <span data-i18n="caseIns">تجاهل حالة الأحرف في الأسماء</span>
+            <select id="caseIns">
+              <option value="1" data-i18n="yes">نعم</option>
+              <option value="0" data-i18n="no">لا</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="cache">تذكّر البصمات بين الفحوصات</span>
+            <span class="row">
+              <select id="useCache" style="flex:1">
+                <option value="1" data-i18n="yes">نعم</option>
+                <option value="0" data-i18n="no">لا</option>
+              </select>
+              <button class="sm" id="clearCacheBtn" data-i18n="clearCache">مسح الذاكرة</button>
+            </span>
+            <span class="note" id="cacheInfo">0 بصمة محفوظة</span>
+          </label>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="note" style="margin-bottom:6px" data-i18n="types">أنواع الملفات:</div>
+          <div class="chips" id="types">
+            <span class="chip on" data-t="all" data-i18n="t_all">الكل</span>
+            <span class="chip" data-t="image"><span class="file-dot dot-image"></span><span data-i18n="t_image">صور</span></span>
+            <span class="chip" data-t="audio"><span class="file-dot dot-audio"></span><span data-i18n="t_audio">موسيقى</span></span>
+            <span class="chip" data-t="video"><span class="file-dot dot-video"></span><span data-i18n="t_video">فيديو</span></span>
+            <span class="chip" data-t="doc"><span class="file-dot dot-doc"></span><span data-i18n="t_doc">مستندات</span></span>
+            <span class="chip" data-t="archive"><span class="file-dot dot-archive"></span><span data-i18n="t_archive">أرشيفات</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento KPI Strip -->
+      <section class="stats">
+        <div class="stat cyan">
+          <div class="stat-ico">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </div>
+          <div class="stat-body"><b id="sFiles">0</b><span data-i18n="s_files">ملفات مفحوصة</span></div>
+        </div>
+        <div class="stat violet">
+          <div class="stat-ico">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          </div>
+          <div class="stat-body"><b id="sGroups">0</b><span data-i18n="s_groups">مجموعات مكررة</span></div>
+        </div>
+        <div class="stat red">
+          <div class="stat-ico">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </div>
+          <div class="stat-body"><b id="sDups">0</b><span data-i18n="s_dups">ملفات مكررة</span></div>
+        </div>
+        <div class="stat green">
+          <div class="stat-ico">
+            <svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          </div>
+          <div class="stat-body"><b id="sWaste">0 B</b><span data-i18n="s_waste">مساحة يمكن توفيرها</span></div>
+        </div>
+        <div class="stat amber">
+          <div class="stat-ico">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          </div>
+          <div class="stat-body"><b id="sSel">0 B</b><span><span data-i18n="s_sel">المحدد</span> <span id="sSelN" class="num">(0)</span></span></div>
+        </div>
+      </section>
+
+      <!-- Tab: Duplicates -->
+      <section class="panel tab" id="tab-dups">
+        <div class="row">
+          <div class="search-box">
+            <svg class="ico ico-sm search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+            <input type="search" id="search" data-i18n-ph="search" placeholder="بحث بالاسم أو المجلد…">
+            <span class="kbd-hint"><kbd>/</kbd></span>
+          </div>
+          <span class="note" data-i18n="keepBy">الاحتفاظ بـ:</span>
+          <select id="keepRule">
+            <option value="oldest" data-i18n="k_oldest">الأقدم</option>
+            <option value="newest" data-i18n="k_newest">الأحدث</option>
+            <option value="resolution" data-i18n="k_resolution">أعلى دقة (للصور)</option>
+            <option value="largest" data-i18n="k_largest">الأكبر حجمًا</option>
+            <option value="shortpath" data-i18n="k_shortpath">أقصر مسار</option>
+            <option value="longpath" data-i18n="k_longpath">أطول مسار</option>
+            <option value="first" data-i18n="k_first">أول ملف</option>
+          </select>
+          <button id="autoBtn" class="soft" disabled>
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span data-i18n="auto">تحديد التكرارات</span>
+          </button>
+          <button id="noneBtn" disabled data-i18n="none">إلغاء التحديد</button>
+          <label class="row note" style="gap:5px;cursor:pointer">
+            <input type="checkbox" id="sortWaste" checked>
+            <span data-i18n="sortWaste">ترتيب حسب المساحة المهدرة</span>
+          </label>
+        </div>
+
+        <div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+          <select id="actionSel">
+            <option value="move" data-i18n="a_move">📦 نقل إلى مجلد _duplicates (آمن، يمكن التراجع)</option>
+            <option value="delete" data-i18n="a_delete">🗑 حذف نهائي</option>
+          </select>
+          <button class="danger" id="runBtn" disabled>
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span data-i18n="run">تنفيذ على المحدد</span>
+          </button>
+          <button id="undoBtn" disabled>
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+            <span data-i18n="undo">تراجع عن آخر نقل</span>
+          </button>
+          <span class="spacer"></span>
+          <button id="csvBtn" disabled>
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span data-i18n="csv">تصدير CSV</span>
+          </button>
+        </div>
+
+        <div class="layout">
+          <div class="vwrap">
+            <div class="vinner">
+              <div class="vrow vhead">
+                <div></div>
+                <div data-i18n="col_name">الاسم</div>
+                <div data-i18n="col_size">الحجم</div>
+                <div data-i18n="col_date">تاريخ التعديل</div>
+                <div data-i18n="col_res">الأبعاد</div>
+                <div data-i18n="col_folder">المجلد</div>
+              </div>
+              <div class="vscroll" id="vscroll" tabindex="0">
+                <div class="vsizer" id="vsizer">
+                  <div class="empty">
+                    <div class="empty-ico">
+                      <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    </div>
+                    <span data-i18n="emptyStart">اختر مجلدًا من القائمة الجانبية ثم اضغط «بدء الفحص».</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside id="preview" class="panel">
+            <div class="preview-head">
+              <h3>
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span data-i18n="preview">معاينة</span>
+              </h3>
+            </div>
+            <div id="previewBox"></div>
+            <div id="previewInfo" class="preview-meta"></div>
+            <div id="previewActions" class="preview-actions hidden">
+              <button id="pvToggleBtn" class="sm"></button>
+              <button id="pvCmpBtn" class="sm soft" data-i18n="compare">مقارنة</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Tab: Folders -->
+      <section class="panel tab hidden" id="tab-folders">
+        <div class="note" data-i18n="f_protectedList">المجلدات المحمية (لا يُحدد منها أي ملف أبدًا، وتُفضَّل نسخها عند الاحتفاظ):</div>
+        <div id="protList" class="row" style="margin:8px 0 14px"></div>
+        <div class="note" id="folderMsg" style="margin-bottom:8px;color:var(--warn)"></div>
+        <div class="scrollbox">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th data-i18n="f_folder">المجلد</th>
+                <th data-i18n="f_files">ملفات مكررة</th>
+                <th data-i18n="f_size">الحجم</th>
+                <th data-i18n="f_actions">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="folderBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab: Charts -->
+      <section class="panel tab hidden" id="tab-charts">
+        <div class="charts">
+          <div class="chart-card">
+            <h3>
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+              <span data-i18n="c_type">المساحة المهدرة حسب نوع الملف</span>
+            </h3>
+            <div id="donutType"></div>
+            <div id="chartType"></div>
+          </div>
+          <div class="chart-card">
+            <h3>
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <span data-i18n="c_folders">أكثر 10 مجلدات تحتوي على ملفات مكررة (حسب الحجم)</span>
+            </h3>
+            <div id="chartFolders"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Cleanup -->
+      <section class="panel tab hidden" id="tab-cleanup">
+        <div class="row" style="margin-bottom:12px">
+          <button class="danger" id="cleanBtn" disabled>
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+            <span data-i18n="cl_delete">حذف العناصر المحددة</span>
+          </button>
+          <span class="note" id="cleanNote"></span>
+        </div>
+        <div class="charts">
+          <div>
+            <div class="clean-head">
+              <h3 data-i18n="cl_zero">ملفات فارغة (0 بايت)</h3>
+              <span class="nav-badge" id="zeroCount">0</span>
+            </div>
+            <div class="scrollbox" id="zeroList"></div>
+          </div>
+          <div>
+            <div class="clean-head">
+              <h3 data-i18n="cl_empty">مجلدات فارغة</h3>
+              <span class="nav-badge" id="emptyCount">0</span>
+            </div>
+            <div class="scrollbox" id="emptyList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Log -->
+      <section class="panel tab hidden" id="tab-log">
+        <div class="row" style="margin-bottom:12px">
+          <button id="logCsvBtn">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span data-i18n="log_export">تصدير السجل</span>
+          </button>
+          <button id="logClearBtn" class="ghost" data-i18n="log_clear">مسح السجل</button>
+          <span class="spacer"></span>
+          <span class="note" id="logCount"></span>
+        </div>
+        <div class="scrollbox">
+          <table class="simple">
+            <thead>
+              <tr>
+                <th data-i18n="log_time">الوقت</th>
+                <th data-i18n="log_action">العملية</th>
+                <th data-i18n="log_path">المسار</th>
+                <th data-i18n="log_size">الحجم</th>
+                <th data-i18n="log_dest">الوجهة</th>
+              </tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- log -->
-  <section class="panel tab hidden" id="tab-log">
-    <div class="row" style="margin-bottom:10px">
-      <button id="logCsvBtn" data-i18n="log_export"></button>
-      <button id="logClearBtn" data-i18n="log_clear"></button>
-      <span class="note" id="logCount"></span>
-    </div>
-    <div class="scrollbox"><table class="simple"><thead><tr>
-      <th data-i18n="log_time"></th><th data-i18n="log_action"></th><th data-i18n="log_path"></th><th data-i18n="log_size"></th><th data-i18n="log_dest"></th>
-    </tr></thead><tbody id="logBody"></tbody></table></div>
-  </section>
-</main>
+<!-- Modal -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close ghost" id="modalClose" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
 
-<div id="modal" class="modal hidden"><div class="modal-box"><button class="modal-close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+<!-- Toasts -->
+<div id="toasts" class="toasts" aria-live="polite"></div>
 
-<!-- Worker source: also evaluated on the main thread as a fallback when Workers are unavailable -->
+<!-- Worker source -->
 <script type="text/plain" id="wsrc">
 const CHUNK = 4 * 1024 * 1024;
 const subtle = self.crypto && self.crypto.subtle;
@@ -302,7 +1311,6 @@ async function hashFile(file, limit, onBytes){
   }
   return digest(new TextEncoder().encode(parts.join('')));
 }
-// Perceptual difference hash (dHash, 64 bit) + image dimensions
 async function phash(file){
   const bmp = await createImageBitmap(file);
   const w = bmp.width, h = bmp.height, S = 32;
@@ -344,116 +1352,187 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
 const $ = id => document.getElementById(id);
 const hasFSA = 'showDirectoryPicker' in window;
 const HOLD = '_duplicates';
-const RH = 34; // virtual row height
+const RH = 40;
+
+const CAT_COLORS = {
+  image: '#10b981',
+  video: '#06b6d4',
+  audio: '#ec4899',
+  doc: '#f59e0b',
+  archive: '#a78bfa',
+  other: '#64748b'
+};
 
 // ======================= i18n =======================
 const I18N = {
 ar: {
-  title:'🗂️ مكتشف الملفات المكررة', pick:'📁 اختيار مجلد', add:'➕ إضافة مجلد', scan:'🔍 بدء الفحص', stop:'⏹ إيقاف', clear:'🧹 مسح',
+  title:'مكتشف الملفات المكررة', navTitle:'التنقل', sourcesTitle:'المجلدات المختارة',
+  pick:'اختيار مجلد', add:'إضافة مجلد', scan:'بدء الفحص', stop:'إيقاف', clear:'مسح',
+  demo:'تجربة ببيانات تجريبية', demoLoaded:'تم تحميل بيانات تجريبية — يمكنك الفحص والمقارنة فورًا.', demoBadge:'تجريبي',
+  scanOpts:'إعدادات الفحص',
   noRoots:'لم يتم اختيار أي مجلد بعد.', protectRoot:'حماية هذا المجلد', removeRoot:'إزالة',
   mode:'طريقة المقارنة', m_hash:'المحتوى (بصمة SHA‑256) — الأدق', m_phash:'صور متشابهة بصريًا', m_namesize:'الاسم + الحجم',
   m_simname:'أسماء متشابهة (نسخة، (1)، Copy)', m_size:'الحجم فقط', m_name:'الاسم فقط',
   thr:'درجة التسامح في تشابه الصور', thrStrict:'صارم', thrLoose:'مرن',
   minSize:'الحد الأدنى للحجم (KB)', ignore:'تجاهل المجلدات (مفصولة بفاصلة)', caseIns:'تجاهل حالة الأحرف في الأسماء', yes:'نعم', no:'لا',
-  cache:'تذكّر البصمات بين الفحوصات', clearCache:'مسح الذاكرة', cacheCount:'{n} بصمة محفوظة', cacheOff:'الذاكرة غير متاحة في هذا المتصفح', install:'📲 تثبيت التطبيق', offline:'📴 بدون اتصال — التطبيق يعمل', restore:'↻ فتح المجلدات السابقة: {n}',
+  cache:'تذكّر البصمات بين الفحوصات', clearCache:'مسح الذاكرة', cacheCount:'{n} بصمة محفوظة', cacheOff:'الذاكرة غير متاحة في هذا المتصفح',
+  install:'تثبيت التطبيق', offline:'بدون اتصال — التطبيق يعمل', restore:'↻ فتح السابق: {n}',
   types:'أنواع الملفات:', t_all:'الكل', t_image:'صور', t_audio:'موسيقى', t_video:'فيديو', t_doc:'مستندات', t_archive:'أرشيفات', t_other:'أخرى',
   ready:'جاهز.', s_files:'ملفات مفحوصة', s_groups:'مجموعات مكررة', s_dups:'ملفات مكررة', s_waste:'مساحة يمكن توفيرها', s_sel:'المحدد',
   tab_dups:'المكررات', tab_folders:'المجلدات', tab_charts:'إحصائيات', tab_cleanup:'تنظيف', tab_log:'السجل',
-  search:'بحث بالاسم أو المجلد… ( / )', keepBy:'الاحتفاظ بـ:',
+  search:'بحث بالاسم أو المجلد…', keepBy:'الاحتفاظ بـ:',
   k_oldest:'الأقدم', k_newest:'الأحدث', k_resolution:'أعلى دقة (للصور)', k_largest:'الأكبر حجمًا', k_shortpath:'أقصر مسار', k_longpath:'أطول مسار', k_first:'أول ملف',
-  auto:'✔ تحديد التكرارات', none:'إلغاء التحديد', sortWaste:'ترتيب حسب المساحة المهدرة',
-  a_move:'📦 نقل إلى مجلد _duplicates (آمن، يمكن التراجع)', a_delete:'🗑 حذف نهائي', run:'تنفيذ على المحدد', undo:'↩ تراجع عن آخر نقل', csv:'⬇ تصدير CSV',
+  auto:'تحديد التكرارات', none:'إلغاء التحديد', sortWaste:'ترتيب حسب المساحة المهدرة',
+  a_move:'📦 نقل إلى مجلد _duplicates (آمن، يمكن التراجع)', a_delete:'🗑 حذف نهائي', run:'تنفيذ على المحدد', undo:'تراجع عن آخر نقل', csv:'تصدير CSV',
   col_name:'الاسم', col_size:'الحجم', col_date:'تاريخ التعديل', col_res:'الأبعاد', col_folder:'المجلد',
   preview:'معاينة', previewHint:'اضغط على ملف لمعاينته', noPreview:'لا تتوفر معاينة لهذا النوع', cantRead:'تعذّرت قراءة الملف',
-  emptyStart:'اختر مجلدًا ثم اضغط «بدء الفحص».', noDups:'لا توجد ملفات مكررة 🎉', noMatch:'لا توجد نتائج للبحث.',
+  emptyStart:'اختر مجلدًا من القائمة الجانبية ثم اضغط «بدء الفحص».', noDups:'لا توجد ملفات مكررة!', noMatch:'لا توجد نتائج للبحث.',
   groupHdr:'المجموعة {i} — {n} ملفات — مهدر: {w}', allSelWarn:'⚠ كل النسخ محددة!', compare:'مقارنة',
-  kept:'محتفظ به', protectedTag:'🔒 محمي', isProtected:'هذا الملف داخل مجلد محمي ولا يمكن تحديده.',
-  fsaOk:'وضع كامل: يمكن نقل الملفات أو حذفها مباشرة من القرص.', fsaNo:'متصفحك لا يدعم الوصول المباشر للملفات: الفحص والتصدير متاحان، أما النقل والحذف فيتطلبان Chrome أو Edge على الحاسوب.',
+  kept:'محتفظ به', markedRm:'محدد', protectedTag:'محمي', isProtected:'هذا الملف داخل مجلد محمي ولا يمكن تحديده.',
+  fsaShortOk:'وصول كامل للقرص', fsaShortNo:'وضع القراءة فقط',
+  fsaOk:'وضع كامل: يمكن نقل الملفات أو حذفها مباشرة من القرص.', fsaNo:'وضع القراءة فقط: الفحص والتصدير متاحان؛ النقل والحذف يتطلبان Chrome أو Edge.',
   st_reading:'جارٍ قراءة المجلدات… {n} ملف', st_quick:'فحص أولي {i}/{n}', st_full:'حساب البصمات {i}/{n} — {b} من {t}',
-  st_phash:'تحليل الصور {i}/{n}', st_cluster:'مقارنة الصور {p}%', st_done:'اكتمل الفحص خلال {s} ثانية — {g} مجموعة. من الذاكرة: {c} — عمليات متوازية: {w}',
+  st_phash:'تحليل الصور {i}/{n}', st_cluster:'مقارنة الصور {p}%', st_done:'اكتمل خلال {s}ث — {g} مجموعة (ذاكرة: {c} · أنوية: {w})',
   st_stopped:'تم إيقاف الفحص.', st_error:'حدث خطأ: {m}',
+  confirmTitle:'تأكيد العملية', confirmOk:'تأكيد', confirmCancel:'إلغاء',
   confirmMove:'سيتم نقل {n} ملف ({s}) إلى مجلد «_duplicates» داخل كل مجلد رئيسي.\nيمكنك التراجع لاحقًا.',
   confirmDelete:'سيتم حذف {n} ملف نهائيًا ({s}).\nلا يمكن التراجع عن هذه العملية!', warnFull:'\n\n⚠ تحذير: {n} مجموعة سيتم إزالة جميع نسخها!',
-  st_working:'جارٍ التنفيذ… {i}/{n}', st_actDone:'تم: {ok} ملف.', failPart:' فشل: {n}.', noFsaAct:'النقل والحذف يتطلبان Chrome أو Edge على الحاسوب واختيار المجلد بزر «اختيار مجلد».',
+  st_working:'جارٍ التنفيذ… {i}/{n}', st_actDone:'تم: {ok} ملف.', failPart:' فشل: {n}.', noFsaAct:'النقل والحذف يتطلبان Chrome أو Edge على الحاسوب.',
   undoDone:'تمت استعادة {ok} ملف.', confirmUndo:'استعادة {n} ملف إلى أماكنها الأصلية؟',
   f_folder:'المجلد', f_files:'ملفات مكررة', f_size:'الحجم', f_actions:'إجراءات', f_selHere:'حدد الكل هنا', f_keepHere:'احتفظ هنا',
-  f_protect:'🔒 حماية', f_unprotect:'🔓 إلغاء الحماية', f_protectedList:'المجلدات المحمية (لا يُحدد منها أي ملف أبدًا، وتُفضَّل نسخها عند الاحتفاظ):', f_none:'لا يوجد',
+  f_protect:'حماية', f_unprotect:'إلغاء الحماية', f_protectedList:'المجلدات المحمية (لا يُحدد منها أي ملف أبدًا، وتُفضَّل نسخها عند الاحتفاظ):', f_none:'لا يوجد',
   f_skipped:'تُركت {n} نسخة دون تحديد حتى لا تُحذف جميع نسخ مجموعة.', f_root:'(المجلد الرئيسي)',
   c_type:'المساحة المهدرة حسب نوع الملف', c_folders:'أكثر 10 مجلدات تحتوي على ملفات مكررة (حسب الحجم)', c_empty:'لا توجد بيانات بعد — قم بالفحص أولًا.',
-  cl_zero:'ملفات فارغة (0 بايت)', cl_empty:'مجلدات فارغة', cl_delete:'🗑 حذف العناصر المحددة', cl_none:'لا شيء', cl_noFsa:'اكتشاف المجلدات الفارغة والحذف يتطلبان Chrome أو Edge.',
+  cl_zero:'ملفات فارغة (0 بايت)', cl_empty:'مجلدات فارغة', cl_delete:'حذف العناصر المحددة', cl_none:'لا شيء', cl_noFsa:'اكتشاف المجلدات الفارغة والحذف يتطلبان Chrome أو Edge.',
   cl_confirm:'حذف {n} عنصر فارغ؟', cl_note:'العناصر الفارغة لا تحتوي على بيانات، لذا تُحذف مباشرة.',
-  log_export:'⬇ تصدير السجل', log_clear:'مسح السجل', log_time:'الوقت', log_action:'العملية', log_path:'المسار', log_size:'الحجم', log_dest:'الوجهة',
+  log_export:'تصدير السجل', log_clear:'مسح السجل', log_time:'الوقت', log_action:'العملية', log_path:'المسار', log_size:'الحجم', log_dest:'الوجهة',
   log_empty:'السجل فارغ.', log_count:'{n} عملية مسجلة', log_confirmClear:'مسح السجل بالكامل؟',
   act_move:'نقل', act_delete:'حذف', act_restore:'استعادة', act_clean:'تنظيف',
   help:'اختصارات لوحة المفاتيح', h_nav:'التنقل بين الملفات', h_toggle:'تحديد / إلغاء تحديد الملف', h_cmp:'مقارنة مجموعة الملف', h_run:'تنفيذ الإجراء على المحدد',
   h_search:'البحث', h_auto:'تحديد التكرارات تلقائيًا', h_help:'هذه النافذة', h_esc:'إغلاق النافذة',
-  keepOnly:'✔ احتفظ بهذا فقط', markDel:'تحديد', cmpTitle:'مقارنة المجموعة {i}', langBtn:'English', themeTitle:'المظهر'
+  keepOnly:'احتفظ بهذا فقط', markDel:'تحديد', cmpTitle:'مقارنة المجموعة {i}', langBtn:'English', themeTitle:'المظهر',
+  pvSel:'تحديد للحذف', pvUnsel:'إلغاء التحديد', hashCopied:'تم نسخ بصمة SHA-256', cacheCleared:'تم مسح الذاكرة المؤقتة'
 },
 en: {
-  title:'🗂️ Duplicate File Finder', pick:'📁 Choose folder', add:'➕ Add folder', scan:'🔍 Start scan', stop:'⏹ Stop', clear:'🧹 Clear',
+  title:'Duplicate Finder', navTitle:'Navigation', sourcesTitle:'Target Folders',
+  pick:'Choose folder', add:'Add folder', scan:'Start scan', stop:'Stop', clear:'Clear',
+  demo:'Try demo data', demoLoaded:'Demo dataset loaded — scan, compare, and inspect right away.', demoBadge:'Demo',
+  scanOpts:'Scan options',
   noRoots:'No folder selected yet.', protectRoot:'Protect this folder', removeRoot:'Remove',
   mode:'Compare by', m_hash:'Content (SHA‑256) — exact', m_phash:'Visually similar images', m_namesize:'Name + size',
   m_simname:'Similar names (copy, (1)…)', m_size:'Size only', m_name:'Name only',
   thr:'Image similarity tolerance', thrStrict:'Strict', thrLoose:'Loose',
   minSize:'Minimum size (KB)', ignore:'Ignore folders (comma separated)', caseIns:'Ignore letter case in names', yes:'Yes', no:'No',
-  cache:'Remember fingerprints between scans', clearCache:'Clear cache', cacheCount:'{n} fingerprints cached', cacheOff:'Cache unavailable in this browser', install:'📲 Install app', offline:'📴 Offline — app still works', restore:'↻ Reopen previous folders: {n}',
+  cache:'Remember fingerprints between scans', clearCache:'Clear cache', cacheCount:'{n} cached', cacheOff:'Cache unavailable',
+  install:'Install app', offline:'Offline — app still works', restore:'↻ Reopen: {n}',
   types:'File types:', t_all:'All', t_image:'Images', t_audio:'Music', t_video:'Video', t_doc:'Documents', t_archive:'Archives', t_other:'Other',
-  ready:'Ready.', s_files:'Files scanned', s_groups:'Duplicate groups', s_dups:'Duplicate files', s_waste:'Space you can free', s_sel:'Selected',
+  ready:'Ready.', s_files:'Files scanned', s_groups:'Duplicate groups', s_dups:'Duplicate files', s_waste:'Space to reclaim', s_sel:'Selected',
   tab_dups:'Duplicates', tab_folders:'Folders', tab_charts:'Statistics', tab_cleanup:'Cleanup', tab_log:'Log',
-  search:'Search name or folder… ( / )', keepBy:'Keep the:',
-  k_oldest:'Oldest', k_newest:'Newest', k_resolution:'Highest resolution (images)', k_largest:'Largest', k_shortpath:'Shortest path', k_longpath:'Longest path', k_first:'First file',
-  auto:'✔ Select duplicates', none:'Clear selection', sortWaste:'Sort by wasted space',
-  a_move:'📦 Move to _duplicates folder (safe, undoable)', a_delete:'🗑 Delete permanently', run:'Apply to selected', undo:'↩ Undo last move', csv:'⬇ Export CSV',
+  search:'Search name or folder…', keepBy:'Keep:',
+  k_oldest:'Oldest', k_newest:'Newest', k_resolution:'Highest resolution', k_largest:'Largest', k_shortpath:'Shortest path', k_longpath:'Longest path', k_first:'First file',
+  auto:'Auto-select', none:'Clear selection', sortWaste:'Sort by wasted space',
+  a_move:'📦 Move to _duplicates (safe, undoable)', a_delete:'🗑 Delete permanently', run:'Apply to selected', undo:'Undo last move', csv:'Export CSV',
   col_name:'Name', col_size:'Size', col_date:'Modified', col_res:'Dimensions', col_folder:'Folder',
-  preview:'Preview', previewHint:'Click a file to preview it', noPreview:'No preview for this type', cantRead:'Could not read the file',
-  emptyStart:'Choose a folder, then press “Start scan”.', noDups:'No duplicates found 🎉', noMatch:'No search results.',
-  groupHdr:'Group {i} — {n} files — wasted: {w}', allSelWarn:'⚠ Every copy is selected!', compare:'Compare',
-  kept:'kept', protectedTag:'🔒 protected', isProtected:'This file is in a protected folder and cannot be selected.',
-  fsaOk:'Full mode: files can be moved or deleted directly on disk.', fsaNo:'Your browser has no direct file access: scanning and export work, but moving/deleting needs Chrome or Edge on a computer.',
+  preview:'Inspector', previewHint:'Click a file to inspect it', noPreview:'No preview for this type', cantRead:'Could not read file',
+  emptyStart:'Choose a folder in the sidebar, then press “Start scan”.', noDups:'No duplicates found!', noMatch:'No search results.',
+  groupHdr:'Group {i} — {n} files — wasted: {w}', allSelWarn:'⚠ Every copy selected!', compare:'Compare',
+  kept:'kept', markedRm:'selected', protectedTag:'protected', isProtected:'This file is in a protected folder and cannot be selected.',
+  fsaShortOk:'Full disk access', fsaShortNo:'Read-only mode',
+  fsaOk:'Full mode: move or delete files directly on disk.', fsaNo:'Read-only mode: scanning & export work; move/delete requires desktop Chrome or Edge.',
   st_reading:'Reading folders… {n} files', st_quick:'Quick check {i}/{n}', st_full:'Hashing {i}/{n} — {b} of {t}',
-  st_phash:'Analysing images {i}/{n}', st_cluster:'Comparing images {p}%', st_done:'Scan finished in {s}s — {g} groups. From cache: {c} — parallel workers: {w}',
+  st_phash:'Analysing images {i}/{n}', st_cluster:'Comparing images {p}%', st_done:'Done in {s}s — {g} groups (cache: {c} · workers: {w})',
   st_stopped:'Scan stopped.', st_error:'Error: {m}',
-  confirmMove:'{n} files ({s}) will be moved to a “_duplicates” folder inside each root folder.\nYou can undo this later.',
+  confirmTitle:'Confirm action', confirmOk:'Confirm', confirmCancel:'Cancel',
+  confirmMove:'{n} files ({s}) will be moved to “_duplicates” inside each root folder.\nYou can undo this later.',
   confirmDelete:'{n} files ({s}) will be permanently deleted.\nThis cannot be undone!', warnFull:'\n\n⚠ Warning: {n} groups will lose every copy!',
-  st_working:'Working… {i}/{n}', st_actDone:'Done: {ok} files.', failPart:' Failed: {n}.', noFsaAct:'Moving/deleting needs Chrome or Edge on a computer, with the folder chosen via “Choose folder”.',
+  st_working:'Working… {i}/{n}', st_actDone:'Done: {ok} files.', failPart:' Failed: {n}.', noFsaAct:'Moving/deleting requires desktop Chrome or Edge.',
   undoDone:'Restored {ok} files.', confirmUndo:'Restore {n} files to their original locations?',
   f_folder:'Folder', f_files:'Duplicate files', f_size:'Size', f_actions:'Actions', f_selHere:'Select all here', f_keepHere:'Keep here',
-  f_protect:'🔒 Protect', f_unprotect:'🔓 Unprotect', f_protectedList:'Protected folders (never selected; their copies are preferred when keeping):', f_none:'None',
-  f_skipped:'{n} copies were left unselected so no group loses every copy.', f_root:'(root folder)',
-  c_type:'Wasted space by file type', c_folders:'Top 10 folders containing duplicates (by size)', c_empty:'No data yet — run a scan first.',
-  cl_zero:'Empty files (0 bytes)', cl_empty:'Empty folders', cl_delete:'🗑 Delete checked items', cl_none:'Nothing', cl_noFsa:'Finding empty folders and deleting needs Chrome or Edge.',
-  cl_confirm:'Delete {n} empty items?', cl_note:'Empty items hold no data, so they are deleted directly.',
-  log_export:'⬇ Export log', log_clear:'Clear log', log_time:'Time', log_action:'Action', log_path:'Path', log_size:'Size', log_dest:'Destination',
+  f_protect:'Protect', f_unprotect:'Unprotect', f_protectedList:'Protected folders (never selected; preferred when keeping):', f_none:'None',
+  f_skipped:'{n} copies left unselected so no group loses every copy.', f_root:'(root folder)',
+  c_type:'Wasted space by file type', c_folders:'Top 10 folders with duplicates (by size)', c_empty:'No data yet — run a scan first.',
+  cl_zero:'Empty files (0 bytes)', cl_empty:'Empty folders', cl_delete:'Delete checked items', cl_none:'Nothing', cl_noFsa:'Finding empty folders & deleting needs Chrome or Edge.',
+  cl_confirm:'Delete {n} empty items?', cl_note:'Empty items hold no data and are deleted directly.',
+  log_export:'Export log', log_clear:'Clear log', log_time:'Time', log_action:'Action', log_path:'Path', log_size:'Size', log_dest:'Destination',
   log_empty:'The log is empty.', log_count:'{n} operations logged', log_confirmClear:'Clear the whole log?',
   act_move:'move', act_delete:'delete', act_restore:'restore', act_clean:'cleanup',
-  help:'Keyboard shortcuts', h_nav:'Move between files', h_toggle:'Select / unselect file', h_cmp:'Compare the file’s group', h_run:'Apply action to selected',
+  help:'Keyboard shortcuts', h_nav:'Move between files', h_toggle:'Select / unselect file', h_cmp:'Compare group', h_run:'Apply action to selected',
   h_search:'Search', h_auto:'Auto-select duplicates', h_help:'This window', h_esc:'Close window',
-  keepOnly:'✔ Keep only this', markDel:'Select', cmpTitle:'Compare group {i}', langBtn:'العربية', themeTitle:'Theme'
+  keepOnly:'Keep only this', markDel:'Select', cmpTitle:'Compare group {i}', langBtn:'العربية', themeTitle:'Theme',
+  pvSel:'Mark for removal', pvUnsel:'Unselect', hashCopied:'SHA-256 hash copied', cacheCleared:'Fingerprint cache cleared'
 }};
+
 let lang = 'ar';
 try { lang = localStorage.getItem('dupLang') || 'ar'; } catch {}
-const t = (k, v) => { let s = (I18N[lang][k] ?? I18N.ar[k] ?? k); if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
-function applyLang() {
-  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = t('title').replace(/^\S+\s/, '');
-  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
-  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
-  $('langBtn').textContent = t('langBtn'); $('themeBtn').title = t('themeTitle');
-  renderRoots(); refreshCacheInfo(); refresh(); renderActiveTab();
-  if (!$('status').dataset.k) setStatus(t('ready'));
-}
-$('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('dupLang', lang); } catch {} applyLang(); };
+const t = (k, v) => {
+  let s = (I18N[lang][k] ?? I18N.ar[k] ?? k);
+  if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+  return s;
+};
 
-// ======================= theme =======================
-try { const th = localStorage.getItem('dupTheme'); if (th) document.documentElement.dataset.theme = th; } catch {}
+// ======================= Mobile Sidebar =======================
+function setSidebar(open) {
+  $('sidebar').classList.toggle('open', open);
+  $('scrim').classList.toggle('open', open);
+}
+$('menuBtn').onclick = () => setSidebar(!$('sidebar').classList.contains('open'));
+$('scrim').onclick = () => setSidebar(false);
+
+// ======================= Toast & In-Page Confirm =======================
+function toast(msg, kind = 'info') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind;
+  el.textContent = msg;
+  $('toasts').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; setTimeout(() => el.remove(), 260); }, 3400);
+}
+
+let modalCancelCb = null;
+function askConfirm(message, danger = false) {
+  return new Promise(resolve => {
+    closeModal();
+    $('modalBox').classList.add('narrow');
+    $('modalBody').innerHTML = `
+      <h3 style="margin:0 0 6px;font-size:16px">${esc(t('confirmTitle'))}</h3>
+      <div class="confirm-msg">${esc(message)}</div>
+      <div class="confirm-actions">
+        <button id="cfmNo">${esc(t('confirmCancel'))}</button>
+        <button id="cfmYes" class="${danger ? 'danger' : 'primary'}">${esc(t('confirmOk'))}</button>
+      </div>`;
+    $('modal').classList.remove('hidden');
+    const finish = val => {
+      $('modalBox').classList.remove('narrow');
+      modalCancelCb = null;
+      closeModal();
+      resolve(val);
+    };
+    $('cfmYes').onclick = () => finish(true);
+    $('cfmNo').onclick = () => finish(false);
+    modalCancelCb = () => { $('modalBox').classList.remove('narrow'); resolve(false); };
+  });
+}
+
+// ======================= Theme (Dark-First) =======================
+function updateThemeIcon() {
+  const cur = document.documentElement.dataset.theme || 'dark';
+  $('themeIco').innerHTML = cur === 'dark'
+    ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+    : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>';
+}
+try {
+  const th = localStorage.getItem('dupTheme');
+  document.documentElement.dataset.theme = th || 'dark';
+} catch { document.documentElement.dataset.theme = 'dark'; }
+updateThemeIcon();
 $('themeBtn').onclick = () => {
-  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const cur = document.documentElement.dataset.theme || 'dark';
   const next = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem('dupTheme', next); } catch {}
+  updateThemeIcon();
 };
 
-// ======================= helpers =======================
+// ======================= Helpers =======================
 const EXT = {
   image:'jpg jpeg png gif bmp webp heic heif tif tiff svg ico avif raw cr2 nef arw dng',
   audio:'mp3 wav flac aac ogg m4a wma opus aiff amr',
@@ -471,18 +1550,41 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const num = n => n.toLocaleString(lang === 'ar' ? 'ar' : 'en');
 const tick = () => new Promise(r => setTimeout(r, 0));
 const catOf = n => { const x = ext(n); for (const k in EXT) if (EXT[k].has(x)) return k; return 'other'; };
-function setStatus(txt, pct) { $('status').textContent = txt; $('status').dataset.k = txt === t('ready') ? '' : '1'; if (pct != null) $('bar').style.width = Math.min(100, pct) + '%'; }
+
+function setStatus(txt, pct) {
+  $('status').textContent = txt;
+  $('status').dataset.k = txt === t('ready') ? '' : '1';
+  if (pct != null) {
+    const p = Math.min(100, Math.max(0, Math.round(pct)));
+    $('bar').style.width = p + '%';
+    $('pctBadge').textContent = p + '%';
+  }
+}
 function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 function download(name, text, type) {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+function copyText(str) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(str).then(() => toast(t('hashCopied'), 'ok')).catch(() => fallbackCopy(str));
+  } else fallbackCopy(str);
+}
+function fallbackCopy(str) {
+  const ta = document.createElement('textarea');
+  ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast(t('hashCopied'), 'ok'); } catch {}
+  ta.remove();
 }
 const csvQ = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
 const stamp = () => new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
 
-// ======================= state =======================
-let roots = [];                 // {name, handle} | {name, files}
+// ======================= State =======================
+let roots = [];
 let entries = [], zeroFiles = [], emptyDirs = [];
 let groups = [], rows = [];
 let selected = new Set();
@@ -500,7 +1602,27 @@ function toggleProtect(dir) {
   saveProtected(); renderRoots(); redraw();
 }
 
-// ======================= worker pool =======================
+$('optsToggleBtn').onclick = () => $('optsDrawer').classList.toggle('collapsed');
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  $('viewTitle').textContent = t('tab_' + activeTab);
+  $('langBtn').textContent = t('langBtn');
+  $('themeBtn').title = t('themeTitle');
+  renderRoots(); refreshCacheInfo(); refresh(); renderActiveTab();
+  if (!$('status').dataset.k) setStatus(t('ready'));
+}
+$('langBtn').onclick = () => {
+  lang = lang === 'ar' ? 'en' : 'ar';
+  try { localStorage.setItem('dupLang', lang); } catch {}
+  applyLang();
+};
+
+// ======================= Worker Pool =======================
 const WSRC = $('wsrc').textContent;
 const local = new Function(WSRC + '\n;return { hashFile, phash };')();
 const pool = {
@@ -548,6 +1670,7 @@ const pool = {
   }
 };
 pool.init();
+
 async function parallel(items, limit, fn) {
   let i = 0;
   await Promise.all(Array.from({ length: Math.max(1, limit) }, async () => {
@@ -555,7 +1678,7 @@ async function parallel(items, limit, fn) {
   }));
 }
 
-// ======================= fingerprint cache (IndexedDB) =======================
+// ======================= Cache (IndexedDB) =======================
 const ckey = e => e.path + '|' + e.size + '|' + e.mtime;
 const cache = {
   db: null, map: new Map(), dirty: new Map(),
@@ -602,22 +1725,31 @@ async function refreshCacheInfo() {
   if (!cache.map.size) await cache.load();
   $('cacheInfo').textContent = t('cacheCount', { n: num(cache.map.size) });
 }
-$('clearCacheBtn').onclick = async () => { await cache.clear(); refreshCacheInfo(); };
+$('clearCacheBtn').onclick = async () => { await cache.clear(); refreshCacheInfo(); toast(t('cacheCleared'), 'ok'); };
 
-// ======================= roots =======================
+// ======================= Roots =======================
 function renderRoots() {
   const box = $('roots');
-  if (!roots.length) { box.innerHTML = `<span class="note">${esc(t('noRoots'))}</span>`; }
-  else box.innerHTML = roots.map((r, i) => {
-    const prot = protectedDirs.has(r.name);
-    return `<span class="root-chip ${prot ? 'prot' : ''}">📁 ${esc(r.name)}
-      <button data-prot="${i}" title="${esc(t('protectRoot'))}">${prot ? '🔒' : '🔓'}</button>
-      <button data-rm="${i}" title="${esc(t('removeRoot'))}" ${scanning ? 'disabled' : ''}>✕</button></span>`;
-  }).join('');
+  if (!roots.length) {
+    box.innerHTML = `<span class="note" style="padding:4px 2px">${esc(t('noRoots'))}</span>`;
+  } else {
+    box.innerHTML = roots.map((r, i) => {
+      const prot = protectedDirs.has(r.name);
+      return `<div class="root-row ${prot ? 'prot' : ''} ${r.isDemo ? 'demo' : ''}">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        <span class="root-name" title="${esc(r.name)}">${esc(r.name)}</span>
+        ${r.isDemo ? `<span class="tag">${esc(t('demoBadge'))}</span>` : ''}
+        <button data-prot="${i}" title="${esc(t('protectRoot'))}">${prot ? '🔒' : '🔓'}</button>
+        <button data-rm="${i}" title="${esc(t('removeRoot'))}" ${scanning ? 'disabled' : ''}>✕</button>
+      </div>`;
+    }).join('');
+  }
   $('scanBtn').disabled = !roots.length || scanning;
   $('restoreRow').classList.toggle('hidden', !!roots.length || !savedRoots.length);
   $('restoreBtn').textContent = t('restore', { n: savedRoots.map(h => h.name).join(lang === 'ar' ? '، ' : ', ') });
   $('modeNote').textContent = hasFSA ? t('fsaOk') : t('fsaNo');
+  $('modeShort').textContent = hasFSA ? t('fsaShortOk') : t('fsaShortNo');
+  $('modeDot').classList.toggle('readonly', !hasFSA);
 }
 $('roots').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -625,11 +1757,14 @@ $('roots').onclick = e => {
   if (b.dataset.rm != null) { roots.splice(+b.dataset.rm, 1); saveRoots(); renderRoots(); }
 };
 function addRootHandle(h, noSave) {
+  roots = roots.filter(r => !r.isDemo);
   let name = h.name || 'folder', n = 2;
   while (roots.some(r => r.name === name)) name = `${h.name} (${n++})`;
-  roots.push({ name, handle: h }); if (!noSave) saveRoots(); renderRoots();
+  roots.push({ name, handle: h });
+  if (!noSave) saveRoots();
+  renderRoots();
 }
-// ---- remember chosen folders (handles are stored locally in IndexedDB) ----
+
 let savedRoots = [];
 async function saveRoots() {
   savedRoots = roots.filter(r => r.handle).map(r => r.handle);
@@ -657,18 +1792,80 @@ async function pick(add) {
   if (!add) roots = [];
   if (hasFSA) {
     try { addRootHandle(await showDirectoryPicker({ mode: 'readwrite' })); }
-    catch (e) { if (e.name !== 'AbortError') alert(e.message); renderRoots(); }
+    catch (e) { if (e.name !== 'AbortError') toast(e.message, 'err'); renderRoots(); }
   } else $('dirInput').click();
 }
 $('pickBtn').onclick = () => pick(false);
 $('addBtn').onclick = () => pick(true);
 $('dirInput').onchange = e => {
   const files = [...e.target.files]; if (!files.length) return;
+  roots = roots.filter(r => !r.isDemo);
   let name = (files[0].webkitRelativePath || files[0].name).split('/')[0] || 'files';
   roots.push({ name, files }); e.target.value = ''; renderRoots();
 };
 
-// ======================= options =======================
+// ======================= Demo Dataset =======================
+async function makeCanvasFile(name, color1, color2, label, mtime) {
+  const c = document.createElement('canvas');
+  c.width = 480; c.height = 320;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 480, 320);
+  g.addColorStop(0, color1); g.addColorStop(1, color2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 480, 320);
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.beginPath(); ctx.arc(370, 90, 85, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(110, 260, 110, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 28px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, 240, 168);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  return new File([blob], name, { type: 'image/png', lastModified: mtime });
+}
+function makeTextFile(name, content, mtime) {
+  return new File([content], name, { type: 'text/plain', lastModified: mtime });
+}
+
+$('demoBtn').onclick = async () => {
+  if (scanning) return;
+  setSidebar(false);
+  const now = Date.now(), day = 86400000;
+  const imgA = await makeCanvasFile('vacation_sunset.png', '#10b981', '#06b6d4', 'Emerald Bay', now - 14 * day);
+  const imgB = await makeCanvasFile('studio_render.png', '#7c3aed', '#ec4899', 'Studio Render', now - 8 * day);
+  const reportText = 'Q4 Operations & Storage Audit Report\n'.repeat(180);
+  const backupData = new Uint8Array(96000).fill(65);
+  const videoStub = new Uint8Array(260000).fill(90);
+
+  const mk = (file, relPath, mtime) => {
+    const f = new File([file], file.name, { type: file.type, lastModified: mtime });
+    Object.defineProperty(f, 'webkitRelativePath', { value: relPath });
+    return f;
+  };
+
+  const demoFiles = [
+    mk(imgA, 'WorkspaceDemo/Photos/vacation_sunset.png', now - 14 * day),
+    mk(imgA, 'WorkspaceDemo/Backups/2026/vacation_sunset (1).png', now - 10 * day),
+    mk(imgA, 'WorkspaceDemo/Downloads/vacation_sunset_copy.png', now - 3 * day),
+    mk(imgB, 'WorkspaceDemo/Photos/studio_render.png', now - 8 * day),
+    mk(imgB, 'WorkspaceDemo/Shared/studio_render.png', now - 2 * day),
+    mk(makeTextFile('quarterly_report.md', reportText, now - 20 * day), 'WorkspaceDemo/Docs/quarterly_report.md', now - 20 * day),
+    mk(makeTextFile('quarterly_report_final.md', reportText, now - 5 * day), 'WorkspaceDemo/Downloads/quarterly_report_final.md', now - 5 * day),
+    mk(new File([backupData], 'project_assets.zip', { type: 'application/zip' }), 'WorkspaceDemo/Archives/project_assets.zip', now - 30 * day),
+    mk(new File([backupData], 'project_assets_backup.zip', { type: 'application/zip' }), 'WorkspaceDemo/Backups/project_assets_backup.zip', now - 12 * day),
+    mk(new File([videoStub], 'product_demo.mp4', { type: 'video/mp4' }), 'WorkspaceDemo/Videos/product_demo.mp4', now - 6 * day),
+    mk(new File([videoStub], 'product_demo (1).mp4', { type: 'video/mp4' }), 'WorkspaceDemo/Downloads/product_demo (1).mp4', now - 1 * day),
+    mk(new File([], 'empty_notes.txt', { type: 'text/plain' }), 'WorkspaceDemo/Temp/empty_notes.txt', now - 4 * day),
+    mk(new File([], 'scratch.log', { type: 'text/plain' }), 'WorkspaceDemo/Temp/scratch.log', now - 2 * day)
+  ];
+
+  roots = [{ name: 'WorkspaceDemo', files: demoFiles, isDemo: true }];
+  renderRoots();
+  toast(t('demoLoaded'), 'ok');
+  await scan();
+  if (groups.length && groups[0].items.length) setActive(groups[0].items[0]);
+};
+
+// ======================= Options =======================
 function activeTypes() {
   const on = [...document.querySelectorAll('#types .chip.on')].map(c => c.dataset.t);
   return on.includes('all') ? null : on;
@@ -686,7 +1883,7 @@ $('mode').onchange = () => {
 };
 $('thr').oninput = () => $('thrVal').textContent = $('thr').value;
 
-// ======================= collect =======================
+// ======================= Collect =======================
 async function collect() {
   entries = []; zeroFiles = []; emptyDirs = [];
   const minSize = (+$('minSize').value || 0) * 1024;
@@ -717,7 +1914,7 @@ async function collect() {
   }
   for (let ri = 0; ri < roots.length; ri++) {
     const r = roots[ri];
-    if (r.handle) { try { await walk(r.handle, r.name, null, ri); } catch (e) { if (stopFlag) throw e; console.warn(e); } }
+    if (r.handle) { try { await walk(r.handle, r.name, null, ri); } catch (e) { if (stopFlag) throw e; } }
     else for (const f of r.files) {
       if (stopFlag) throw new Error('stopped');
       const rel = f.webkitRelativePath ? f.webkitRelativePath.split('/').slice(1).join('/') : f.name;
@@ -734,7 +1931,6 @@ function bucket(list, keyFn) {
   for (const e of list) { const k = keyFn(e); if (k == null) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(e); }
   return [...m.values()].filter(g => g.length > 1);
 }
-// "photo (1).jpg", "photo - Copy.jpg", "photo_copy2.jpg", "photo نسخة.jpg" → "photo.jpg"
 function normName(n, ci) {
   const x = ext(n); let b = x ? n.slice(0, -(x.length + 1)) : n;
   const re = /(\s*[\(\[]\d+[\)\]]|[\s_\-~]*(?:copy|copie|copia|kopie|kopia|نسخة|نسخه)(?:\s*(?:of\s*)?[\(\[]?\d*[\)\]]?)?|[\s_]*-\s*\d{1,2}|~\d+)$/i;
@@ -745,9 +1941,10 @@ function normName(n, ci) {
 }
 const popcnt = x => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return Math.imul((x + (x >>> 4)) & 0x0F0F0F0F, 0x01010101) >>> 24; };
 
-// ======================= scan =======================
+// ======================= Scan =======================
 async function scan() {
   scanning = true; stopFlag = false;
+  $('progressTrack').classList.add('active');
   $('scanBtn').disabled = true; $('stopBtn').disabled = false; $('pickBtn').disabled = $('addBtn').disabled = true;
   selected.clear(); groups = []; activeE = null; undoStack = []; clearPreview(); refresh(); renderRoots();
   const t0 = performance.now(); let fromCache = 0;
@@ -766,14 +1963,13 @@ async function scan() {
     else if (mode === 'namesize') result = bucket(entries, e => nm(e) + '\u0000' + e.size);
     else if (mode === 'simname') result = bucket(entries, e => normName(e.name, ci));
     else if (mode === 'hash') {
-      // 1) same size  →  2) same first 64KB  →  3) same full content
       const bySize = bucket(entries, e => e.size);
       const cands = bySize.flat(); let done = 0;
       await parallel(cands, conc, async e => {
         const c = cache.get(e);
         if (c && c.qh) { e.qh = c.qh; fromCache++; }
         else { try { e.qh = await pool.run('hash', await getFile(e), 65536); cache.set(e, { qh: e.qh }); } catch (err) { if (stopFlag) throw err; e.qh = null; } }
-        if (++done % 25 === 0) setStatus(t('st_quick', { i: num(done), n: num(cands.length) }), 5 + 25 * done / cands.length);
+        if (++done % 25 === 0 || done === cands.length) setStatus(t('st_quick', { i: num(done), n: num(cands.length) }), 5 + 25 * done / (cands.length || 1));
       });
       const quick = []; for (const g of bySize) quick.push(...bucket(g, e => e.qh));
       const need = quick.flat().filter(e => e.size > 65536);
@@ -801,7 +1997,7 @@ async function scan() {
           try { const r = await pool.run('phash', await getFile(e)); e.ph = r.ph; e.w = r.w; e.hgt = r.h; cache.set(e, { ph: r.ph, w: r.w, hgt: r.h }); }
           catch (err) { if (stopFlag) throw err; e.ph = null; }
         }
-        if (++done % 10 === 0) setStatus(t('st_phash', { i: num(done), n: num(imgs.length) }), 70 * done / imgs.length);
+        if (++done % 10 === 0 || done === imgs.length) setStatus(t('st_phash', { i: num(done), n: num(imgs.length) }), 70 * done / (imgs.length || 1));
       });
       await cache.flush();
       const ok = imgs.filter(e => e.ph), n = ok.length, thr = +$('thr').value;
@@ -812,7 +2008,7 @@ async function scan() {
         if (stopFlag) throw new Error('stopped');
         const a = A[i], b = B[i];
         for (let j = i + 1; j < n; j++) if (popcnt(a ^ A[j]) + popcnt(b ^ B[j]) <= thr) { const x = find(i), y = find(j); if (x !== y) par[x] = y; }
-        if (i % 300 === 0) { setStatus(t('st_cluster', { p: Math.round(100 * i / n) }), 70 + 30 * i / n); await tick(); }
+        if (i % 300 === 0) { setStatus(t('st_cluster', { p: Math.round(100 * i / (n || 1)) }), 70 + 30 * i / (n || 1)); await tick(); }
       }
       result = bucket(ok.map((e, i) => (e._c = find(i), e)), e => e._c);
     }
@@ -824,9 +2020,10 @@ async function scan() {
     setStatus(t('st_done', { s: secs, g: num(groups.length), c: num(fromCache), w: pool.workers.length ? pool.n : 1 }), 100);
   } catch (err) {
     if (err.message === 'stopped') { setStatus(t('st_stopped'), 0); pool.init(); }
-    else { console.error(err); setStatus(t('st_error', { m: err.message }), 0); }
+    else { setStatus(t('st_error', { m: err.message }), 0); toast(t('st_error', { m: err.message }), 'err'); }
   }
   scanning = false;
+  $('progressTrack').classList.remove('active');
   $('stopBtn').disabled = true; $('pickBtn').disabled = $('addBtn').disabled = false;
   cleanSel = new Set([...zeroFiles, ...emptyDirs]);
   renderRoots(); refreshCacheInfo(); refresh(); renderActiveTab();
@@ -840,7 +2037,7 @@ $('clearBtn').onclick = () => {
   $('sFiles').textContent = '0'; setStatus(t('ready'), 0); clearPreview(); renderRoots(); refresh(); renderActiveTab();
 };
 
-// ======================= duplicates list (virtual) =======================
+// ======================= Virtual Duplicates List =======================
 function buildRows() {
   const q = $('search').value.trim().toLowerCase();
   let list = q ? groups.filter(g => g.items.some(e => e.path.toLowerCase().includes(q))) : groups;
@@ -854,7 +2051,9 @@ function renderList() {
   const sc = $('vscroll'), box = $('vsizer');
   if (!rows.length) {
     const msg = groups.length ? t('noMatch') : (entries.length && !scanning ? t('noDups') : t('emptyStart'));
-    box.style.height = 'auto'; box.innerHTML = `<div class="empty">${esc(msg)}</div>`; return;
+    box.style.height = 'auto';
+    box.innerHTML = `<div class="empty"><div class="empty-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div><span>${esc(msg)}</span></div>`;
+    return;
   }
   box.style.height = rows.length * RH + 'px';
   const first = Math.max(0, Math.floor(sc.scrollTop / RH) - 8);
@@ -865,15 +2064,27 @@ function renderList() {
     if (!r.e) {
       const all = r.g.items.every(e => selected.has(e));
       html += `<div class="vrow grp ${all ? 'warn' : ''}" style="top:${top}px" data-i="${i}">
-        <div>${esc(t('groupHdr', { i: r.g.no, n: r.g.items.length, w: fmt(r.g.waste) }))} ${all ? esc(t('allSelWarn')) : ''}</div>
-        <div><button class="sm" data-cmp="${i}">${esc(t('compare'))}</button></div></div>`;
+        <div class="grp-meta">
+          <span class="grp-pill">#${r.g.no}</span>
+          <span>${esc(t('groupHdr', { i: r.g.no, n: r.g.items.length, w: fmt(r.g.waste) }))}</span>
+          ${all ? `<span class="tag rm">${esc(t('allSelWarn'))}</span>` : ''}
+        </div>
+        <div><button class="xs" data-cmp="${i}">${esc(t('compare'))}</button></div>
+      </div>`;
     } else {
-      const e = r.e, sel = selected.has(e), prot = isProtected(e);
+      const e = r.e, sel = selected.has(e), prot = isProtected(e), cat = catOf(e.name);
       html += `<div class="vrow file ${sel ? 'sel' : ''} ${e === activeE ? 'active' : ''}" style="top:${top}px" data-i="${i}" title="${esc(e.path)}">
         <div><input type="checkbox" ${sel ? 'checked' : ''} ${prot ? 'disabled' : ''}></div>
-        <div>${esc(e.name)}${prot ? `<span class="tag prot">${esc(t('protectedTag'))}</span>` : (!sel ? `<span class="tag">${esc(t('kept'))}</span>` : '')}</div>
-        <div class="num">${fmt(e.size)}</div><div>${fmtDate(e.mtime)}</div>
-        <div class="num">${e.w ? e.w + '×' + e.hgt : ''}</div><div class="path">${esc(e.dir)}</div></div>`;
+        <div class="file-cell">
+          <span class="file-dot dot-${cat}"></span>
+          <span style="overflow:hidden;text-overflow:ellipsis">${esc(e.name)}</span>
+          ${prot ? `<span class="tag prot">${esc(t('protectedTag'))}</span>` : (sel ? `<span class="tag rm">${esc(t('markedRm'))}</span>` : `<span class="tag">${esc(t('kept'))}</span>`)}
+        </div>
+        <div class="num">${fmt(e.size)}</div>
+        <div>${fmtDate(e.mtime)}</div>
+        <div class="num">${e.w ? e.w + '×' + e.hgt : '—'}</div>
+        <div class="path">${esc(e.dir)}</div>
+      </div>`;
     }
   }
   box.innerHTML = html;
@@ -891,9 +2102,10 @@ $('search').oninput = () => { buildRows(); $('vscroll').scrollTop = 0; renderLis
 $('sortWaste').onchange = () => { buildRows(); renderList(); };
 
 function setSel(e, on) {
-  if (on && isProtected(e)) { alert(t('isProtected')); redraw(); return; }
+  if (on && isProtected(e)) { toast(t('isProtected'), 'warn'); redraw(); return; }
   on ? selected.add(e) : selected.delete(e);
   redraw();
+  if (activeE === e) updatePreviewActions();
 }
 function refresh() { buildRows(); renderList(); updateStats(); }
 function redraw() { renderList(); updateStats(); if (activeTab === 'folders') renderFolders(); if (activeTab === 'charts') renderCharts(); }
@@ -901,14 +2113,19 @@ function updateStats() {
   $('sGroups').textContent = num(groups.length);
   $('sDups').textContent = num(groups.reduce((s, g) => s + g.items.length - 1, 0));
   $('sWaste').textContent = fmt(groups.reduce((s, g) => s + g.waste, 0));
-  $('sSel').textContent = `${fmt([...selected].reduce((s, e) => s + e.size, 0))} (${num(selected.size)})`;
+  $('sSel').textContent = fmt([...selected].reduce((s, e) => s + e.size, 0));
+  $('sSelN').textContent = `(${num(selected.size)})`;
+  $('bDups').textContent = num(groups.length);
+  $('bFolders').textContent = num(folderStats().length);
+  $('bClean').textContent = num(zeroFiles.length + emptyDirs.length);
+  $('bLog').textContent = num(logRows.length);
   const has = groups.length > 0;
   $('autoBtn').disabled = $('noneBtn').disabled = $('csvBtn').disabled = !has;
   $('runBtn').disabled = !selected.size || scanning || !hasFSA || [...selected].some(e => !e.handle);
   $('undoBtn').disabled = !undoStack.length;
 }
 
-// ======================= selection rules =======================
+// ======================= Selection Rules =======================
 function pickKeep(items) {
   const a = [...items], rule = $('keepRule').value;
   const by = {
@@ -927,63 +2144,111 @@ function autoSelect() {
     for (const e of g.items) if (!keep.has(e) && !isProtected(e)) selected.add(e);
   }
   redraw();
+  if (activeE) updatePreviewActions();
 }
 $('autoBtn').onclick = autoSelect;
-$('noneBtn').onclick = () => { selected.clear(); redraw(); };
+$('noneBtn').onclick = () => { selected.clear(); redraw(); if (activeE) updatePreviewActions(); };
 
-// ======================= preview =======================
+// ======================= Preview Inspector =======================
 function clearPreview() {
   if (previewURL) URL.revokeObjectURL(previewURL); previewURL = null;
-  $('previewBox').textContent = t('previewHint'); $('previewInfo').textContent = '';
+  $('previewBox').classList.remove('has-img');
+  $('previewBox').innerHTML = `<span class="note">${esc(t('previewHint'))}</span>`;
+  $('previewInfo').innerHTML = '';
+  $('previewActions').classList.add('hidden');
 }
+function updatePreviewActions() {
+  if (!activeE) { $('previewActions').classList.add('hidden'); return; }
+  $('previewActions').classList.remove('hidden');
+  const sel = selected.has(activeE), prot = isProtected(activeE);
+  $('pvToggleBtn').textContent = sel ? t('pvUnsel') : t('pvSel');
+  $('pvToggleBtn').disabled = prot;
+  $('pvToggleBtn').className = 'sm ' + (sel ? '' : 'danger');
+}
+$('pvToggleBtn').onclick = () => { if (activeE) setSel(activeE, !selected.has(activeE)); };
+$('pvCmpBtn').onclick = () => { if (activeE && activeE.g) openCompare(activeE.g); };
+
 async function mediaHTML(e, f) {
   const x = ext(e.name), url = URL.createObjectURL(f);
-  if (EXT.image.has(x) && (DECODABLE.has(x) || x === 'svg')) return { url, html: `<img src="${url}" alt="">` };
+  if (EXT.image.has(x) && (DECODABLE.has(x) || x === 'svg')) return { url, isImg: true, html: `<img src="${url}" alt="">` };
   if (EXT.video.has(x)) return { url, html: `<video controls muted src="${url}"></video>` };
   if (EXT.audio.has(x)) return { url, html: `<audio controls src="${url}"></audio>` };
   URL.revokeObjectURL(url);
   if (/^(txt|md|csv|json|js|css|html|xml|log|ini|py)$/.test(x))
-    return { html: `<pre style="text-align:left;direction:ltr;white-space:pre-wrap;font-size:11px;margin:0;max-height:100%;overflow:auto;width:100%">${esc(await f.slice(0, 3000).text())}</pre>` };
-  return { html: esc(t('noPreview')) + ' (.' + esc(x || '?') + ')' };
+    return { html: `<pre style="text-align:left;direction:ltr;white-space:pre-wrap;font-size:11px;font-family:var(--mono);margin:0;max-height:250px;overflow:auto;width:100%;color:var(--text-2)">${esc(await f.slice(0, 3000).text())}</pre>` };
+  return { html: `<div class="note">${esc(t('noPreview'))} (.${esc(x || '?')})</div>` };
 }
 let previewTimer = 0;
 function setActive(e, scroll) {
   activeE = e; renderList();
   if (scroll) {
     const i = rows.findIndex(r => r.e === e), sc = $('vscroll');
-    if (i >= 0) { const top = i * RH; if (top < sc.scrollTop + RH) sc.scrollTop = top - RH; else if (top > sc.scrollTop + sc.clientHeight - 2 * RH) sc.scrollTop = top - sc.clientHeight + 2 * RH; renderList(); }
+    if (i >= 0) {
+      const top = i * RH;
+      if (top < sc.scrollTop + RH) sc.scrollTop = top - RH;
+      else if (top > sc.scrollTop + sc.clientHeight - 2 * RH) sc.scrollTop = top - sc.clientHeight + 2 * RH;
+      renderList();
+    }
   }
-  clearTimeout(previewTimer); previewTimer = setTimeout(() => showPreview(e), 120);
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => showPreview(e), 90);
 }
 async function showPreview(e) {
   clearPreview();
-  $('previewInfo').innerHTML = `<b>${esc(e.name)}</b><br><span class="num">${fmt(e.size)}</span> — ${fmtDate(e.mtime)}${e.w ? ` — <span class="num">${e.w}×${e.hgt}</span>` : ''}<br>${esc(e.path)}${e.h ? '<br>SHA-256: ' + e.h.slice(0, 16) + '…' : ''}`;
+  const rowsHtml = [
+    [t('col_name'), esc(e.name)],
+    [t('col_size'), `<span class="num">${fmt(e.size)}</span>`],
+    [t('col_date'), esc(fmtDate(e.mtime))],
+    ...(e.w ? [[t('col_res'), `<span class="num">${e.w}×${e.hgt}</span>`]] : []),
+    [t('col_folder'), esc(e.dir)],
+    ...(e.h ? [['SHA-256', `<button class="xs ghost" id="copyHashBtn" style="font-family:var(--mono)">${e.h.slice(0, 14)}…</button>`]] : [])
+  ].map(([k, v]) => `<div class="meta-row"><span class="meta-k">${esc(k)}</span><span class="meta-v">${v}</span></div>`).join('');
+  $('previewInfo').innerHTML = rowsHtml;
+  const hb = $('copyHashBtn');
+  if (hb) hb.onclick = () => copyText(e.h);
+  updatePreviewActions();
   try {
     const m = await mediaHTML(e, await getFile(e));
     if (activeE !== e) { if (m.url) URL.revokeObjectURL(m.url); return; }
-    previewURL = m.url || null; $('previewBox').innerHTML = m.html;
+    previewURL = m.url || null;
+    $('previewBox').classList.toggle('has-img', !!m.isImg);
+    $('previewBox').innerHTML = m.html;
   } catch { $('previewBox').textContent = t('cantRead'); }
 }
 
-// ======================= compare modal =======================
+// ======================= Compare Modal =======================
 let modalURLs = [];
+let cmpGroup = null;
 function openModal(html) { $('modalBody').innerHTML = html; $('modal').classList.remove('hidden'); }
-function closeModal() { $('modal').classList.add('hidden'); modalURLs.forEach(u => URL.revokeObjectURL(u)); modalURLs = []; $('modalBody').innerHTML = ''; cmpGroup = null; }
+function closeModal() {
+  $('modal').classList.add('hidden');
+  modalURLs.forEach(u => URL.revokeObjectURL(u));
+  modalURLs = [];
+  $('modalBody').innerHTML = '';
+  cmpGroup = null;
+  if (modalCancelCb) { const cb = modalCancelCb; modalCancelCb = null; cb(); }
+}
 $('modalClose').onclick = closeModal;
 $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
-let cmpGroup = null;
+
 async function openCompare(g) {
   if (!g) return;
   closeModal(); cmpGroup = g;
   const items = g.items.slice(0, 8);
-  openModal(`<h3 style="margin:0 30px 0 0">${esc(t('cmpTitle', { i: g.no }))}</h3><div class="cmp">${items.map((e, k) => `
+  openModal(`<h3 style="margin:0 36px 4px 0;font-size:16px">${esc(t('cmpTitle', { i: g.no }))}</h3>
+    <div class="note">${esc(t('groupHdr', { i: g.no, n: g.items.length, w: fmt(g.waste) }))}</div>
+    <div class="cmp">${items.map((e, k) => `
     <div class="card" data-k="${k}"><div class="media" id="cm${k}">…</div><div class="meta"></div>
-    <div class="row"><button class="sm" data-keep="${k}">${esc(t('keepOnly'))}</button>
-    <label class="note"><input type="checkbox" data-tg="${k}"> ${esc(t('markDel'))}</label></div></div>`).join('')}</div>`);
+    <div class="row"><button class="sm soft" data-keep="${k}">${esc(t('keepOnly'))}</button>
+    <label class="row note" style="gap:5px;cursor:pointer"><input type="checkbox" data-tg="${k}"> ${esc(t('markDel'))}</label></div></div>`).join('')}</div>`);
   paintCompare();
   for (let k = 0; k < items.length; k++) {
-    try { const m = await mediaHTML(items[k], await getFile(items[k])); if (cmpGroup !== g) { if (m.url) URL.revokeObjectURL(m.url); return; } if (m.url) modalURLs.push(m.url); $('cm' + k).innerHTML = m.html; }
-    catch { const el = $('cm' + k); if (el) el.textContent = t('cantRead'); }
+    try {
+      const m = await mediaHTML(items[k], await getFile(items[k]));
+      if (cmpGroup !== g) { if (m.url) URL.revokeObjectURL(m.url); return; }
+      if (m.url) modalURLs.push(m.url);
+      $('cm' + k).innerHTML = m.html;
+    } catch { const el = $('cm' + k); if (el) el.textContent = t('cantRead'); }
   }
 }
 function paintCompare() {
@@ -1010,7 +2275,7 @@ $('modalBody').addEventListener('click', ev => {
   if (tg) { const e = items[+tg.dataset.tg]; tg.checked ? selected.add(e) : selected.delete(e); redraw(); paintCompare(); }
 });
 
-// ======================= file operations =======================
+// ======================= File Operations =======================
 async function ensurePerm(h) {
   if (!h.queryPermission) return true;
   if ((await h.queryPermission({ mode: 'readwrite' })) === 'granted') return true;
@@ -1021,7 +2286,6 @@ async function freeName(dir, name) {
   let n = name, i = 1;
   for (;;) { try { await dir.getFileHandle(n); n = `${b} (${i++})${x}`; } catch { return n; } }
 }
-// Move a file handle; uses native move() when available, otherwise copy + verify + delete.
 async function transfer(handle, fromDir, fromName, toDir, toName) {
   if (typeof handle.move === 'function') { try { await handle.move(toDir, toName); return handle; } catch {} }
   const f = await handle.getFile();
@@ -1054,16 +2318,16 @@ function addLog(action, e, dest) {
   if (logRows.length > 5000) logRows = logRows.slice(-5000);
   lsSet('dupLog', logRows);
 }
-const logCSV = list => '﻿' + ['time,action,path,size_bytes,sha256,destination', ...list.map(r => [r.time, r.action, csvQ(r.path), r.size, r.hash, csvQ(r.dest)].join(','))].join('\n');
+const logCSV = list => '\uFEFF' + ['time,action,path,size_bytes,sha256,destination', ...list.map(r => [r.time, r.action, csvQ(r.path), r.size, r.hash, csvQ(r.dest)].join(','))].join('\n');
 
 async function runAction() {
   const list = [...selected]; if (!list.length || scanning) return;
-  if (!hasFSA || list.some(e => !e.handle)) { alert(t('noFsaAct')); return; }
+  if (!hasFSA || list.some(e => !e.handle)) { toast(t('noFsaAct'), 'warn'); return; }
   const mode = $('actionSel').value, size = fmt(list.reduce((s, e) => s + e.size, 0));
   const full = groups.filter(g => g.items.length && g.items.every(e => selected.has(e))).length;
   let msg = t(mode === 'move' ? 'confirmMove' : 'confirmDelete', { n: num(list.length), s: size });
   if (full) msg += t('warnFull', { n: num(full) });
-  if (!confirm(msg)) return;
+  if (!(await askConfirm(msg, mode === 'delete'))) return;
   for (const ri of new Set(list.map(e => e.rootIdx))) { try { await ensurePerm(roots[ri].handle); } catch {} }
   const op = { items: [] }, opLog = []; let ok = 0, fail = 0;
   for (const e of list) {
@@ -1071,12 +2335,11 @@ async function runAction() {
       if (mode === 'move') { const r = await moveToHold(e); op.items.push({ e, ...r }); addLog('move', e, r.destPath); opLog.push(logRows[logRows.length - 1]); }
       else { await e.parent.removeEntry(e.name); addLog('delete', e); opLog.push(logRows[logRows.length - 1]); }
       removeFromGroup(e); ok++;
-    } catch (err) { console.warn('failed', e.path, err); fail++; }
+    } catch { fail++; }
     setStatus(t('st_working', { i: num(ok + fail), n: num(list.length) }), 100 * (ok + fail) / list.length);
   }
   if (op.items.length) {
     undoStack.push(op);
-    // write a log file into each _duplicates folder that received files
     for (const ri of new Set(op.items.map(x => x.e.rootIdx))) {
       try {
         const hold = await roots[ri].handle.getDirectoryHandle(HOLD, { create: true });
@@ -1087,12 +2350,14 @@ async function runAction() {
   }
   groups = groups.filter(g => g.items.length > 1);
   $('sFiles').textContent = num(entries.length);
-  setStatus(t('st_actDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : ''), 100);
+  const doneMsg = t('st_actDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : '');
+  setStatus(doneMsg, 100);
+  toast(doneMsg, fail ? 'warn' : 'ok');
   refresh(); renderActiveTab();
 }
 async function undo() {
   const op = undoStack[undoStack.length - 1]; if (!op) return;
-  if (!confirm(t('confirmUndo', { n: num(op.items.length) }))) return;
+  if (!(await askConfirm(t('confirmUndo', { n: num(op.items.length) }), false))) return;
   undoStack.pop(); let ok = 0, fail = 0;
   for (const it of op.items) {
     try {
@@ -1101,12 +2366,13 @@ async function undo() {
       it.e.handle = await transfer(h, it.destDir, it.destName, it.e.parent, target);
       if (target !== it.e.name) { it.e.name = target; it.e.path = it.e.dir + '/' + target; }
       restoreToGroup(it.e); addLog('restore', it.e, it.destPath); ok++;
-    } catch (err) { console.warn(err); fail++; }
+    } catch { fail++; }
   }
-  // tidy up folders left empty inside _duplicates (non-recursive remove fails harmlessly if not empty)
   for (const it of op.items) for (const [parent, name] of [...(it.chain || [])].reverse()) { try { await parent.removeEntry(name); } catch { break; } }
   $('sFiles').textContent = num(entries.length);
-  setStatus(t('undoDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : ''), 100);
+  const msg = t('undoDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : '');
+  setStatus(msg, 100);
+  toast(msg, fail ? 'warn' : 'ok');
   refresh(); renderActiveTab();
 }
 $('runBtn').onclick = runAction;
@@ -1116,15 +2382,16 @@ $('csvBtn').onclick = () => {
   const lines = ['group,action,protected,name,size_bytes,modified,width,height,path,sha256'];
   [...groups].sort((a, b) => a.no - b.no).forEach(g => g.items.forEach(e => lines.push([g.no, selected.has(e) ? 'remove' : 'keep', isProtected(e) ? 1 : 0, csvQ(e.name), e.size,
     csvQ(new Date(e.mtime).toISOString()), e.w || '', e.hgt || '', csvQ(e.path), e.h || ''].join(','))));
-  download(`duplicates-${stamp()}.csv`, '﻿' + lines.join('\n'), 'text/csv;charset=utf-8');
+  download(`duplicates-${stamp()}.csv`, '\uFEFF' + lines.join('\n'), 'text/csv;charset=utf-8');
 };
 
-// ======================= tabs =======================
-document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+// ======================= Navigation Tabs =======================
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { showTab(b.dataset.tab); setSidebar(false); });
 function showTab(name) {
   activeTab = name;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   document.querySelectorAll('.tab').forEach(s => s.classList.toggle('hidden', s.id !== 'tab-' + name));
+  $('viewTitle').textContent = t('tab_' + name);
   renderActiveTab();
   if (name === 'dups') renderList();
 }
@@ -1132,7 +2399,7 @@ function renderActiveTab() {
   ({ folders: renderFolders, charts: renderCharts, cleanup: renderCleanup, log: renderLog }[activeTab] || (() => {}))();
 }
 
-// ---------- folders ----------
+// ---------- Folders ----------
 function folderStats() {
   const m = new Map();
   for (const g of groups) for (const e of g.items) { const s = m.get(e.dir) || { dir: e.dir, n: 0, size: 0 }; s.n++; s.size += e.size; m.set(e.dir, s); }
@@ -1140,15 +2407,15 @@ function folderStats() {
 }
 function renderFolders() {
   $('protList').innerHTML = protectedDirs.size
-    ? [...protectedDirs].map(p => `<span class="root-chip prot">🔒 ${esc(p)} <button data-unprot="${esc(p)}">✕</button></span>`).join('')
+    ? [...protectedDirs].map(p => `<span class="root-row prot" style="display:inline-flex">🔒 ${esc(p)} <button data-unprot="${esc(p)}">✕</button></span>`).join('')
     : `<span class="note">${esc(t('f_none'))}</span>`;
   const st = folderStats().slice(0, 500);
   $('folderBody').innerHTML = st.length ? st.map(s => {
     const prot = protectedDirs.has(s.dir);
     return `<tr><td class="p">${esc(s.dir)}</td><td class="num">${num(s.n)}</td><td class="num">${fmt(s.size)}</td><td><span class="row">
-      <button class="sm" data-selhere="${esc(s.dir)}" ${prot ? 'disabled' : ''}>${esc(t('f_selHere'))}</button>
-      <button class="sm" data-keephere="${esc(s.dir)}">${esc(t('f_keepHere'))}</button>
-      <button class="sm" data-prot="${esc(s.dir)}">${esc(t(prot ? 'f_unprotect' : 'f_protect'))}</button></span></td></tr>`;
+      <button class="xs" data-selhere="${esc(s.dir)}" ${prot ? 'disabled' : ''}>${esc(t('f_selHere'))}</button>
+      <button class="xs soft" data-keephere="${esc(s.dir)}">${esc(t('f_keepHere'))}</button>
+      <button class="xs" data-prot="${esc(s.dir)}">${prot ? '🔓' : '🔒'} ${esc(t(prot ? 'f_unprotect' : 'f_protect'))}</button></span></td></tr>`;
   }).join('') : `<tr><td colspan="4" class="empty">${esc(t('c_empty'))}</td></tr>`;
 }
 $('tab-folders').addEventListener('click', ev => {
@@ -1175,24 +2442,50 @@ $('tab-folders').addEventListener('click', ev => {
   }
 });
 
-// ---------- charts ----------
+// ---------- Charts ----------
 function bars(data, fmtV) {
   if (!data.length) return `<p class="note">${esc(t('c_empty'))}</p>`;
   const max = Math.max(...data.map(d => d.v)) || 1;
-  return data.map(d => `<div class="bar" title="${esc(d.l)}"><div class="lbl">${esc(d.l)}</div>
-    <div class="track"><div class="fill" style="width:${(100 * d.v / max).toFixed(1)}%"></div></div><span class="val">${fmtV(d)}</span></div>`).join('');
+  return data.map(d => `<div class="bar" title="${esc(d.l)}">
+    <div class="lbl">${esc(d.l)}</div>
+    <div class="track"><div class="fill" style="width:${(100 * d.v / max).toFixed(1)}%;${d.color ? 'background:' + d.color : ''}"></div></div>
+    <span class="val">${fmtV(d)}</span>
+  </div>`).join('');
+}
+function renderDonut(tdata) {
+  if (!tdata.length) return '';
+  const total = tdata.reduce((s, d) => s + d.v, 0) || 1;
+  const r = 48, circ = 2 * Math.PI * r;
+  let offset = 0;
+  const segs = tdata.map(d => {
+    const frac = d.v / total, len = frac * circ;
+    const s = `<circle cx="64" cy="64" r="${r}" fill="none" stroke="${d.color}" stroke-width="17" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 64 64)"></circle>`;
+    offset += len;
+    return s;
+  }).join('');
+  const legend = tdata.map(d => {
+    const pct = Math.round(100 * d.v / total);
+    return `<div class="leg-item"><span class="leg-swatch" style="background:${d.color}"></span><span>${esc(d.l)}</span><span class="spacer"></span><span class="num note">${pct}%</span></div>`;
+  }).join('');
+  return `<div class="donut-wrap">
+    <svg class="donut-svg" viewBox="0 0 128 128">${segs}<text x="64" y="68" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${esc(fmt(total))}</text></svg>
+    <div class="donut-legend">${legend}</div>
+  </div>`;
 }
 function renderCharts() {
   const byType = {};
-  for (const g of groups) { const c = catOf(g.items[0].name); const o = byType[c] || (byType[c] = { v: 0, n: 0 }); o.v += g.waste; o.n += g.items.length - 1; }
-  const tdata = Object.entries(byType).map(([k, o]) => ({ l: t('t_' + k), v: o.v, n: o.n })).filter(d => d.v > 0).sort((a, b) => b.v - a.v);
+  for (const g of groups) { const c = catOf(g.items[0].name); const o = byType[c] || (byType[c] = { v: 0, n: 0, color: CAT_COLORS[c] || CAT_COLORS.other }); o.v += g.waste; o.n += g.items.length - 1; }
+  const tdata = Object.entries(byType).map(([k, o]) => ({ l: t('t_' + k), v: o.v, n: o.n, color: o.color })).filter(d => d.v > 0).sort((a, b) => b.v - a.v);
+  $('donutType').innerHTML = renderDonut(tdata);
   $('chartType').innerHTML = bars(tdata, d => `${fmt(d.v)} · ${num(d.n)}`);
   $('chartFolders').innerHTML = bars(folderStats().slice(0, 10).map(s => ({ l: s.dir, v: s.size, n: s.n })), d => `${fmt(d.v)} · ${num(d.n)}`);
 }
 
-// ---------- cleanup ----------
+// ---------- Cleanup ----------
 function renderCleanup() {
-  const item = it => `<tr><td style="width:30px"><input type="checkbox" data-cl="${it.id}" ${cleanSel.has(it) ? 'checked' : ''}></td><td class="p">${esc(it.path)}</td></tr>`;
+  $('zeroCount').textContent = num(zeroFiles.length);
+  $('emptyCount').textContent = num(emptyDirs.length);
+  const item = it => `<tr><td style="width:34px"><input type="checkbox" data-cl="${it.id}" ${cleanSel.has(it) ? 'checked' : ''}></td><td class="p">${esc(it.path)}</td></tr>`;
   $('zeroList').innerHTML = `<table class="simple"><tbody>${zeroFiles.length ? zeroFiles.map(item).join('') : `<tr><td class="note">${esc(t('cl_none'))}</td></tr>`}</tbody></table>`;
   $('emptyList').innerHTML = `<table class="simple"><tbody>${emptyDirs.length ? emptyDirs.map(item).join('') : `<tr><td class="note">${esc(roots.some(r => r.files) && !hasFSA ? t('cl_noFsa') : t('cl_none'))}</td></tr>`}</tbody></table>`;
   $('cleanNote').textContent = hasFSA ? t('cl_note') : t('cl_noFsa');
@@ -1202,41 +2495,47 @@ $('tab-cleanup').addEventListener('change', ev => {
   const id = ev.target.dataset && ev.target.dataset.cl; if (id == null) return;
   const it = [...zeroFiles, ...emptyDirs].find(x => String(x.id) === id);
   if (it) ev.target.checked ? cleanSel.add(it) : cleanSel.delete(it);
-  $('cleanBtn').disabled = !hasFSA || ![...cleanSel].some(x => x.handle);
+  $('cleanBtn').disabled = !hasFSA || ![...cleanSel].some(it => it.handle);
 });
 $('cleanBtn').onclick = async () => {
   const files = zeroFiles.filter(x => cleanSel.has(x) && x.handle), dirs = emptyDirs.filter(x => cleanSel.has(x));
   if (!files.length && !dirs.length) return;
-  if (!confirm(t('cl_confirm', { n: num(files.length + dirs.length) }))) return;
+  if (!(await askConfirm(t('cl_confirm', { n: num(files.length + dirs.length) }), true))) return;
   let ok = 0, fail = 0;
   for (const f of files) {
-    try { if ((await f.handle.getFile()).size !== 0) throw new Error('not empty'); await f.parent.removeEntry(f.name); addLog('cleanup', f); zeroFiles.splice(zeroFiles.indexOf(f), 1); ok++; }
+    try { if ((await f.handle.getFile()).size !== 0) throw new Error('not empty'); await f.parent.removeEntry(f.name); addLog('clean', f); zeroFiles.splice(zeroFiles.indexOf(f), 1); ok++; }
     catch { fail++; }
   }
-  for (const d of dirs) { // emptyDirs is in post-order: children come before parents
-    try { await d.parent.removeEntry(d.name); addLog('cleanup', { path: d.path + '/', size: 0 }); emptyDirs.splice(emptyDirs.indexOf(d), 1); ok++; }
+  for (const d of dirs) {
+    try { await d.parent.removeEntry(d.name); addLog('clean', { path: d.path + '/', size: 0 }); emptyDirs.splice(emptyDirs.indexOf(d), 1); ok++; }
     catch { fail++; }
   }
   cleanSel = new Set([...zeroFiles, ...emptyDirs]);
-  setStatus(t('st_actDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : ''), 100);
-  renderCleanup();
+  const msg = t('st_actDone', { ok: num(ok) }) + (fail ? t('failPart', { n: num(fail) }) : '');
+  setStatus(msg, 100);
+  toast(msg, fail ? 'warn' : 'ok');
+  updateStats(); renderCleanup();
 };
 
-// ---------- log ----------
+// ---------- Log ----------
 function renderLog() {
   $('logCount').textContent = t('log_count', { n: num(logRows.length) });
   const last = logRows.slice(-500).reverse();
-  $('logBody').innerHTML = last.length ? last.map(r => `<tr><td>${fmtDate(Date.parse(r.time))}</td><td>${esc(t('act_' + r.action))}</td>
-    <td class="p">${esc(r.path)}</td><td class="num">${fmt(r.size)}</td><td class="p">${esc(r.dest)}</td></tr>`).join('')
-    : `<tr><td colspan="5" class="empty">${esc(t('log_empty'))}</td></tr>`;
+  $('logBody').innerHTML = last.length ? last.map(r => {
+    const actKey = r.action === 'cleanup' ? 'clean' : r.action;
+    return `<tr><td>${fmtDate(Date.parse(r.time))}</td><td><span class="act-badge act-${esc(actKey)}">${esc(t('act_' + actKey))}</span></td>
+    <td class="p">${esc(r.path)}</td><td class="num">${fmt(r.size)}</td><td class="p">${esc(r.dest)}</td></tr>`;
+  }).join('') : `<tr><td colspan="5" class="empty">${esc(t('log_empty'))}</td></tr>`;
 }
 $('logCsvBtn').onclick = () => download(`duplicate-finder-log-${stamp()}.csv`, logCSV(logRows), 'text/csv;charset=utf-8');
-$('logClearBtn').onclick = () => { if (confirm(t('log_confirmClear'))) { logRows = []; lsSet('dupLog', logRows); renderLog(); } };
+$('logClearBtn').onclick = async () => {
+  if (await askConfirm(t('log_confirmClear'), true)) { logRows = []; lsSet('dupLog', logRows); updateStats(); renderLog(); }
+};
 
-// ======================= keyboard =======================
+// ======================= Keyboard Shortcuts =======================
 function showHelp() {
-  const k = (keys, d) => `<tr><td>${keys.map(x => `<kbd>${x}</kbd>`).join(' ')}</td><td>${esc(t(d))}</td></tr>`;
-  openModal(`<h3 style="margin-top:0">${esc(t('help'))}</h3><table class="simple">
+  const k = (keys, d) => `<tr><td style="width:130px">${keys.map(x => `<kbd>${x}</kbd>`).join(' ')}</td><td>${esc(t(d))}</td></tr>`;
+  openModal(`<h3 style="margin:0 0 12px;font-size:16px">${esc(t('help'))}</h3><table class="simple">
     ${k(['↑', '↓'], 'h_nav')}${k(['Space'], 'h_toggle')}${k(['Enter'], 'h_cmp')}${k(['A'], 'h_auto')}
     ${k(['Delete'], 'h_run')}${k(['/'], 'h_search')}${k(['?'], 'h_help')}${k(['Esc'], 'h_esc')}</table>`);
 }
@@ -1262,10 +2561,9 @@ document.addEventListener('keydown', ev => {
   else if ((ev.key === 'a' || ev.key === 'A') && groups.length) { ev.preventDefault(); autoSelect(); }
 });
 
-// test / automation hook
 window.DupFinder = { addRootHandle, scan, get groups() { return groups; }, get selected() { return selected; }, get emptyDirs() { return emptyDirs; }, get zeroFiles() { return zeroFiles; } };
 
-// ======================= saved settings =======================
+// ======================= Saved Settings =======================
 const SETTINGS = ['mode', 'thr', 'minSize', 'ignore', 'caseIns', 'useCache', 'keepRule', 'actionSel', 'sortWaste'];
 function saveSettings() {
   const st = {};
@@ -1283,7 +2581,7 @@ function loadSettings() {
 document.addEventListener('change', e => { if (SETTINGS.includes(e.target.id)) saveSettings(); });
 $('types').addEventListener('click', () => setTimeout(saveSettings));
 
-// ======================= offline app (PWA) =======================
+// ======================= PWA =======================
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 let installEvt = null;

@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached on first visit, so the app opens without internet.
 // Pages are fetched network-first (so updates arrive when online) and fall back to the cache offline.
-const CACHE = 'dupfinder-v3';
+const CACHE = 'dupfinder-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
