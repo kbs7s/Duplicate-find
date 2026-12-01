@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتشف الملفات المكررة</title>
+<meta name="theme-color" content="#26324d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 :root{
   --bg:#f3f5f9;--panel:#ffffff;--text:#1d2433;--muted:#6b7487;--line:#dfe3ea;
@@ -115,6 +119,8 @@ input[type=range]{width:100%}
 <body>
 <header>
   <h1 data-i18n="title"></h1>
+  <span id="offlineBadge" class="note hidden" style="color:var(--head-text)" data-i18n="offline"></span>
+  <button id="installBtn" class="hidden" data-i18n="install"></button>
   <button id="helpBtn" title="?">⌨️</button>
   <button id="langBtn"></button>
   <button id="themeBtn">🌓</button>
@@ -131,6 +137,7 @@ input[type=range]{width:100%}
       <button id="clearBtn" data-i18n="clear"></button>
     </div>
     <div id="roots" class="row" style="margin-top:10px"></div>
+    <div id="restoreRow" class="row hidden" style="margin-top:8px"><button id="restoreBtn"></button></div>
 
     <div class="opts">
       <label><span data-i18n="mode"></span>
@@ -348,7 +355,7 @@ ar: {
   m_simname:'أسماء متشابهة (نسخة، (1)، Copy)', m_size:'الحجم فقط', m_name:'الاسم فقط',
   thr:'درجة التسامح في تشابه الصور', thrStrict:'صارم', thrLoose:'مرن',
   minSize:'الحد الأدنى للحجم (KB)', ignore:'تجاهل المجلدات (مفصولة بفاصلة)', caseIns:'تجاهل حالة الأحرف في الأسماء', yes:'نعم', no:'لا',
-  cache:'تذكّر البصمات بين الفحوصات', clearCache:'مسح الذاكرة', cacheCount:'{n} بصمة محفوظة', cacheOff:'الذاكرة غير متاحة في هذا المتصفح',
+  cache:'تذكّر البصمات بين الفحوصات', clearCache:'مسح الذاكرة', cacheCount:'{n} بصمة محفوظة', cacheOff:'الذاكرة غير متاحة في هذا المتصفح', install:'📲 تثبيت التطبيق', offline:'📴 بدون اتصال — التطبيق يعمل', restore:'↻ فتح المجلدات السابقة: {n}',
   types:'أنواع الملفات:', t_all:'الكل', t_image:'صور', t_audio:'موسيقى', t_video:'فيديو', t_doc:'مستندات', t_archive:'أرشيفات', t_other:'أخرى',
   ready:'جاهز.', s_files:'ملفات مفحوصة', s_groups:'مجموعات مكررة', s_dups:'ملفات مكررة', s_waste:'مساحة يمكن توفيرها', s_sel:'المحدد',
   tab_dups:'المكررات', tab_folders:'المجلدات', tab_charts:'إحصائيات', tab_cleanup:'تنظيف', tab_log:'السجل',
@@ -389,7 +396,7 @@ en: {
   m_simname:'Similar names (copy, (1)…)', m_size:'Size only', m_name:'Name only',
   thr:'Image similarity tolerance', thrStrict:'Strict', thrLoose:'Loose',
   minSize:'Minimum size (KB)', ignore:'Ignore folders (comma separated)', caseIns:'Ignore letter case in names', yes:'Yes', no:'No',
-  cache:'Remember fingerprints between scans', clearCache:'Clear cache', cacheCount:'{n} fingerprints cached', cacheOff:'Cache unavailable in this browser',
+  cache:'Remember fingerprints between scans', clearCache:'Clear cache', cacheCount:'{n} fingerprints cached', cacheOff:'Cache unavailable in this browser', install:'📲 Install app', offline:'📴 Offline — app still works', restore:'↻ Reopen previous folders: {n}',
   types:'File types:', t_all:'All', t_image:'Images', t_audio:'Music', t_video:'Video', t_doc:'Documents', t_archive:'Archives', t_other:'Other',
   ready:'Ready.', s_files:'Files scanned', s_groups:'Duplicate groups', s_dups:'Duplicate files', s_waste:'Space you can free', s_sel:'Selected',
   tab_dups:'Duplicates', tab_folders:'Folders', tab_charts:'Statistics', tab_cleanup:'Cleanup', tab_log:'Log',
@@ -556,8 +563,8 @@ const cache = {
     if (this.db !== null) return;
     try {
       this.db = await new Promise((res, rej) => {
-        const r = indexedDB.open('dupfinder', 1);
-        r.onupgradeneeded = () => r.result.createObjectStore('h');
+        const r = indexedDB.open('dupfinder', 2);
+        r.onupgradeneeded = () => { const d = r.result; for (const n of ['h', 'roots']) if (!d.objectStoreNames.contains(n)) d.createObjectStore(n); };
         r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
       });
     } catch { this.db = false; }
@@ -608,18 +615,44 @@ function renderRoots() {
       <button data-rm="${i}" title="${esc(t('removeRoot'))}" ${scanning ? 'disabled' : ''}>✕</button></span>`;
   }).join('');
   $('scanBtn').disabled = !roots.length || scanning;
+  $('restoreRow').classList.toggle('hidden', !!roots.length || !savedRoots.length);
+  $('restoreBtn').textContent = t('restore', { n: savedRoots.map(h => h.name).join(lang === 'ar' ? '، ' : ', ') });
   $('modeNote').textContent = hasFSA ? t('fsaOk') : t('fsaNo');
 }
 $('roots').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.prot != null) toggleProtect(roots[+b.dataset.prot].name);
-  if (b.dataset.rm != null) { roots.splice(+b.dataset.rm, 1); renderRoots(); }
+  if (b.dataset.rm != null) { roots.splice(+b.dataset.rm, 1); saveRoots(); renderRoots(); }
 };
-function addRootHandle(h) {
+function addRootHandle(h, noSave) {
   let name = h.name || 'folder', n = 2;
   while (roots.some(r => r.name === name)) name = `${h.name} (${n++})`;
-  roots.push({ name, handle: h }); renderRoots();
+  roots.push({ name, handle: h }); if (!noSave) saveRoots(); renderRoots();
 }
+// ---- remember chosen folders (handles are stored locally in IndexedDB) ----
+let savedRoots = [];
+async function saveRoots() {
+  savedRoots = roots.filter(r => r.handle).map(r => r.handle);
+  await cache.open(); if (!cache.db) return;
+  try {
+    const tx = cache.db.transaction('roots', 'readwrite'), st = tx.objectStore('roots');
+    st.clear(); savedRoots.forEach((h, i) => st.put(h, i));
+    await new Promise(r => { tx.oncomplete = tx.onerror = r; });
+  } catch {}
+}
+async function loadSavedRoots() {
+  if (!hasFSA) return;
+  await cache.open(); if (!cache.db) return;
+  savedRoots = await new Promise(res => {
+    try { const rq = cache.db.transaction('roots').objectStore('roots').getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => res([]); }
+    catch { res([]); }
+  });
+  renderRoots();
+}
+$('restoreBtn').onclick = async () => {
+  for (const h of savedRoots) { try { if (await ensurePerm(h)) addRootHandle(h, true); } catch {} }
+  saveRoots(); renderRoots();
+};
 async function pick(add) {
   if (!add) roots = [];
   if (hasFSA) {
@@ -803,7 +836,7 @@ $('scanBtn').onclick = scan;
 $('stopBtn').onclick = () => { stopFlag = true; pool.terminate(); };
 $('clearBtn').onclick = () => {
   if (scanning) return;
-  roots = []; entries = []; zeroFiles = []; emptyDirs = []; groups = []; selected.clear(); undoStack = []; activeE = null;
+  roots = []; entries = []; zeroFiles = []; emptyDirs = []; groups = []; selected.clear(); undoStack = []; activeE = null; saveRoots();
   $('sFiles').textContent = '0'; setStatus(t('ready'), 0); clearPreview(); renderRoots(); refresh(); renderActiveTab();
 };
 
@@ -1232,7 +1265,37 @@ document.addEventListener('keydown', ev => {
 // test / automation hook
 window.DupFinder = { addRootHandle, scan, get groups() { return groups; }, get selected() { return selected; }, get emptyDirs() { return emptyDirs; }, get zeroFiles() { return zeroFiles; } };
 
+// ======================= saved settings =======================
+const SETTINGS = ['mode', 'thr', 'minSize', 'ignore', 'caseIns', 'useCache', 'keepRule', 'actionSel', 'sortWaste'];
+function saveSettings() {
+  const st = {};
+  for (const id of SETTINGS) { const el = $(id); st[id] = el.type === 'checkbox' ? el.checked : el.value; }
+  st.types = [...document.querySelectorAll('#types .chip.on')].map(c => c.dataset.t);
+  lsSet('dupSettings', st);
+}
+function loadSettings() {
+  const st = lsGet('dupSettings', null); if (!st) return;
+  for (const id of SETTINGS) { if (st[id] == null) continue; const el = $(id); if (el.type === 'checkbox') el.checked = st[id]; else el.value = st[id]; }
+  if (st.types) document.querySelectorAll('#types .chip').forEach(c => c.classList.toggle('on', st.types.includes(c.dataset.t)));
+  $('thrVal').textContent = $('thr').value;
+  $('thrWrap').classList.toggle('hidden', $('mode').value !== 'phash');
+}
+document.addEventListener('change', e => { if (SETTINGS.includes(e.target.id)) saveSettings(); });
+$('types').addEventListener('click', () => setTimeout(saveSettings));
+
+// ======================= offline app (PWA) =======================
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('installBtn').classList.remove('hidden'); });
+$('installBtn').onclick = async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; $('installBtn').classList.add('hidden'); };
+addEventListener('appinstalled', () => $('installBtn').classList.add('hidden'));
+const netState = () => $('offlineBadge').classList.toggle('hidden', navigator.onLine);
+addEventListener('online', netState); addEventListener('offline', netState); netState();
+
+loadSettings();
 applyLang();
+loadSavedRoots();
 })();
 </script>
 </body>
